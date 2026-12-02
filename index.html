@@ -511,6 +511,74 @@ input[type=date]{width:100%;background:var(--surface);border:1px solid var(--rul
 .entr-acoes button{font-size:13px;padding:8px 12px}
 .entr-inline{margin-top:22px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px}
 #entrq{width:100%;border-radius:12px;padding:12px 14px;font-size:16px}
+
+/* ---------- Reformulação para computador: petróleo, 4 regiões ---------- */
+:root[data-theme="dark"]{--bg:#06171D;--surface:#0A222A;--soft:#0F313A;--rule:#31515A;--muted:#B4C3C0}
+:root[data-theme="dark"] body{background:radial-gradient(1000px 560px at 50% -14%,rgba(22,120,130,.30),transparent 72%),#06171D}
+:root[data-theme="dark"] .side{background:#061A21;border-right:1px solid rgba(232,188,82,.35)}
+:root[data-theme="dark"] .col{box-shadow:inset 0 0 60px rgba(20,110,120,.16),0 0 0 1px #000,0 0 24px rgba(232,188,82,.14)}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .ini-bloco,:root[data-theme="dark"] .hub-card{background:rgba(10,34,42,.92)}
+:root[data-theme="dark"] #arte[data-v="n"],#arte[data-v="n"]{display:none}
+:root[data-theme="dark"] #arte[data-v="s"]{display:block}
+#arte[data-v="s"]{aspect-ratio:auto;height:92px;background-size:100% 100%,cover,auto!important}
+:root[data-theme="dark"] #arte[data-v="s"]{background:linear-gradient(180deg,rgba(6,23,29,.35) 0%,rgba(6,23,29,.85) 82%,#06171D 100%),var(--arteB) center/cover no-repeat,#06171D}
+.dtop,.dtabs,.dright,#dresL,#dresR{display:none}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--ink);display:grid;place-items:center;position:relative;flex:none;padding:0}
+.ibtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ibtn.sm{width:30px;height:30px;font-size:15px}
+.side nav .ni svg,.tabs .ti svg{stroke:currentColor}
+.bell-n{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--gold,#E8BC52);color:#1a1200;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.cit-card{border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.cit-x{font-family:var(--serif);font-size:17px;line-height:1.55;margin:0 0 6px}.cit-o{font-size:14px;color:var(--muted);margin:0 0 8px}
+.cit-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.cit-f .secondary{margin-left:auto;font-size:13px;padding:6px 12px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);border-radius:6px;padding:1px 6px}
+@media (min-width:600px) and (max-width:1199px){.tabs.dez{padding:8px 4px;gap:2px}.tabs.dez button{padding:7px 2px 6px;font-size:10.5px}.tabs.dez .ti svg{width:20px;height:20px}}
+@media (min-width:1200px){
+ .app{grid-template-columns:var(--sw,260px) minmax(0,1fr) auto;padding-left:0}
+ .col{margin:12px 8px 12px 0;min-width:0}
+ .side{width:var(--sw,260px)}
+ .side .side-sync{display:none!important}
+ .side nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:10px 12px}
+ .side nav .ni{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}.side nav .ni svg{width:20px;height:20px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .side .topb{justify-content:space-between}.side .sidemin{margin-left:auto}
+ .side .cl .dot{width:8px;height:8px;border-radius:50%;background:var(--gold,#E8BC52);display:inline-block;flex:none}
+ .sub-tog{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+ body.side-min .side{padding:18px 8px;align-items:center}
+ body.side-min .nl,body.side-min .side .sub,body.side-min .side .cl,body.side-min .brandbox{display:none}
+ body.side-min .side nav button{justify-content:center;padding:10px 0}
+ body.side-min .side .topb{flex-direction:column;gap:10px}body.side-min .side .sidemin{margin:0}
+ .dtop{display:flex;align-items:center;gap:10px;padding:12px 18px;position:relative;z-index:6;border-bottom:1px solid var(--rule);background:rgba(6,23,29,.78);border-radius:17px 17px 0 0}
+ .ds-search{flex:1 1 300px;min-width:240px;position:relative;max-width:620px}.dtop .syncbtn{flex:none;white-space:nowrap}
+ .ds-search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.7;display:grid}.ds-search .ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
+ .ds-search input{width:100%;height:40px;border-radius:999px;padding:0 16px 0 40px;font-size:15px}
+ #gres{position:absolute;left:0;right:0;top:46px;z-index:30;background:var(--surface);border:1px solid var(--gold,#E8BC52);border-radius:14px;padding:6px 8px;max-height:60vh;overflow:auto;box-shadow:0 12px 36px rgba(0,0,0,.55)}
+ #gres[hidden],#notifpop[hidden]{display:none}
+ .dtop .syncbtn{margin-left:auto;max-width:240px}
+ #notifpop{position:absolute;right:120px;top:56px;width:340px;max-height:60vh;overflow:auto;z-index:30;background:var(--surface);border:1px solid var(--gold,#E8BC52);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.55)}
+ .np-t{padding:12px 14px 6px;font-weight:600}.np-i{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--rule);font-size:14px}.np-i small{color:var(--muted);flex:none}
+ .dtabs{display:flex;gap:4px;padding:8px 14px 0;overflow-x:auto;position:relative;z-index:5;border-bottom:1px solid var(--rule);align-items:flex-end}
+ .dtab{display:flex;align-items:center;border:1px solid var(--rule);border-bottom:0;border-radius:10px 10px 0 0;background:rgba(10,34,42,.7);max-width:230px;flex:none}
+ .dtab[aria-current="true"]{background:var(--soft);border-color:var(--gold,#E8BC52);box-shadow:0 -2px 0 var(--gold,#E8BC52) inset}
+ .dtab button,.dtab-novo{border:0;background:none;color:inherit;padding:8px 12px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dtab .x{padding:8px 9px;opacity:.65;font-size:16px;line-height:1}.dtab .x:hover{opacity:1}
+ .dtab-novo{font-size:18px;padding:5px 12px}
+ main{max-width:1100px;padding:26px 36px 48px}
+ .dright{display:flex;flex-direction:column;width:var(--rw,340px);margin:12px 12px 12px 0;border:1px solid rgba(232,188,82,.55);border-radius:18px;background:var(--surface);overflow:hidden;position:sticky;top:12px;height:calc(100vh - 24px);align-self:start}
+ body:not(.r-open) .dright{display:none}
+ .dr-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule)}
+ .dr-body{padding:14px 16px;overflow-y:auto;flex:1}.dr-t{font-size:16px;line-height:1.4;margin:0 0 10px}
+ .dr-cit{border-top:1px solid var(--rule);padding:8px 0;display:flex;flex-direction:column;gap:2px}
+ .dr-body textarea{width:100%}
+ #dresL,#dresR{display:block;position:fixed;top:0;bottom:0;width:8px;z-index:20;cursor:col-resize}
+ #dresL{left:calc(var(--sw,260px) - 4px)}
+ body.side-min #dresL{display:none}
+ #dresR{right:calc(var(--rw,340px) + 8px)}
+ body:not(.r-open) #dresR{display:none}
+ #dresL:hover,#dresR:hover{background:rgba(232,188,82,.35)}
+ body.r-open #entrfab,body.r-open .entr-inline{display:none}
+ .entr-sheet{right:calc(var(--rw,340px) + 24px)!important}
+}
+@media (min-width:1200px){:root[data-theme="dark"] #arte[data-v="n"]~main,:root[data-theme="dark"] #arte[data-v="s"]~main{padding-top:26px}:root[data-theme="dark"] #arte[data-v="a"]~main{padding-top:84px}}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -521,8 +589,10 @@ input[type=date]{width:100%;background:var(--surface);border:1px solid var(--rul
  <aside class="side" id="side"></aside>
  <div class="col"><div id="arte"></div>
   <div class="topbar"><span class="mark" data-knot></span><span class="brandbox"><span class="brand">Entrelaços</span><span class="brandsub">Pesquisa · Escrita · Comunicação · Escuta</span></span><button class="syncbtn" data-a="sync"></button><button class="themebtn" data-a="tema" aria-label="Alternar tema claro e escuro"></button></div>
+  <header class="dtop" id="dtop"></header><div class="dtabs" id="dtabs"></div>
   <main id="main"></main><div id="arte-pe"></div><div id="dicroot"></div><div id="elaudioroot"></div>
  </div>
+ <aside class="dright" id="dright"></aside>
 </div>
 <nav class="tabs" id="tabs" aria-label="Seções"></nav>
 <div class="toast" id="toast" role="status"></div>
@@ -698,8 +768,8 @@ let draft={text:"",moment:"",refId:"",concepts:new Set()};
 let psel={},err="",showNew=false,showNew2=false,showAll=false,showNewRef=false,showBulk=false;
 let editIdea=null,ieSel=[],editDoc=null,de=null,link=null,batch=null,searchTimer=null;
 const exportLinks={},checked=new Set();
-function go(r){route=r;lembrarRota(r);err="";showNew=showNew2=showNewRef=showBulk=false;editIdea=null;editDoc=null;link=null;render();window.scrollTo(0,0);if(r.name==="concept"){checkDocs(r.id);if(!acv&&hasToken())syncAcervo(false)}if(["concept","acervo","aficha"].includes(r.name))checkPlanilha();if(r.name==="diss"&&db.meta.dissFolder&&(!dscan||dscan.folder!==db.meta.dissFolder.id||Date.now()-new Date(dscan.at)>6e5))scanDiss(false)}
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3200)}
+function go(r){route=r;lembrarRota(r);abaAtualiza(r);err="";showNew=showNew2=showNewRef=showBulk=false;editIdea=null;editDoc=null;link=null;render();window.scrollTo(0,0);if(r.name==="concept"){checkDocs(r.id);if(!acv&&hasToken())syncAcervo(false)}if(["concept","acervo","aficha"].includes(r.name))checkPlanilha();if(r.name==="diss"&&db.meta.dissFolder&&(!dscan||dscan.folder!==db.meta.dissFolder.id||Date.now()-new Date(dscan.at)>6e5))scanDiss(false)}
+function toast(m){try{avisoAdd(m)}catch(e){}const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3200)}
 
 /* ---------- componentes ---------- */
 const chip=(c,a,on,cls="",attrs="")=>`<button class="chip ${cls}" data-a="${a}" data-id="${c.id}" ${attrs} aria-pressed="${on}"><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</button>`;
@@ -771,7 +841,7 @@ function vCapture(){
  <label class="label" for="r">Procedência</label>${refSelect("r",draft.refId)}
  <button class="primary" data-a="save">Salvar ideia</button>${pending().length?`<button class="secondary" data-a="nav" data-to="pending" style="margin-top:10px">Caixa de entrada (${pending().length})</button>`:""}<p class="hint">Data e hora são registradas sozinhas. Sem conceito marcado, a ideia fica na Caixa de entrada, sem pressa.</p>`}
 function vConcepts(){
- return `<h1>Conceitos</h1><div class="row" style="margin:-6px 0 18px"><button class="secondary" data-a="nav" data-to="acervo">Acervo Freud e Lacan</button><button class="secondary" data-a="nav" data-to="livros">Ler um PDF</button><button class="secondary" data-a="nav" data-to="auto">Trazer textos já nomeados</button><button class="secondary" data-a="nav" data-to="batch">Organizar pasta do Drive</button><button class="secondary" data-a="nav" data-to="bib">Bibliografia</button><button class="secondary" data-a="newc2">+ Novo conceito</button></div>
+ return `<h1>Mapa do Pensamento</h1><p class="hint" style="margin:-6px 0 14px">Seus conceitos, fragmentos e conexões. A visualização radial, em que o conceito escolhido ocupa o centro, chega na Etapa 4.</p><div class="row" style="margin:-6px 0 18px"><button class="secondary" data-a="nav" data-to="acervo">Acervo Freud e Lacan</button><button class="secondary" data-a="nav" data-to="livros">Ler um PDF</button><button class="secondary" data-a="nav" data-to="auto">Trazer textos já nomeados</button><button class="secondary" data-a="nav" data-to="batch">Organizar pasta do Drive</button><button class="secondary" data-a="nav" data-to="bib">Bibliografia</button><button class="secondary" data-a="newc2">+ Novo conceito</button></div>
  ${showNew2?`<div class="inline" style="margin:-6px 0 18px"><input type="text" id="nc2" placeholder="Nome do conceito" aria-label="Nome do novo conceito"><button class="secondary" data-a="mkc2">Criar</button></div>`:""}
  <ul class="clist">${sortedConcepts().map(c=>{const n=usage(c.id),d=docsOf(c.id).length;
   return `<li><button data-a="open" data-id="${c.id}"><span class="cbar" style="background:${c.color}"></span><span><span class="cname">${esc(c.name)}</span><span class="cmeta">${n} ${n===1?"fragmento":"fragmentos"}, ${d} ${d===1?"texto":"textos"}${c.defEstab?" · definição estabilizada":cheio(c.def)?" · definição em elaboração":""}</span></span></button></li>`}).join("")}</ul>`}
@@ -779,7 +849,7 @@ function vConcept(){
  const c=C(route.id);if(!c)return vConcepts();
  const ideas=L("ideas").filter(i=>i.concepts.includes(c.id)).sort((a,b)=>b.ts.localeCompare(a.ts));
  const docs=docsOf(c.id),wip=docs.filter(d=>d.state!=="concl"),done=docs.filter(d=>d.state==="concl");
- return `<button class="back" data-a="nav" data-to="concepts">‹ Conceitos</button>
+ return `<button class="back" data-a="nav" data-to="concepts">‹ Mapa do Pensamento</button>
  <div class="chead" style="border-color:${c.color}"><h1>${esc(c.name)}</h1><button class="secondary" data-a="export" data-id="${c.id}">Exportar para Word</button></div>
  ${exportLinks[c.id]?`<p class="hint" style="margin:-8px 0 18px"><a href="${esc(exportLinks[c.id])}" target="_blank" rel="noopener">Abrir o Word exportado</a>, salvo em Bloco Mágico / Exportações.</p>`:""}
  ${defBloco(c)}
@@ -812,7 +882,7 @@ function vBib(){
    const ni=L("ideas").filter(i=>i.refId===r.id).length,nd=L("docs").filter(d=>d.incorporated.some(x=>x.ref===r.id)).length,np=L("docs").filter(d=>d.intended.includes(r.id)).length;
    return `<div class="doc"><p class="fname">${esc(r.label)}</p><p class="hint" style="margin:0">${ni} ${ni===1?"ideia nascida da leitura":"ideias nascidas da leitura"}, citado em ${nd} ${nd===1?"texto":"textos"}${np?`, a buscar em ${np}`:""}</p>${refEdit===r.id?"":""}${refCard(r)}${refEdit===r.id?"":`<div class="row"><button class="link" data-a="rdel" data-id="${r.id}">Excluir</button></div>`}</div>`}).join("")||`<div class="empty">Nenhuma obra cadastrada ainda.</div>`}</details>`};
  const typeSel=id=>`<select id="${id}"><option value="prim">Fonte primária</option><option value="com">Comentador contemporâneo</option><option value="dic">Dicionário</option></select>`;
- return `<button class="back" data-a="nav" data-to="concepts">‹ Conceitos</button><h1>Bibliografia</h1>
+ return `<button class="back" data-a="nav" data-to="concepts">‹ Mapa do Pensamento</button><h1>Bibliografia</h1>
  <div class="row" style="margin:-6px 0 18px"><button class="secondary" data-a="newref">+ Cadastrar obra</button><button class="secondary" data-a="bulkref">Colar lista de obras</button><button class="secondary" data-a="abcopyall">Copiar a lista completa (ABNT)</button></div>
  <div class="panel ab-cfg"><p style="margin:0 0 8px"><b>Autor nas chamadas</b></p><div class="chips"><button class="chip" data-a="abcaps" data-v="0" aria-pressed="${!caixaAlta()}">(Freud, 1912/2010, p. 44)</button><button class="chip" data-a="abcaps" data-v="1" aria-pressed="${caixaAlta()}">(FREUD, 1912/2010, p. 44)</button></div><p class="hint" style="margin:8px 0 0">A NBR 10520:2023 usa maiúsculas e minúsculas. A forma em caixa alta é a da norma anterior; use-a se o programa ainda a exigir. As referências no fim (NBR 6023:2018) têm o sobrenome sempre em maiúsculas.</p></div>
  ${showNewRef?`<div class="panel"><label class="label" for="rl" style="margin-top:0">Autor e obra</label><input type="text" id="rl" placeholder="Ex.: Freud, O Eu e o Id (1923)"><label class="label" for="rt">Tipo</label>${typeSel("rt")}<button class="primary" data-a="mkref">Cadastrar</button></div>`:""}
@@ -852,7 +922,7 @@ async function doSearch(){
  catch(e){if(!link)return;if(e.message==="auth"){link.loading=false;return render()}link.results=null;link.errMsg="Não foi possível buscar. Verifique a internet."}
  if(link){link.loading=false;updLres()}}
 function vBatch(){
- const back=`<button class="back" data-a="nav" data-to="concepts">‹ Conceitos</button>`;
+ const back=`<button class="back" data-a="nav" data-to="concepts">‹ Mapa do Pensamento</button>`;
  if(!hasToken())return back+`<h1>Organizar uma pasta do Drive</h1>${connectBox()}`;
  if(batch.step==="folders"){
   if(!batch.folders){loadFolders();return back+`<h1>Organizar uma pasta do Drive</h1><p class="hint">Carregando as suas pastas do Drive…</p>`}
@@ -1220,7 +1290,7 @@ async function scanAuto(){
  auto.loading=false;if(route.name==="auto")render()}
 function autoDoc(x,cid){return touch({id:uid("d"),fileId:x.f.id,name:x.f.name,oldName:x.f.name,main:cid,concepts:[cid],title:x.title,date:x.date,state:"sem",intended:[],incorporated:[],citesFound:0,webViewLink:x.f.webViewLink})}
 function vAuto(){
- const back=`<button class="back" data-a="nav" data-to="concepts">‹ Conceitos</button><h1>Textos já nomeados</h1>`;
+ const back=`<button class="back" data-a="nav" data-to="concepts">‹ Mapa do Pensamento</button><h1>Textos já nomeados</h1>`;
  if(!hasToken())return back+connectBox();
  if(!auto){scanAuto();return back+`<p class="hint">Procurando no Drive…</p>`}
  if(auto.loading)return back+`<p class="hint">Procurando no Drive os textos com nome no padrão Conceito — título — data…</p>`;
@@ -3044,8 +3114,14 @@ function elAudioSync(){const root=$("#elaudioroot");if(!root)return;
  else if(elAudioLastUrl!==null){root.innerHTML="";elAudioLastUrl=null}}
 
 /* ---------- desenho geral ---------- */
-const NAV=[["inicio","Início"],["capture","Capturar"],["biblioteca","Biblioteca"],["concepts","Conceitos"],["escrita","Minha escrita","Escrita"],["vida","Vida acadêmica","Acadêmica"],["agenda","Agenda"],["arquivos","Meus arquivos","Arquivos"]];
+const NAV=[["inicio","Início"],["capture","Capturar"],["biblioteca","Biblioteca"],["concepts","Mapa do Pensamento","Mapa"],["citacoes","Banco de Citações","Citações"],["escrita","Escrita"],["vida","Acadêmica"],["agenda","Agenda"],["arquivos","Arquivos"],["ia","Assistente IA","IA"]];
 const ICONE={
+ citacoes:'<svg viewBox="0 0 24 24"><path d="M5 8h5v5H7c0 2 1 3 3 3M14 8h5v5h-3c0 2 1 3 3 3"/></svg>',
+ ia:'<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.700 1.800L12 16l-1.800-4.700L5.500 9.500l4.700-1.800z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
+ config:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/></svg>',
+ sino:'<svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>',
+ painel:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>',
+ busca:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>',
  inicio:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
  biblioteca:'<svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 6l4 1-3 13-4-1z"/></svg>',
  escrita:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',
@@ -3115,7 +3191,7 @@ function vArquivos(){const tk=hasToken();
   hubCard("auto","Trazer textos já nomeados","Encontra no Drive textos no padrão Conceito, título e data."),
   hubCard("livros","Enviar um PDF","Leve um PDF do aparelho para a pasta do app no Drive.")],
   tk?"Conectado ao Drive. Nada é movido, renomeado ou excluído no seu Drive sem a sua autorização.":"Toque em “Conectar ao Drive” no topo para sincronizar. Tudo continua salvo no aparelho.")
- +`<div class="panel" style="margin-top:18px"><b>Cópia de segurança</b><p class="hint" style="margin:6px 0 12px">Gera um arquivo com todos os seus dados (ideias, conceitos, livros, textos, marcações, planejamento e o resto).${db.meta.ultCopia?` Última cópia neste aparelho: ${brDate(db.meta.ultCopia)}.`:""}</p><button class="secondary" data-a="copiaagora">Baixar cópia de segurança</button></div>`}
+ +`<div class="panel" style="margin-top:18px"><b>Cópia de segurança</b><p class="hint" style="margin:6px 0 12px">Gera um arquivo com todos os seus dados (ideias, conceitos, livros, textos, marcações, planejamento e o resto).${db.meta.ultCopia?` Última cópia neste aparelho: ${brDate(db.meta.ultCopia)}.`:""}</p><button class="secondary" data-a="copiaagora">Baixar cópia de segurança</button></div><div class="panel" style="margin-top:14px"><b>Restaurar uma cópia</b><p class="hint" style="margin:6px 0 12px">Escolha um arquivo de cópia de segurança (do Drive ou do aparelho). O que está nele volta ao app, e o que você criou depois não é apagado.</p><input type="file" id="restf" accept="application/json,.json"></div>`}
 function buscaTudo(q){
  const f=fold(q.trim());if(f.length<2)return[];const ach=t=>fold(t||"").includes(f),out=[];
  L("concepts").filter(c=>ach(c.name)).forEach(c=>out.push({t:"Conceito",x:c.name,r:{name:"concept",id:c.id}}));
@@ -3128,12 +3204,12 @@ function buscaTudo(q){
  L("artigos").filter(a=>ach(a.nome)).forEach(a=>out.push({t:"Artigo",x:a.nome,r:{name:"artigo",k:a.id}}));
  L("subs").filter(x=>ach(x.title)||ach(x.n)).forEach(x=>out.push({t:"Dissertação",x:`${x.n} ${x.title||""}`,r:{name:"plano",k:x.n}}));
  return out.slice(0,40)}
-function buscaHTML(q){if(q.trim().length<2)return q.trim()?`<p class="hint">Digite ao menos duas letras.</p>`:"";
+function buscaGlobalHTML(q){if(q.trim().length<2)return q.trim()?`<p class="hint">Digite ao menos duas letras.</p>`:"";
  const r=buscaTudo(q);return r.length?`<div class="busca-res">${r.map(x=>`<button class="ini-link" data-a="irrota" data-r="${esc(JSON.stringify(x.r))}"><span class="il-t"><span class="tag">${esc(x.t)}</span> ${esc(x.x)}</span>${x.s?`<span class="il-s">${esc(x.s)}</span>`:""}</button>`).join("")}</div>`:`<p class="hint">Nada encontrado para “${esc(q)}”.</p>`}
-function vBusca(){return `<h1>Busca</h1><input type="search" id="bq" placeholder="Buscar em tudo o que você registrou…" value="${esc(buscaQ)}" aria-label="Buscar" autocomplete="off"><div id="bres" style="margin-top:12px">${buscaHTML(buscaQ)}</div>`}
+function vBusca(){return `<h1>Busca</h1><input type="search" id="bq" placeholder="Buscar em tudo o que você registrou…" value="${esc(buscaQ)}" aria-label="Buscar" autocomplete="off"><div id="bres" style="margin-top:12px">${buscaGlobalHTML(buscaQ)}</div>`}
 function vInicio(){
  const oc=new Set(db.meta.inicioOculto||[]),mostra=k=>inicioPers||!oc.has(k),B={};
- B.busca=`<input type="search" id="bq" placeholder="Buscar em todo o meu universo acadêmico…" value="${esc(buscaQ)}" aria-label="Busca universal" autocomplete="off"><div id="bres" style="margin-top:10px">${buscaHTML(buscaQ)}</div>`;
+ B.busca=`<input type="search" id="bq" placeholder="Buscar em todo o meu universo acadêmico…" value="${esc(buscaQ)}" aria-label="Busca universal" autocomplete="off"><div id="bres" style="margin-top:10px">${buscaGlobalHTML(buscaQ)}</div>`;
  B.captura=`<h2 class="ini-h">Capturar nova ideia</h2><textarea id="ic" rows="3" placeholder="Escreva o que está pensando. Não precisa classificar."></textarea><button class="primary" data-a="inicap" style="margin-top:8px">Guardar</button>`;
  {const l=db.meta.ultLeitura,e=db.meta.ultEscrita,it=[];
   if(l&&rotuloRota(l.r))it.push(btnRota(l.r,"Continuar leitura",rotuloRota(l.r)));
@@ -3151,7 +3227,7 @@ function vInicio(){
  return `<h1 style="margin-bottom:2px">O que vamos pensar hoje?</h1><p class="hint" style="margin:0 0 16px">Primeiro, penso. A organização pode acontecer depois.</p>
  <div class="ini-grid">${caixa}</div>
  <p style="margin:18px 0 0"><button class="secondary" data-a="inipers">${inicioPers?"Concluir":"Personalizar esta página"}</button></p>`}
-document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="bq"){buscaQ=t.value;const r=$("#bres");if(r)r.innerHTML=buscaHTML(buscaQ)}});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="bq"){buscaQ=t.value;const r=$("#bres");if(r)r.innerHTML=buscaGlobalHTML(buscaQ)}});
 /* cópia de segurança: arquivo no aparelho */
 function copiaAgora(){const hoje=todayIso(),blob=new Blob([JSON.stringify(db)],{type:"application/json"}),a=document.createElement("a");
  a.href=URL.createObjectURL(blob);a.download=`entrelacos-copia-${hoje}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
@@ -3221,11 +3297,117 @@ function entrPosRender(){
 document.addEventListener("input",e=>{const t=e.target;if(!t)return;if(t.id==="entrq"){entr.q=t.value;const r=$("#entrres");if(r)r.innerHTML=entrResHTML()}else if(t.id==="entrmot")entr.motivo=t.value});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&entr.aberto)entrFechar()});
 
+/* ============ Entrelaços 2.0: reformulação para computador ============ */
+const LAY_KEY="bm-layout";
+let lay={sw:260,sideMin:false,rw:340,right:true,conc:false,abas:[],ativa:0},novaAbaProx=false,semAba=false,rcText="",avisos=[],avisosLidos=0,notifAberta=false;
+const desktop=()=>window.innerWidth>=1200;
+function layLoad(){try{const o=JSON.parse(localStorage.getItem(LAY_KEY)||"{}");lay={...lay,...o};if(!Array.isArray(lay.abas))lay.abas=[]}catch(e){}
+ try{avisos=JSON.parse(localStorage.getItem("bm-avisos")||"[]");avisosLidos=+localStorage.getItem("bm-avisos-lidos")||0}catch(e){}}
+function laySave(){try{localStorage.setItem(LAY_KEY,JSON.stringify(lay))}catch(e){}}
+function layApply(){const r=document.documentElement.style;r.setProperty("--sw",(lay.sideMin?76:lay.sw)+"px");r.setProperty("--rw",lay.rw+"px");
+ document.body.classList.toggle("side-min",!!lay.sideMin);document.body.classList.toggle("r-open",!!lay.right&&desktop())}
+const LABEL_ROTA={timeline:"Linha do tempo",pending:"Caixa de entrada",acervo:"Acervo Freud e Lacan",aficha:"Obra do acervo",livros:"Livros em PDF",bib:"Bibliografia",dicionario:"Dicionário pessoal",diss:"Dissertação",form:"Formalização",plano:"Planejamento",ritmo:"Ritmo de escrita",medidor:"Medidor",leituratextos:"Leitura de textos",artigos:"Artigos",regras:"Regras e normas",comentarios:"Comentários",comentario:"Comentário",dissbib:"Bibliografia da dissertação",busca:"Busca",config:"Configurações",batch:"Organizar pasta",auto:"Textos nomeados",dtexto:"Texto da dissertação"};
+function rotuloTab(r){const n=r.name;
+ if(n==="concept"){const c=C(r.id);return c?c.name:null}
+ if(["leitor","leituracap","escrever","artigo","artigointeiro","artsub"].includes(n)){return rotuloRota(r)||(n==="escrever"||n==="artsub"?"Escrever":null)}
+ if(n==="leituracaps"){const t=db.textos.find(y=>y.id===r.k&&!y.deleted);return t?t.nome:null}
+ if(n==="plano")return"Plano "+(r.k||"");
+ if(LABEL_ROTA[n])return LABEL_ROTA[n];
+ const e=NAV.find(([k])=>k===n);return e?(e[2]&&n!=="concepts"?e[1]:e[1]):"Início"}
+function layBoot(){layLoad();
+ if(desktop()||window.innerWidth>=900){const ab=lay.abas.filter(a=>a&&a.r&&rotuloTab(a.r));if(ab.length){lay.abas=ab;lay.ativa=Math.min(Math.max(0,lay.ativa),ab.length-1);route={...ab[lay.ativa].r}}}
+ if(!lay.abas.length){lay.abas=[{r:{...route},rot:rotuloTab(route)}];lay.ativa=0}
+ lay.abas.forEach(a=>a.rot=rotuloTab(a.r)||a.rot);
+ layHeaderInit();layApply();layResizers();laySave()}
+function abaAtualiza(r){if(semAba){semAba=false;return}const rot=rotuloTab(r)||"Início";
+ if(novaAbaProx){novaAbaProx=false;lay.abas.push({r:{...r},rot});lay.ativa=lay.abas.length-1}
+ else{if(!lay.abas.length)lay.abas=[{r:{},rot:""}];const a=lay.abas[lay.ativa]||lay.abas[0];a.r={...r};a.rot=rot}
+ if(lay.abas.length>12){lay.abas.shift();lay.ativa=Math.max(0,lay.ativa-1)}laySave()}
+function abasHTML(){return lay.abas.map((a,i)=>`<div class="dtab" aria-current="${i===lay.ativa}"><button data-a="abasel" data-i="${i}" title="${esc(a.rot||"")}">${esc(cutT(a.rot||"Aba",24))}</button>${lay.abas.length>1?`<button class="x" data-a="abafechar" data-i="${i}" aria-label="Fechar aba">×</button>`:""}</div>`).join("")+`<button class="dtab-novo" data-a="abanova" title="Nova aba (Ctrl+clique em um item também abre em nova aba)" aria-label="Nova aba">+</button>`}
+function dirHTML(){const c=ctxRota();let h=`<div class="dr-top"><b>${c?"Contexto":"Painel"}</b><button class="ibtn sm" data-a="layright" title="Recolher painel" aria-label="Recolher painel">›</button></div><div class="dr-body">`;
+ if(c){const o=entObj(c),v=vinculosDe(c);
+  h+=`<p class="dr-t"><span class="tag">${esc(o.d.r)}</span> ${esc(cutT(o.d.tit(o.x),90))}</p><button class="primary" data-a="entropen" style="width:100%">Entrelaçar</button><h3 class="entr-h">Entrelaçado com (${v.length})</h3>`+
+   (v.length?v.map(i=>`<button class="ini-link" data-a="irrota" data-r="${rotaAttr(i.d.rota(i.x))}"><span class="il-t"><span class="tag">${esc(i.d.r)}</span> ${esc(i.d.tit(i.x))}</span>${i.l.motivo?`<span class="il-s">${esc(i.l.motivo)}</span>`:""}</button>`).join(""):`<p class="hint">Nada entrelaçado ainda.</p>`);
+  let cit=[];
+  if(c.t==="books")cit=db.marks.filter(m=>m.bookId===c.id&&!m.deleted).map(m=>({x:m.text,s:m.printed?`p. ${m.printed} (PDF ${m.page})`:`PDF ${m.page}`}));
+  if(c.t==="capitulos"){const cp=db.capitulos.find(y=>y.id===c.id);cit=((cp&&cp.marcas)||[]).map(m=>({x:m.texto,s:m.obs||"Sublinhado"}))}
+  if(cit.length)h+=`<h3 class="entr-h">Citações e sublinhados (${cit.length})</h3>`+cit.slice(0,12).map(x=>`<div class="dr-cit"><span class="il-t">${esc(cutT(x.x,160))}</span><span class="il-s">${esc(x.s)}</span></div>`).join("");
+ }else{
+  const u=L("ideas").sort((a,b)=>b.ts.localeCompare(a.ts)).slice(0,5);
+  h+=`<h3 class="entr-h" style="margin-top:0">Capturar</h3><textarea id="rc" rows="3" placeholder="Escreva o que está pensando.">${esc(rcText)}</textarea><button class="primary" data-a="rcap" style="margin-top:8px;width:100%">Guardar</button><h3 class="entr-h">Pensamentos recentes</h3>`+(u.length?u.map(i=>{const c2=i.concepts.find(id=>C(id));return btnRota(c2?{name:"concept",id:c2}:{name:"pending"},cutT(i.text,110),fmtShort(i.ts))}).join(""):`<p class="hint">Suas ideias recentes aparecem aqui.</p>`)}
+ return h+`</div>`}
+function layRender(){const t=$("#dtabs");if(t)t.innerHTML=abasHTML();
+ const d=$("#dright");if(d){const a=document.activeElement;if(a&&a.id==="rc")rcText=a.value;d.innerHTML=dirHTML()}
+ const b=$("#bellN");if(b){const n=avisos.filter(x=>x.t>avisosLidos).length;b.textContent=n;b.hidden=!n}
+ layApply();laySave()}
+function layHeaderInit(){const h=$("#dtop");if(!h)return;
+ h.innerHTML=`<div class="ds-search"><span class="ico">${ICONE.busca}</span><input type="search" id="gq" placeholder="Buscar em tudo   ( / )" autocomplete="off" aria-label="Busca global"><div id="gres" hidden></div></div>
+ <button class="ibtn" data-a="nav" data-to="ia" title="Assistente IA" aria-label="Assistente IA">${ICONE.ia}</button>
+ <button class="ibtn" data-a="notif" title="Avisos" aria-label="Avisos">${ICONE.sino}<span id="bellN" class="bell-n" hidden>0</span></button>
+ <button class="ibtn" data-a="layright" title="Mostrar ou recolher o painel lateral" aria-label="Painel lateral">${ICONE.painel}</button>
+ <button class="ibtn" data-a="nav" data-to="config" title="Configurações" aria-label="Configurações">${ICONE.config}</button>
+ <button class="syncbtn" data-a="sync"></button><button class="themebtn" data-a="tema" aria-label="Alternar tema claro e escuro"></button><div id="notifpop" hidden></div>`;setSync()}
+function avisoAdd(m){if(!m)return;const u=avisos[0];if(u&&u.m===m&&Date.now()-u.t<4000)return;avisos.unshift({m:String(m),t:Date.now()});avisos=avisos.slice(0,25);try{localStorage.setItem("bm-avisos",JSON.stringify(avisos))}catch(e){}const b=$("#bellN");if(b){const n=avisos.filter(x=>x.t>avisosLidos).length;b.textContent=n;b.hidden=!n}}
+function notifHTML(){return `<div class="np-t">Avisos recentes</div>${avisos.length?avisos.slice(0,12).map(x=>`<div class="np-i"><span>${esc(x.m)}</span><small>${new Date(x.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</small></div>`).join(""):`<p class="hint" style="padding:8px 12px">Nenhum aviso.</p>`}`}
+function gresFechar(){const r=$("#gres");if(r){r.hidden=true;r.innerHTML=""}}
+function layResizers(){
+ if(!$("#dresL")){const l=document.createElement("div");l.id="dresL";l.title="Arraste para redimensionar o menu";document.body.appendChild(l);
+  const r=document.createElement("div");r.id="dresR";r.title="Arraste para redimensionar o painel";document.body.appendChild(r);
+  const arrasta=(el,fn)=>el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);const mv=ev=>{fn(ev.clientX);layApply()},up=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);laySave()};el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up)});
+  arrasta(l,x=>{if(lay.sideMin)return;lay.sw=Math.max(200,Math.min(380,Math.round(x)))});
+  arrasta(r,x=>{lay.rw=Math.max(260,Math.min(640,Math.round(window.innerWidth-12-x)))})}}
+document.addEventListener("input",e=>{const t=e.target;if(!t)return;
+ if(t.id==="rc")rcText=t.value;
+ if(t.id==="gq"){const q=t.value,r=$("#gres");if(!r)return;if(q.trim().length<2){gresFechar();return}
+  const res=buscaTudo(q).slice(0,8);r.hidden=false;r.innerHTML=res.length?res.map(x=>`<button class="ini-link" data-a="irrota" data-r="${rotaAttr(x.r)}"><span class="il-t"><span class="tag">${esc(x.t)}</span> ${esc(x.x)}</span></button>`).join("")+`<button class="ini-link" data-a="gbuscatudo"><span class="il-t">Ver todos os resultados</span></button>`:`<p class="hint" style="padding:8px 12px">Nada encontrado.</p>`}});
+document.addEventListener("keydown",e=>{const t=e.target,digita=t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||(t&&t.isContentEditable);
+ if(e.key==="/"&&!digita&&desktop()){e.preventDefault();const g=$("#gq");if(g)g.focus()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&desktop()){e.preventDefault();const g=$("#gq");if(g)g.focus()}
+ if(e.key==="Enter"&&t&&t.id==="gq"){buscaQ=t.value;gresFechar();t.value="";go({name:"busca"})}
+ if(e.key==="Escape"){gresFechar();if(notifAberta){notifAberta=false;const p=$("#notifpop");if(p)p.hidden=true}}});
+document.addEventListener("click",e=>{if(!e.target.closest(".ds-search"))gresFechar();if(notifAberta&&!e.target.closest("#notifpop")&&!e.target.closest('[data-a="notif"]')){notifAberta=false;const p=$("#notifpop");if(p)p.hidden=true}},true);
+window.addEventListener("resize",()=>{layApply();render()});
+/* ---- telas novas ---- */
+let bancoQ="";
+function citacoesLista(){const itens=[];
+ L("marks").forEach(m=>{const b=db.books.find(x=>x.id===m.bookId);itens.push({t:"PDF",id:m.id,x:m.text||"",fonte:`${b?String(b.name).replace(/\.pdf$/i,""):"Livro"} · ${m.printed?`p. ${m.printed} (PDF ${m.page})`:`PDF ${m.page}`}`,u:m.updatedAt||""})});
+ L("capitulos").forEach(c=>{const t=db.textos.find(y=>y.id===c.textoId&&!y.deleted);(c.marcas||[]).forEach(m=>itens.push({t:"Texto",id:c.id,x:m.texto||"",obs:m.obs||"",fonte:`${t?t.nome+" · ":""}${c.nome}`,u:c.updatedAt||""}))});
+ return itens.sort((a,b)=>b.u.localeCompare(a.u))}
+function citacoesHTML(q){const f=fold(q.trim()),it=citacoesLista().filter(i=>!f||fold(i.x+" "+(i.obs||"")+" "+i.fonte).includes(f));
+ return it.length?it.slice(0,80).map(i=>`<div class="cit-card"><p class="cit-x">“${esc(cutT(i.x,420))}”</p>${i.obs?`<p class="cit-o">${esc(i.obs)}</p>`:""}<div class="cit-f"><span class="tag">${i.t}</span> ${esc(i.fonte)} <button class="secondary" data-a="citabrir" data-t="${i.t}" data-id="${i.id}">Abrir a fonte</button></div></div>`).join("")+(it.length>80?`<p class="hint">Mostrando 80 de ${it.length}. Refine a busca.</p>`:""):`<div class="empty">${f?"Nenhuma citação encontrada.":"Ainda não há citações. Selecione um trecho em um livro em PDF ou na Leitura de textos."}</div>`}
+function vCitacoes(){const n=citacoesLista().length;
+ return `<h1>Banco de Citações</h1><p class="hint" style="margin:-6px 0 14px">Reúne as ${n} citações e sublinhados que você já fez nos livros em PDF e na Leitura de textos. Autor, edição, tradutor e o rastreio de onde cada passagem foi usada nos seus textos chegam na Etapa 3.</p><input type="search" id="bcq" placeholder="Buscar nas citações…" value="${esc(bancoQ)}" autocomplete="off" style="width:100%;margin-bottom:14px"><div id="bcres">${citacoesHTML(bancoQ)}</div>`}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="bcq"){bancoQ=e.target.value;const r=$("#bcres");if(r)r.innerHTML=citacoesHTML(bancoQ)}});
+function vIA(){const prov=aiProvider(),chave=(()=>{try{return!!localStorage.getItem("bm-ai-key-"+prov)}catch(e){return false}})();
+ return `<h1>Assistente IA</h1><p class="hint" style="margin:-6px 0 14px">Nenhum texto seu é enviado a um serviço de IA sem você acionar. A chave fica só neste aparelho.</p>
+ <div class="panel"><p style="margin:0 0 6px"><b>Provedor:</b> ${esc(prov)} · <b>Chave:</b> ${chave?"configurada":"ainda não configurada"}</p><p class="hint" style="margin:0">Hoje a IA já funciona para explicar trechos na Leitura de textos e para formalizar uma ideia (Acadêmica → Formalização). O assistente que consulta toda a sua base, com referências verificáveis, chega na Etapa 7.</p></div>
+ <div class="panel" style="margin-top:14px"><b>Configuração</b>${aiCfg()}</div>`}
+function vConfig(){return `<h1>Configurações</h1>
+ <div class="panel"><b>Aparência</b><p class="hint" style="margin:6px 0 10px">Alterna entre os temas escuro e claro.</p><button class="secondary" data-a="tema">Alternar tema</button></div>
+ <div class="panel" style="margin-top:14px"><b>Disposição dos painéis</b><p class="hint" style="margin:6px 0 10px">A disposição e as abas abertas são lembradas em cada aparelho.</p><button class="secondary" data-a="layreset">Restaurar a disposição original</button></div>
+ <div class="panel" style="margin-top:14px"><b>Inteligência artificial</b>${aiCfg()}</div>
+ <details class="ai-cfg" style="margin-top:14px"><summary class="hint" style="cursor:pointer">Ouvir os livros com a sua voz (ElevenLabs)</summary><div class="panel" style="margin-top:8px">${elCfg()}</div></details>`}
+/* restaurar cópia de segurança sem apagar o que foi criado depois */
+function restaurarCopia(d){normalizaDb(d);const agora=nowIso();let n=0;
+ for(const k of Object.keys(d)){if(!Array.isArray(d[k])||!Array.isArray(db[k]))continue;
+  for(const it of d[k]){if(!it||!it.id)continue;const i=db[k].findIndex(x=>x.id===it.id),novo={...it,updatedAt:agora};
+   if(i<0){db[k].push(novo);n++}else if(JSON.stringify({...db[k][i],updatedAt:0})!==JSON.stringify({...it,updatedAt:0})){db[k][i]=novo;n++}}}
+ for(const k of Object.keys(d.meta||{}))if(!(k in db.meta))db.meta[k]=d.meta[k];
+ changed();render();return n}
+document.addEventListener("change",e=>{const t=e.target;if(!t||t.id!=="restf"||!t.files||!t.files[0])return;const f=t.files[0];
+ f.text().then(txt=>{let d;try{d=JSON.parse(txt)}catch(er){toast("Este arquivo não é uma cópia de segurança do Entrelaços.");return}
+  if(!d||!Array.isArray(d.concepts)||!Array.isArray(d.ideas)){toast("Este arquivo não é uma cópia de segurança do Entrelaços.");return}
+  if(!confirm("Restaurar esta cópia? O conteúdo dela volta ao app, e o que você criou depois continua. Uma cópia do estado atual será baixada antes."))return;
+  copiaAgora();const n=restaurarCopia(d);toast(`Restauração concluída: ${n} ${n===1?"item recuperado":"itens recuperados"}.`)}).finally(()=>{t.value=""})});
+
 function espacoDe(n){
  if(["inicio","busca","timeline"].includes(n))return"inicio";
  if(["capture","pending"].includes(n))return"capture";
- if(["biblioteca","bib","acervo","aficha","livros","leitor"].includes(n))return"biblioteca";
- if(["concepts","concept","dicionario"].includes(n))return"concepts";
+ if(["biblioteca","bib","acervo","aficha","livros","leitor","dicionario"].includes(n))return"biblioteca";
+ if(["concepts","concept"].includes(n))return"concepts";
+ if(n==="citacoes")return"citacoes";
+ if(n==="ia")return"ia";
+ if(n==="config")return"";
  if(n==="escrita")return"escrita";
  if(["vida","diss","form","plano","ritmo","medidor","escrever","leituratextos","leituracaps","leituracap","artigos","artigo","artsub","artigointeiro","dtexto","comentarios","comentario","regras","dissbib"].includes(n))return"vida";
  if(n==="agenda")return"agenda";
@@ -3233,14 +3415,15 @@ function espacoDe(n){
  return"inicio"}
 function renderNav(){
  const cur=espacoDe(route.name),np=pending().length;
- $("#tabs").classList.toggle("cinco",NAV.length>4);$("#tabs").classList.toggle("oito",NAV.length>6);$("#tabs").innerHTML=NAV.map(([k,l,s])=>`<button data-a="nav" data-to="${k}" aria-current="${cur===k}"><span class="ti">${ICONE[k]||""}</span><span class="tl">${s||l}</span></button>`).join("");
- {const ar=$("#arte");if(ar)ar.dataset.v=ARTE_A.includes(route.name)?"a":"b"}
- $("#side").innerHTML=`<div class="topb"><span class="mark">${KNOT}</span><span class="brandbox"><span class="brand">Entrelaços</span><span class="brandsub">Pesquisa · Escrita · Comunicação · Escuta</span></span></div><div style="display:flex;align-items:flex-start"><button class="syncbtn" data-a="sync"></button><button class="themebtn" data-a="tema" aria-label="Alternar tema claro e escuro"></button></div>
- <nav>${NAV.map(([k,l])=>`<button data-a="nav" data-to="${k}" aria-current="${cur===k}">${l}</button>`).join("")}
- <button data-a="nav" data-to="timeline" aria-current="${route.name==="timeline"}">Linha do tempo</button></nav>
- <p class="sub">Seus conceitos</p><div class="cl">${sortedConcepts().map(c=>`<button data-a="open" data-id="${c.id}" aria-current="${route.name==="concept"&&route.id===c.id}"><span style="width:9px;height:9px;border-radius:50%;background:${c.color};display:inline-block;flex:none"></span>${esc(c.name)}</button>`).join("")}</div>`;
+ $("#tabs").classList.toggle("cinco",NAV.length>4);$("#tabs").classList.toggle("oito",NAV.length>6);$("#tabs").classList.toggle("dez",NAV.length>8);$("#tabs").innerHTML=NAV.map(([k,l,s])=>`<button data-a="nav" data-to="${k}" aria-current="${cur===k}"><span class="ti">${ICONE[k]||""}</span><span class="tl">${s||l}</span></button>`).join("");
+ {const ar=$("#arte");if(ar)ar.dataset.v=route.name==="inicio"?"a":["capture","biblioteca","concepts","citacoes","escrita","vida","agenda","arquivos","ia","config"].includes(route.name)?"s":"n"}
+ $("#side").innerHTML=`<div class="topb"><span class="mark">${KNOT}</span><span class="brandbox"><span class="brand">Entrelaços</span><span class="brandsub">Pesquisa · Escrita · Comunicação · Escuta</span></span><button class="ibtn sm sidemin" data-a="laysidemin" title="Recolher ou expandir o menu" aria-label="Recolher o menu">${lay.sideMin?"»":"«"}</button></div><div class="side-sync" style="display:flex;align-items:flex-start"><button class="syncbtn" data-a="sync"></button><button class="themebtn" data-a="tema" aria-label="Alternar tema claro e escuro"></button></div>
+ <nav>${NAV.map(([k,l])=>`<button data-a="nav" data-to="${k}" aria-current="${cur===k}" title="${esc(l)}"><span class="ni">${ICONE[k]||""}</span><span class="nl">${l}</span></button>`).join("")}
+ <button data-a="nav" data-to="timeline" aria-current="${route.name==="timeline"}" title="Linha do tempo"><span class="ni">${ICONE.timeline||""}</span><span class="nl">Linha do tempo</span></button></nav>
+ <p class="sub">Projetos ativos</p><div class="cl projs"><button data-a="nav" data-to="diss" aria-current="${route.name==="diss"}"><span class="dot"></span>Dissertação de mestrado</button>${L("artigos").slice(0,4).map(a=>`<button data-a="irrota" data-r="${rotaAttr({name:"artigo",k:a.id})}"><span class="dot"></span>${esc(cutT(a.nome,28))}</button>`).join("")}</div>
+ <p class="sub"><button class="sub-tog" data-a="laycon">${lay.conc?"▾":"▸"} Conceitos (${sortedConcepts().length})</button></p>${lay.conc?`<div class="cl">${sortedConcepts().map(c=>`<button data-a="open" data-id="${c.id}" aria-current="${route.name==="concept"&&route.id===c.id}"><span style="width:9px;height:9px;border-radius:50%;background:${c.color};display:inline-block;flex:none"></span>${esc(c.name)}</button>`).join("")}</div>`:""}`;
  setSync()}
-function render(){renderNav();$("#main").innerHTML=({inicio:vInicio,busca:vBusca,biblioteca:vBiblioteca,escrita:vEscrita,vida:vVida,agenda:vAgenda,arquivos:vArquivos,capture:vCapture,concepts:vConcepts,concept:vConcept,timeline:vTimeline,pending:vPending,batch:vBatch,bib:vBib,diss:vDiss,auto:vAuto,acervo:vAcervo,aficha:vAficha,form:vForm,plano:vPlano,ritmo:vRitmo,medidor:vMedidor,escrever:vEscrever,livros:vLivros,leitor:vLeitor,dicionario:vDicionario,leituratextos:vLeituraTextos,leituracaps:vLeituraCaps,leituracap:vLeituraCap,artigos:vArtigos,artigo:vArtigo,artsub:vArtSub,artigointeiro:vArtigoInteiro,dtexto:vDissTexto,comentarios:vComentarios,comentario:vComentario,regras:vRegras,dissbib:vDissBib}[route.name]||vInicio)();bind();$("#dicroot").innerHTML=dicPopDiv();entrPosRender();elAudioSync()}
+function render(){renderNav();$("#main").innerHTML=({citacoes:vCitacoes,ia:vIA,config:vConfig,inicio:vInicio,busca:vBusca,biblioteca:vBiblioteca,escrita:vEscrita,vida:vVida,agenda:vAgenda,arquivos:vArquivos,capture:vCapture,concepts:vConcepts,concept:vConcept,timeline:vTimeline,pending:vPending,batch:vBatch,bib:vBib,diss:vDiss,auto:vAuto,acervo:vAcervo,aficha:vAficha,form:vForm,plano:vPlano,ritmo:vRitmo,medidor:vMedidor,escrever:vEscrever,livros:vLivros,leitor:vLeitor,dicionario:vDicionario,leituratextos:vLeituraTextos,leituracaps:vLeituraCaps,leituracap:vLeituraCap,artigos:vArtigos,artigo:vArtigo,artsub:vArtSub,artigointeiro:vArtigoInteiro,dtexto:vDissTexto,comentarios:vComentarios,comentario:vComentario,regras:vRegras,dissbib:vDissBib}[route.name]||vInicio)();bind();$("#dicroot").innerHTML=dicPopDiv();entrPosRender();layRender();elAudioSync()}
 function softRender(){const a=document.activeElement;if(a&&$("#main").contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){renderNav()}else render()}
 function on(sel,ev,fn){const e=$(sel);if(e)e.addEventListener(ev,fn);return e}
 function bind(){
@@ -3278,6 +3461,17 @@ async function act(a,el){
   case "entreditsave":{const l=db.links.find(x=>x.id===id);if(l){l.motivo=($("#entrmoted").value||"").trim();touch(l);changed()}entr.editId=null;entrDesenhar();entrInlineAtualiza();return toast("Motivo salvo")}
   case "entrdesf":{const l=db.links.find(x=>x.id===id);if(l){l.deleted=true;touch(l);changed()}entrDesenhar();entrInlineAtualiza();return toast("Entrelaçamento desfeito. Os conteúdos continuam como estavam.")}
   case "entrir":{const r=rotaDe(el);entrFechar();if(r)return go(r);return}
+  case "abasel":{const i=+el.dataset.i;if(!lay.abas[i])return;lay.ativa=i;semAba=true;return go({...lay.abas[i].r})}
+  case "abafechar":{const i=+el.dataset.i;lay.abas.splice(i,1);if(!lay.abas.length)lay.abas=[{r:{name:"inicio"},rot:"Início"}];if(lay.ativa>=i)lay.ativa=Math.max(0,lay.ativa-(lay.ativa===i?0:1));lay.ativa=Math.min(lay.ativa,lay.abas.length-1);laySave();semAba=true;return go({...lay.abas[lay.ativa].r})}
+  case "abanova":{lay.abas.push({r:{name:"inicio"},rot:"Início"});lay.ativa=lay.abas.length-1;laySave();semAba=true;return go({name:"inicio"})}
+  case "layright":lay.right=!lay.right;laySave();layApply();return render();
+  case "laysidemin":lay.sideMin=!lay.sideMin;laySave();layApply();return render();
+  case "layreset":lay={...lay,sw:260,sideMin:false,rw:340,right:true,conc:false};laySave();layApply();return toast("Disposição restaurada");
+  case "laycon":lay.conc=!lay.conc;laySave();return render();
+  case "notif":{notifAberta=!notifAberta;const p=$("#notifpop");if(p){p.innerHTML=notifHTML();p.hidden=!notifAberta}if(notifAberta){avisosLidos=Date.now();try{localStorage.setItem("bm-avisos-lidos",String(avisosLidos))}catch(e){}const b=$("#bellN");if(b)b.hidden=true}return}
+  case "gbuscatudo":{const g=$("#gq");buscaQ=g?g.value:"";gresFechar();if(g)g.value="";return go({name:"busca"})}
+  case "rcap":{const t=($("#rc").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));rcText="";changed();render();return toast("Ideia guardada na Caixa de entrada")}
+  case "citabrir":{if(el.dataset.t==="PDF"){const m=db.marks.find(x=>x.id===id),b=m&&db.books.find(x=>x.id===m.bookId);if(!b)return toast("O livro desta citação não está mais no app.");b.lastPage=m.page;changed();return go({name:"leitor",k:b.id})}return go({name:"leituracap",k:id})}
   case "irrota":{const r=rotaDe(el);if(r)return go(r);return}
   case "inicap":{const t=($("#ic").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "inipers":inicioPers=!inicioPers;return render();
@@ -3361,11 +3555,11 @@ async function act(a,el){
  default:return actPlano(a,el)
  }}catch(e){if(e.message==="auth"){toast("Conecte ao Drive tocando no aviso de sincronização.");render()}else toast(e.message||"Algo deu errado.")}}
 function scrollPanel(){const p=$(".panel");if(p)p.scrollIntoView({block:"start",behavior:"smooth"})}
-document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&!el.disabled){e.preventDefault();act(el.dataset.a,el)}});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&!el.disabled){e.preventDefault();if((e.ctrlKey||e.metaKey)&&["nav","open","irrota","artopen","entrir"].includes(el.dataset.a))novaAbaProx=true;act(el.dataset.a,el)}});
 window.addEventListener("online",()=>{setSync();if(hasToken())sync(false)});
 window.addEventListener("offline",setSync);
 document.querySelectorAll(".mark[data-knot]").forEach(m=>m.innerHTML=KNOT);
-render();
+layBoot();render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 </script>
