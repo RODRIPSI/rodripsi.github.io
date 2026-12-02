@@ -579,6 +579,13 @@ input[type=date]{width:100%;background:var(--surface);border:1px solid var(--rul
  .entr-sheet{right:calc(var(--rw,340px) + 24px)!important}
 }
 @media (min-width:1200px){:root[data-theme="dark"] #arte[data-v="n"]~main,:root[data-theme="dark"] #arte[data-v="s"]~main{padding-top:26px}:root[data-theme="dark"] #arte[data-v="a"]~main{padding-top:84px}}
+
+.dr-sw{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.dr-sw button{border:0;background:none;color:inherit;padding:6px 12px;font-size:13px}
+.dr-sw button[aria-pressed="true"]{background:var(--gold,#E8BC52);color:#1a1200;font-weight:600}
+.cons-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}.cons-bar .secondary{padding:5px 10px}.cons-bar input{width:70px;padding:5px 8px}
+.cons-sel[hidden]{display:none}.cons-sel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.cons-sel button{font-size:13px;padding:7px 12px}
+.cons-wrap{overflow:auto;max-height:calc(100vh - 230px);border-radius:8px}.cons-wrap .lv-page{margin:0 auto}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -2058,7 +2065,7 @@ function vLeitor(){const b=book(route.k);if(!b)return vLivros();
  <div id="lvwrap"><div class="lv-load">${rd.loading?"Abrindo o livro…":""}</div></div>
  ${edPainel(b)}
  ${b.off!=null?`<p class="hint">Página impressa = página do PDF ${b.off>=0?"+ "+b.off:"− "+(-b.off)}. <button class="link" data-a="lvoffx">corrigir</button></p>`:""}
- <details class="block" ${ms.length?"":""}><summary>Sublinhados deste livro <span class="count">${ms.length}</span></summary>${ms.length?ms.map(m=>`<div class="lv-m"><p class="ct-q">“${esc(m.text.length>240?m.text.slice(0,240)+"…":m.text)}”</p><p class="hint" style="margin:3px 0 0">${m.printed?`p. ${esc(m.printed)} · `:""}PDF ${m.page} · ${m.dest==="plan"?`planejamento do ${esc(m.n||"")}`:"fragmento"}</p><textarea class="small lvmcom" data-id="${m.id}" rows="2" placeholder="Comentário sobre este trecho…" style="width:100%;margin-top:6px">${esc(m.coment||"")}</textarea><div class="row"><button class="link" data-a="lvjump" data-p="${m.page}">Ir à página</button>${m.dest==="plan"&&m.n?`<button class="link" data-a="lvplano" data-n="${esc(m.n)}" data-k="${m.k!=null?m.k:""}">Abrir no planejamento do ${esc(m.n)}</button>`:""}<button class="link" data-a="lvmdel" data-id="${m.id}">Apagar o sublinhado</button></div></div>`).join(""):`<p class="hint">Selecione um trecho no texto e toque em “Levar como citação”.</p>`}</details>
+ <details class="block" ${ms.length?"":""}><summary>Sublinhados deste livro <span class="count">${ms.length}</span></summary>${ms.length?ms.map(m=>`<div class="lv-m"><p class="ct-q">“${esc(m.text.length>240?m.text.slice(0,240)+"…":m.text)}”</p><p class="hint" style="margin:3px 0 0">${m.printed?`p. ${esc(m.printed)} · `:""}PDF ${m.page} · ${m.dest==="plan"?`planejamento do ${esc(m.n||"")}`:m.dest==="banco"?"Banco de Citações":"fragmento"}</p><textarea class="small lvmcom" data-id="${m.id}" rows="2" placeholder="Comentário sobre este trecho…" style="width:100%;margin-top:6px">${esc(m.coment||"")}</textarea><div class="row"><button class="link" data-a="lvjump" data-p="${m.page}">Ir à página</button>${m.dest==="plan"&&m.n?`<button class="link" data-a="lvplano" data-n="${esc(m.n)}" data-k="${m.k!=null?m.k:""}">Abrir no planejamento do ${esc(m.n)}</button>`:""}<button class="link" data-a="lvmdel" data-id="${m.id}">Apagar o sublinhado</button></div></div>`).join(""):`<p class="hint">Selecione um trecho no texto e toque em “Levar como citação”.</p>`}</details>
  <div id="lvsel" class="lv-sel" hidden><button class="primary" data-a="lvleva">Levar como citação</button><button class="secondary lv-dicb" data-a="lvdic">Marcar no dicionário</button><button class="secondary lv-dicb" data-a="lvia">Explicar com IA</button></div>
 
  ${iaLeit?`<div style="position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:32;max-width:560px;margin:0 auto;max-height:70vh;overflow-y:auto">${iaLeitBloco()}</div>`:""}`}
@@ -3301,7 +3308,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&entr.aberto)entrFec
 
 /* ============ Entrelaços 2.0: reformulação para computador ============ */
 const LAY_KEY="bm-layout";
-let lay={sw:260,sideMin:false,rw:340,right:true,conc:false,abas:[],ativa:0},novaAbaProx=false,semAba=false,rcText="",avisos=[],avisosLidos=0,notifAberta=false;
+let lay={sw:260,sideMin:false,rw:340,right:true,conc:false,abas:[],ativa:0,consMode:"ctx",consBook:"",consPage:1,consZoom:1},novaAbaProx=false,semAba=false,rcText="",avisos=[],avisosLidos=0,notifAberta=false;
 const desktop=()=>window.innerWidth>=1200;
 function layLoad(){try{const o=JSON.parse(localStorage.getItem(LAY_KEY)||"{}");lay={...lay,...o};if(!Array.isArray(lay.abas))lay.abas=[]}catch(e){}
  try{avisos=JSON.parse(localStorage.getItem("bm-avisos")||"[]");avisosLidos=+localStorage.getItem("bm-avisos-lidos")||0}catch(e){}}
@@ -3326,7 +3333,7 @@ function abaAtualiza(r){if(semAba){semAba=false;return}const rot=rotuloTab(r)||"
  else{if(!lay.abas.length)lay.abas=[{r:{},rot:""}];const a=lay.abas[lay.ativa]||lay.abas[0];a.r={...r};a.rot=rot}
  if(lay.abas.length>12){lay.abas.shift();lay.ativa=Math.max(0,lay.ativa-1)}laySave()}
 function abasHTML(){return lay.abas.map((a,i)=>`<div class="dtab" aria-current="${i===lay.ativa}"><button data-a="abasel" data-i="${i}" title="${esc(a.rot||"")}">${esc(cutT(a.rot||"Aba",24))}</button>${lay.abas.length>1?`<button class="x" data-a="abafechar" data-i="${i}" aria-label="Fechar aba">×</button>`:""}</div>`).join("")+`<button class="dtab-novo" data-a="abanova" title="Nova aba (Ctrl+clique em um item também abre em nova aba)" aria-label="Nova aba">+</button>`}
-function dirHTML(){const c=ctxRota();let h=`<div class="dr-top"><b>${c?"Contexto":"Painel"}</b><button class="ibtn sm" data-a="layright" title="Recolher painel" aria-label="Recolher painel">›</button></div><div class="dr-body">`;
+function dirHTML(){if(lay.consMode==="obra")return consHTML();const c=ctxRota();let h=`<div class="dr-top"><span class="dr-sw"><button aria-pressed="true" data-a="cmode" data-v="ctx">${c?"Contexto":"Painel"}</button><button aria-pressed="false" data-a="cmode" data-v="obra">Consultar obra</button></span><button class="ibtn sm" data-a="layright" title="Recolher painel" aria-label="Recolher painel">›</button></div><div class="dr-body">`;
  if(c){const o=entObj(c),v=vinculosDe(c);
   h+=`<p class="dr-t"><span class="tag">${esc(o.d.r)}</span> ${esc(cutT(o.d.tit(o.x),90))}</p><button class="primary" data-a="entropen" style="width:100%">Entrelaçar</button><h3 class="entr-h">Entrelaçado com (${v.length})</h3>`+
    (v.length?v.map(i=>`<button class="ini-link" data-a="irrota" data-r="${rotaAttr(i.d.rota(i.x))}"><span class="il-t"><span class="tag">${esc(i.d.r)}</span> ${esc(i.d.tit(i.x))}</span>${i.l.motivo?`<span class="il-s">${esc(i.l.motivo)}</span>`:""}</button>`).join(""):`<p class="hint">Nada entrelaçado ainda.</p>`);
@@ -3341,7 +3348,7 @@ function dirHTML(){const c=ctxRota();let h=`<div class="dr-top"><b>${c?"Contexto
 function layRender(){const t=$("#dtabs");if(t)t.innerHTML=abasHTML();
  const d=$("#dright");if(d){const a=document.activeElement;if(a&&a.id==="rc")rcText=a.value;d.innerHTML=dirHTML()}
  const b=$("#bellN");if(b){const n=avisos.filter(x=>x.t>avisosLidos).length;b.textContent=n;b.hidden=!n}
- layApply();laySave()}
+ layApply();laySave();try{consDraw()}catch(e){}}
 function layHeaderInit(){const h=$("#dtop");if(!h)return;
  h.innerHTML=`<div class="ds-search"><span class="ico">${ICONE.busca}</span><input type="search" id="gq" placeholder="Buscar em tudo   ( / )" autocomplete="off" aria-label="Busca global"><div id="gres" hidden></div></div>
  <button class="ibtn" data-a="nav" data-to="ia" title="Assistente IA" aria-label="Assistente IA">${ICONE.ia}</button>
@@ -3424,6 +3431,46 @@ function obrasHTML(lista){return lista.length?lista.map(g=>`<div class="panel" s
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="obq"){window.obrasQ=e.target.value;render();const i=$("#obq");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}});
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains("lvmcom"))return;const m=db.marks.find(x=>x.id===t.dataset.id);if(!m)return;m.coment=t.value.trim();touch(m);changed();toast("Comentário guardado")});
 
+/* ============ Etapa 2: consultar a obra original enquanto escreve ============ */
+let cons={docs:new Map(),loading:"",node:null,key:"",sel:null,err:""};
+function consHTML(){const b=book(lay.consBook),bs=L("books").slice().sort((x,y)=>obraNome(x).localeCompare(obraNome(y),"pt")),p=lay.consPage||1,tot=cons.docs.get(lay.consBook)?cons.docs.get(lay.consBook).numPages:0;
+ return `<div class="dr-top"><span class="dr-sw"><button aria-pressed="false" data-a="cmode" data-v="ctx">Contexto</button><button aria-pressed="true" data-a="cmode" data-v="obra">Consultar obra</button></span><button class="ibtn sm" data-a="layright" title="Recolher painel" aria-label="Recolher painel">›</button></div>
+ <div class="dr-body" style="padding:10px 12px">${bs.length?`<select id="cobra" aria-label="Obra a consultar" style="width:100%"><option value="">Escolher a obra…</option>${bs.map(x=>`<option value="${x.id}" ${x.id===lay.consBook?"selected":""}>${esc(cutT(obraNome(x)+(edTxt(x)?" – "+edTxt(x):""),64))}</option>`).join("")}</select>`:`<p class="hint">Nenhum livro ainda. Abra um PDF em Biblioteca → Ler um PDF.</p>`}
+ ${b?`<div class="cons-bar"><button class="secondary" data-a="cpg" data-d="-1" aria-label="Página anterior">‹</button><span id="cpn" class="hint" style="margin:0">${tot?`PDF ${p} de ${tot}${impressa(b,p)?` · p. ${esc(impressa(b,p))}`:""}`:"…"}</span><button class="secondary" data-a="cpg" data-d="1" aria-label="Próxima página">›</button><input type="text" inputmode="numeric" id="cir" placeholder="ir para" aria-label="Ir para a página do PDF"><button class="secondary" data-a="cz" data-d="-1" aria-label="Diminuir">−</button><button class="secondary" data-a="cz" data-d="1" aria-label="Aumentar">+</button><button class="secondary" data-a="cwide" title="Alargar ou estreitar o painel" aria-label="Alargar o painel">⇔</button></div>
+ <div id="cselbar" class="cons-sel" hidden><button class="primary" data-a="ccopia">Copiar com a referência</button><button class="secondary" data-a="cbanco">Guardar no Banco de Citações</button></div>
+ ${b.off==null?`<p class="hint" style="margin:6px 0">Número impresso das páginas não informado: a citação sairá com a página do PDF. Informe no leitor da obra.</p>`:""}
+ <div id="cvwrap" class="cons-wrap"></div>`:`<p class="hint" style="margin-top:10px">Escolha uma obra para lê-la ao lado do que você escreve. A obra e a página ficam lembradas.</p>`}</div>`}
+async function consDraw(){const w=$("#cvwrap");if(!w||lay.consMode!=="obra")return;const b=book(lay.consBook);if(!b)return;
+ let doc=cons.docs.get(b.id);
+ if(!doc){if(cons.loading===b.id)return;cons.loading=b.id;w.innerHTML=`<p class="hint">Abrindo a obra…</p>`;
+  try{const lib=await carregarPdfjs(),data=await(await api(`drive/v3/files/${b.fileId}?alt=media`)).arrayBuffer();doc=await lib.getDocument({data}).promise;cons.docs.forEach(d=>{try{d.destroy()}catch(e){}});cons.docs.clear();cons.docs.set(b.id,doc);cons.node=null;cons.key=""}
+  catch(e){cons.loading="";const m=e.message==="auth"?"Conecte ao Drive para abrir a obra.":"Não consegui abrir esta obra: "+e.message;const w2=$("#cvwrap");if(w2)w2.innerHTML=`<p class="err">${esc(m)}</p>`;return}
+  cons.loading="";if(lay.consBook!==b.id)return consDraw();const w3=$("#cvwrap");if(!w3)return;return consDraw()}
+ const p=Math.min(Math.max(1,lay.consPage||1),doc.numPages);lay.consPage=p;
+ const pn=$("#cpn");if(pn)pn.innerHTML=`PDF ${p} de ${doc.numPages}${impressa(b,p)?` · <b>p. ${esc(impressa(b,p))}</b>`:""}`;
+ const larg=Math.max(240,w.clientWidth-4),key=`${b.id}|${p}|${larg}|${lay.consZoom}`;
+ if(cons.node&&cons.key===key){w.innerHTML="";w.appendChild(cons.node);consMarcas(b,p);return}
+ const pg=await doc.getPage(p),v1=pg.getViewport({scale:1}),sc=larg/v1.width*lay.consZoom,vp=pg.getViewport({scale:sc}),dpr=Math.min(window.devicePixelRatio||1,2);
+ const node=document.createElement("div");node.className="lv-page";node.style.cssText=`width:${Math.floor(vp.width)}px;height:${Math.floor(vp.height)}px;--scale-factor:${sc};--user-unit:1;--total-scale-factor:${sc};--scale-round-x:1px;--scale-round-y:1px`;
+ const cv=document.createElement("canvas");cv.width=Math.floor(vp.width*dpr);cv.height=Math.floor(vp.height*dpr);cv.style.cssText=`width:${Math.floor(vp.width)}px;height:${Math.floor(vp.height)}px`;
+ const mk=document.createElement("div");mk.className="lv-marks";const tl=document.createElement("div");tl.className="textLayer";node.append(cv,mk,tl);
+ const w4=$("#cvwrap");if(!w4)return;w4.innerHTML="";w4.appendChild(node);cons.node=node;cons.key=key;
+ await pg.render({canvasContext:cv.getContext("2d"),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;
+ try{const tc=await pg.getTextContent();await new pdfLib.TextLayer({textContentSource:tc,container:tl,viewport:vp}).render();if(!tc.items.length)node.after(Object.assign(document.createElement("p"),{className:"warn",textContent:"Esta página não tem texto selecionável (parece ser uma imagem escaneada)."}))}catch(e){}
+ consMarcas(b,p)}
+function consMarcas(b,p){const box=cons.node&&cons.node.querySelector(".lv-marks");if(!box)return;box.innerHTML="";
+ L("marks").filter(m=>m.bookId===b.id&&m.page===p&&m.dest!=="dic").forEach(m=>(m.rects||[]).forEach(([x,y,w,h])=>{const d=document.createElement("div");d.className="lv-hl"+(m.dest==="plan"?" plan":"");d.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%`;box.appendChild(d)}))}
+function consSel(){const bar=$("#cselbar");if(!bar)return;const s=document.getSelection(),node=cons.node;
+ if(!s||s.isCollapsed||!node||!s.rangeCount||!node.contains(s.anchorNode)){bar.hidden=true;return}
+ const t=limparTexto(s.toString());if(t.length<3){bar.hidden=true;return}
+ const nb=node.getBoundingClientRect(),rs=[];for(const r of s.getRangeAt(0).getClientRects()){if(r.width<2||r.height<2)continue;rs.push([(r.left-nb.left)/nb.width,(r.top-nb.top)/nb.height,r.width/nb.width,r.height/nb.height].map(v=>Math.round(v*10000)/10000))}
+ cons.sel={text:t,rects:rs.slice(0,80)};bar.hidden=false}
+document.addEventListener("selectionchange",()=>{if(lay.consMode==="obra")consSel()});
+document.addEventListener("change",e=>{const t=e.target;if(!t)return;
+ if(t.id==="cobra"){lay.consBook=t.value;lay.consPage=(book(t.value)||{}).lastPage||1;cons.node=null;cons.key="";cons.sel=null;laySave();layRender()}
+ if(t.id==="cir"){const n=parseInt(t.value,10);if(n>0){lay.consPage=n;laySave();consDraw()}t.value=""}});
+function consCitacao(){const b=book(lay.consBook),s=cons.sel;if(!b||!s)return"";const p=lay.consPage,pg=impressa(b,p)?`p. ${impressa(b,p)}`:`PDF ${p}`;return `“${s.text}” (${edFonte(b,pg)})`}
+
 function espacoDe(n){
  if(["inicio","busca","timeline"].includes(n))return"inicio";
  if(["capture","pending"].includes(n))return"capture";
@@ -3497,6 +3544,12 @@ async function act(a,el){
   case "rcap":{const t=($("#rc").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));rcText="";changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "citabrir":{if(el.dataset.t==="PDF"){const m=db.marks.find(x=>x.id===id),b=m&&db.books.find(x=>x.id===m.bookId);if(!b)return toast("O livro desta citação não está mais no app.");b.lastPage=m.page;changed();return go({name:"leitor",k:b.id})}return go({name:"leituracap",k:id})}
   case "bed":{const b=db.books.find(x=>x.id===el.dataset.id);if(!b)return;const g=k=>(($("#bed-"+k)||{}).value||"").trim();b.ed={tradutor:g("tradutor"),editora:g("editora"),cidade:g("cidade"),ano:g("ano"),volume:g("volume"),idioma:g("idioma")};touch(b);changed();toast("Dados da edição guardados");return render()}
+  case "cmode":lay.consMode=el.dataset.v;laySave();if(!lay.right){lay.right=true;layApply()}return layRender();
+  case "cpg":{const doc=cons.docs.get(lay.consBook);if(!doc)return;lay.consPage=Math.min(doc.numPages,Math.max(1,(lay.consPage||1)+ +el.dataset.d));const b=book(lay.consBook);if(b){b.lastPage=lay.consPage}laySave();return consDraw()}
+  case "cz":lay.consZoom=Math.min(3,Math.max(.6,Math.round((lay.consZoom+ +el.dataset.d*.2)*10)/10));laySave();return consDraw();
+  case "cwide":lay.rw=lay.rw<520?620:340;laySave();layApply();return consDraw();
+  case "ccopia":{const t=consCitacao();if(!t)return;try{navigator.clipboard.writeText(t).then(()=>toast("Citação copiada com a referência"),()=>toast("Não consegui copiar. Selecione e copie manualmente."))}catch(e){toast("Não consegui copiar.")}return}
+  case "cbanco":{const b=book(lay.consBook),s=cons.sel;if(!b||!s)return;const p=lay.consPage;db.marks.push(touch({id:uid("m"),bookId:b.id,page:p,rects:s.rects,text:s.text,printed:impressa(b,p),dest:"banco"}));changed();const sl=document.getSelection();if(sl)sl.removeAllRanges();cons.sel=null;toast("Guardada no Banco de Citações");return render()}
   case "irrota":{const r=rotaDe(el);if(r)return go(r);return}
   case "inicap":{const t=($("#ic").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "inipers":inicioPers=!inicioPers;return render();
