@@ -604,6 +604,27 @@ input[type=date]{width:100%;background:var(--surface);border:1px solid var(--rul
 .mpan{border:1px solid var(--rule);border-radius:16px;padding:14px;background:var(--surface);align-self:start}
 .rel-row{border-top:1px solid var(--rule);padding:8px 0}.rel-k{font-weight:600}.rel-row select,.rel-row input{font-size:13px;padding:5px 8px;max-width:100%}.rel-row input{width:100%}
 .relform{border:1px solid var(--gold,#E8BC52);border-radius:12px;padding:10px;margin:0 0 12px;display:flex;flex-direction:column;gap:2px}
+
+.edhead{display:flex;gap:12px;align-items:center;margin:4px 0 10px}.edhead input{flex:1;font-family:var(--serif);font-size:26px;font-weight:600;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:6px 2px}
+.edtb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;position:sticky;top:0;z-index:4;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:6px;margin-bottom:12px}
+.edb{border:1px solid transparent;background:none;color:inherit;border-radius:8px;padding:6px 10px;font-size:13.5px;min-width:34px}.edb:hover{border-color:var(--gold,#E8BC52)}.edtb .sep{width:1px;height:22px;background:var(--rule);margin:0 4px}
+.edgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.edout{display:none}
+@media (min-width:1200px){.edgrid{grid-template-columns:170px minmax(0,1fr)}.edout{display:block;position:sticky;top:64px;align-self:start;max-height:70vh;overflow:auto}}
+.edo{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;padding:4px 6px;font-size:13px;border-radius:6px}.edo:hover{background:var(--soft)}.edo.l2{padding-left:16px}.edo.l3{padding-left:28px;color:var(--muted)}
+.edit{font-family:var(--serif);font-size:18px;line-height:1.75;min-height:62vh;padding:26px 30px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);outline:none;counter-reset:fn}
+.edit:focus{border-color:var(--gold,#E8BC52)}.edit p{margin:0 0 .9em;text-indent:1.6em}.edit h1{font-size:1.5em;text-transform:uppercase;margin:1.2em 0 .5em}.edit h2{font-size:1.25em;margin:1em 0 .4em}.edit h3{font-size:1.1em;font-style:italic;margin:1em 0 .4em}
+.edit blockquote{margin:1em 0 1em 3em;font-size:.88em;line-height:1.4}.edit ul,.edit ol{margin:0 0 .9em 1.4em}
+.cit{background:rgba(232,188,82,.16);border-bottom:1px dotted var(--gold,#E8BC52);cursor:pointer;border-radius:3px;padding:0 2px}.cit:hover{background:rgba(232,188,82,.32)}.cit::after{content:" ↗";color:var(--gold,#E8BC52);font-size:.8em;font-family:var(--sans,sans-serif)}#printroot .cit::after{content:none}
+sup.fn{counter-increment:fn;cursor:pointer}sup.fn::after{content:counter(fn);color:var(--gold,#E8BC52);font-weight:700;font-size:.75em}
+.fnrow{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px}.fnrow b{width:22px;padding-top:8px;color:var(--gold,#E8BC52)}.fnrow textarea{flex:1;font-size:14px}
+.edrefs p{font-size:14.5px;margin:0 0 10px;text-indent:0}
+.edres{border-top:1px solid var(--rule);padding:8px 0}.ver-row{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--rule);padding:8px 0;font-size:13.5px}
+.edsair{position:fixed;top:12px;right:16px;z-index:50;background:var(--surface);color:inherit;border:1px solid var(--gold,#E8BC52);border-radius:999px;padding:8px 14px}.edsair[hidden]{display:none}
+body.foco .side,body.foco .dtop,body.foco .dtabs,body.foco .dright,body.foco #dresL,body.foco #dresR,body.foco .tabs,body.foco #arte,body.foco #entrfab,body.foco .edout{display:none!important}
+body.foco .app{grid-template-columns:minmax(0,1fr)!important}body.foco main{max-width:820px;margin:0 auto}
+#printroot{display:none}
+@media (min-width:1200px){#arte-pe{display:none}}
+@media print{body.printing-ed>*:not(#printroot){display:none!important}body.printing-ed #printroot{display:block!important;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5;color:#000;background:#fff}#printroot p{text-indent:1.25cm;text-align:justify;margin:0}#printroot blockquote{margin:6pt 0 6pt 4cm;font-size:10pt;line-height:1.15}#printroot h1,#printroot h2{font-size:12pt}#printroot .cit{background:none;border:0}#printroot sup.fn{counter-increment:pf}#printroot sup.fn::after{content:counter(pf);color:#000}#printroot{counter-reset:pf}@page{size:A4;margin:3cm 2cm 2cm 3cm}}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -650,8 +671,8 @@ const fmtFull=ts=>new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"
 const brDate=iso=>iso?iso.slice(0,10).split("-").reverse().join("/"):"";
 
 /* ---------- dados ---------- */
-function seed(){return{version:1,concepts:SEED.map((n,i)=>({id:"seed-"+slug(n),name:n,color:PALETTE[i%PALETTE.length],updatedAt:"2026-01-01T00:00:00.000Z"})),refs:[],ideas:[],docs:[],subs:[],chapters:[],symbols:[],plans:[],sends:[],ritmo:[],books:[],marks:[],rascunhos:[],glossario:[],textos:[],capitulos:[],artigos:[],artsubs:[],comdocs:[],regras:[],links:[],usos:[],meta:{}}}
-function loadLocal(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos"])d[k]=d[k]||[];d.meta=d.meta||{};return d}if(localStorage.getItem(KEY+"-idb")){dbPronto=false}}catch(e){}return seed()}
+function seed(){return{version:1,concepts:SEED.map((n,i)=>({id:"seed-"+slug(n),name:n,color:PALETTE[i%PALETTE.length],updatedAt:"2026-01-01T00:00:00.000Z"})),refs:[],ideas:[],docs:[],subs:[],chapters:[],symbols:[],plans:[],sends:[],ritmo:[],books:[],marks:[],rascunhos:[],glossario:[],textos:[],capitulos:[],artigos:[],artsubs:[],comdocs:[],regras:[],links:[],usos:[],escritos:[],meta:{}}}
+function loadLocal(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos"])d[k]=d[k]||[];d.meta=d.meta||{};return d}if(localStorage.getItem(KEY+"-idb")){dbPronto=false}}catch(e){}return seed()}
 var dbPronto=true;let db=loadLocal();
 function idbDados(){return new Promise((res,rej)=>{const r=indexedDB.open("bm-dados",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbPutDados(txt){const d=await idbDados();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(txt,"db");t.oncomplete=()=>{d.close();res(true)};t.onerror=()=>{d.close();rej(t.error)}})}
@@ -665,7 +686,7 @@ function saveLocal(){
    .catch(()=>{if(!lsOk)toast("Não foi possível salvar no aparelho.")})
    .finally(()=>{salvandoIdb=false;if(salvarDeNovo){salvarDeNovo=false;grava()}})};
  grava()}
-function normalizaDb(d){for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos"])d[k]=d[k]||[];d.meta=d.meta||{};return d}
+function normalizaDb(d){for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos"])d[k]=d[k]||[];d.meta=d.meta||{};return d}
 const L=k=>db[k].filter(x=>!x.deleted);
 const C=id=>db.concepts.find(c=>c.id===id&&!c.deleted);
 const R=id=>db.refs.find(r=>r.id===id&&!r.deleted);
@@ -679,7 +700,7 @@ if(!dbPronto)idbGetDados().then(t=>{if(t){db=normalizaDb(JSON.parse(t))}dbPronto
 function merge(a,b){
  const out={version:1,meta:{...(b.meta||{}),...(a.meta||{})}};
  if(((b.meta||{}).lastBackup||"")>((a.meta||{}).lastBackup||""))out.meta.lastBackup=b.meta.lastBackup;
- for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos"]){const m=new Map();for(const x of(b[k]||[]))m.set(x.id,x);
+ for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos"]){const m=new Map();for(const x of(b[k]||[]))m.set(x.id,x);
   for(const x of(a[k]||[])){const y=m.get(x.id);if(!y||(x.updatedAt||"")>=(y.updatedAt||""))m.set(x.id,x)}out[k]=[...m.values()]}
  return out}
 function makeConcept(name){name=name.trim();if(!name){toast("Digite o nome do conceito.");return null}
@@ -3197,8 +3218,9 @@ function vEscrita(){const na=L("artigos").length;
  return hubPag("Minha escrita","Tudo o que você está produzindo.",[
   hubCard("vida","Dissertação","Estrutura, planejamento, texto atual e ritmo de escrita."),
   hubCard("artigos","Artigos","Seus artigos e os subtítulos de cada um.",na?`${na} ${na===1?"artigo":"artigos"}`:""),
-  hubCard("dtexto","Texto da dissertação","O texto atual da pesquisa.")],
-  "Ensaios, textos autorais, aulas e versões chegam na Etapa 3, ligados às ideias que lhes deram origem.")}
+  hubCard("dtexto","Texto da dissertação","O texto atual da pesquisa."),
+  hubCard("escritos","Textos autorais","Editor com citações ligadas às obras, notas de rodapé, referências ABNT, versões e Word.",L("escritos").length?`${L("escritos").length} ${L("escritos").length===1?"texto":"textos"}`:"")],
+  "Os textos autorais convivem com os rascunhos por blocos: nada do que você já escreveu foi alterado.")}
 function vVida(){
  return hubPag("Vida acadêmica","Mestrado, pesquisa e formação.",[
   hubCard("diss","Dissertação","Pergunta de pesquisa, capítulos, planejamento, medidor de produção, comentários e regras."),
@@ -3335,9 +3357,10 @@ function layLoad(){try{const o=JSON.parse(localStorage.getItem(LAY_KEY)||"{}");l
 function laySave(){try{localStorage.setItem(LAY_KEY,JSON.stringify(lay))}catch(e){}}
 function layApply(){const r=document.documentElement.style;r.setProperty("--sw",(lay.sideMin?76:lay.sw)+"px");r.setProperty("--rw",lay.rw+"px");
  document.body.classList.toggle("side-min",!!lay.sideMin);document.body.classList.toggle("r-open",!!lay.right&&desktop())}
-const LABEL_ROTA={verifcit:"Verificação de citações",ficha:"Fichamento",buscalivros:"Busca nos livros",obras:"Obras e edições",timeline:"Linha do tempo",pending:"Caixa de entrada",acervo:"Acervo Freud e Lacan",aficha:"Obra do acervo",livros:"Livros em PDF",bib:"Bibliografia",dicionario:"Dicionário pessoal",diss:"Dissertação",form:"Formalização",plano:"Planejamento",ritmo:"Ritmo de escrita",medidor:"Medidor",leituratextos:"Leitura de textos",artigos:"Artigos",regras:"Regras e normas",comentarios:"Comentários",comentario:"Comentário",dissbib:"Bibliografia da dissertação",busca:"Busca",config:"Configurações",batch:"Organizar pasta",auto:"Textos nomeados",dtexto:"Texto da dissertação"};
+const LABEL_ROTA={escritos:"Textos autorais",verifcit:"Verificação de citações",ficha:"Fichamento",buscalivros:"Busca nos livros",obras:"Obras e edições",timeline:"Linha do tempo",pending:"Caixa de entrada",acervo:"Acervo Freud e Lacan",aficha:"Obra do acervo",livros:"Livros em PDF",bib:"Bibliografia",dicionario:"Dicionário pessoal",diss:"Dissertação",form:"Formalização",plano:"Planejamento",ritmo:"Ritmo de escrita",medidor:"Medidor",leituratextos:"Leitura de textos",artigos:"Artigos",regras:"Regras e normas",comentarios:"Comentários",comentario:"Comentário",dissbib:"Bibliografia da dissertação",busca:"Busca",config:"Configurações",batch:"Organizar pasta",auto:"Textos nomeados",dtexto:"Texto da dissertação"};
 function rotuloTab(r){const n=r.name;
  if(n==="concept"){const c=C(r.id);return c?c.name:null}
+ if(n==="editor"){const e=escrito(r.k);return e?cutT(e.titulo||"Sem título",24):null}
  if(["leitor","leituracap","escrever","artigo","artigointeiro","artsub"].includes(n)){return rotuloRota(r)||(n==="escrever"||n==="artsub"?"Escrever":null)}
  if(n==="leituracaps"){const t=db.textos.find(y=>y.id===r.k&&!y.deleted);return t?t.nome:null}
  if(n==="plano")return"Plano "+(r.k||"");
@@ -3353,7 +3376,7 @@ function abaAtualiza(r){if(semAba){semAba=false;return}const rot=rotuloTab(r)||"
  else{if(!lay.abas.length)lay.abas=[{r:{},rot:""}];const a=lay.abas[lay.ativa]||lay.abas[0];a.r={...r};a.rot=rot}
  if(lay.abas.length>12){lay.abas.shift();lay.ativa=Math.max(0,lay.ativa-1)}laySave()}
 function abasHTML(){return lay.abas.map((a,i)=>`<div class="dtab" aria-current="${i===lay.ativa}"><button data-a="abasel" data-i="${i}" title="${esc(a.rot||"")}">${esc(cutT(a.rot||"Aba",24))}</button>${lay.abas.length>1?`<button class="x" data-a="abafechar" data-i="${i}" aria-label="Fechar aba">×</button>`:""}</div>`).join("")+`<button class="dtab-novo" data-a="abanova" title="Nova aba (Ctrl+clique em um item também abre em nova aba)" aria-label="Nova aba">+</button>`}
-function dirHTML(){if(lay.consMode==="obra")return consHTML();const c=ctxRota();let h0=usosPainelHTML();let h=`<div class="dr-top"><span class="dr-sw"><button aria-pressed="true" data-a="cmode" data-v="ctx">${c?"Contexto":"Painel"}</button><button aria-pressed="false" data-a="cmode" data-v="obra">Consultar obra</button></span><button class="ibtn sm" data-a="layright" title="Recolher painel" aria-label="Recolher painel">›</button></div><div class="dr-body">${h0}`;
+function dirHTML(){if(lay.consMode==="obra")return consHTML();if(route.name==="editor")return editorDir();const c=ctxRota();let h0=usosPainelHTML();let h=`<div class="dr-top"><span class="dr-sw"><button aria-pressed="true" data-a="cmode" data-v="ctx">${c?"Contexto":"Painel"}</button><button aria-pressed="false" data-a="cmode" data-v="obra">Consultar obra</button></span><button class="ibtn sm" data-a="layright" title="Recolher painel" aria-label="Recolher painel">›</button></div><div class="dr-body">${h0}`;
  if(c){const o=entObj(c),v=vinculosDe(c);
   h+=`<p class="dr-t"><span class="tag">${esc(o.d.r)}</span> ${esc(cutT(o.d.tit(o.x),90))}</p><button class="primary" data-a="entropen" style="width:100%">Entrelaçar</button><h3 class="entr-h">Entrelaçado com (${v.length})</h3>`+
    (v.length?v.map(i=>`<button class="ini-link" data-a="irrota" data-r="${rotaAttr(i.d.rota(i.x))}"><span class="il-t"><span class="tag">${esc(i.d.r)}</span> ${esc(i.d.tit(i.x))}</span>${i.l.motivo?`<span class="il-s">${esc(i.l.motivo)}</span>`:""}</button>`).join(""):`<p class="hint">Nada entrelaçado ainda.</p>`);
@@ -3393,7 +3416,7 @@ document.addEventListener("keydown",e=>{const t=e.target,digita=t&&/INPUT|TEXTAR
  if(e.key==="/"&&!digita&&desktop()){e.preventDefault();const g=$("#gq");if(g)g.focus()}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&desktop()){e.preventDefault();const g=$("#gq");if(g)g.focus()}
  if(e.key==="Enter"&&t&&t.id==="gq"){buscaQ=t.value;gresFechar();t.value="";go({name:"busca"})}
- if(e.key==="Escape"){gresFechar();if(notifAberta){notifAberta=false;const p=$("#notifpop");if(p)p.hidden=true}}});
+ if(e.key==="Escape"){if(ed.foco){ed.foco=false;document.body.classList.remove("foco");const b=$(".edsair");if(b)b.hidden=true}gresFechar();if(notifAberta){notifAberta=false;const p=$("#notifpop");if(p)p.hidden=true}}});
 document.addEventListener("click",e=>{if(!e.target.closest(".ds-search"))gresFechar();if(notifAberta&&!e.target.closest("#notifpop")&&!e.target.closest('[data-a="notif"]')){notifAberta=false;const p=$("#notifpop");if(p)p.hidden=true}},true);
 window.addEventListener("resize",()=>{layApply();render()});
 /* ---- telas novas ---- */
@@ -3458,7 +3481,7 @@ function consHTML(){const b=book(lay.consBook),bs=L("books").slice().sort((x,y)=
  return `<div class="dr-top"><span class="dr-sw"><button aria-pressed="false" data-a="cmode" data-v="ctx">Contexto</button><button aria-pressed="true" data-a="cmode" data-v="obra">Consultar obra</button></span><button class="ibtn sm" data-a="layright" title="Recolher painel" aria-label="Recolher painel">›</button></div>
  <div class="dr-body" style="padding:10px 12px">${bs.length?`<select id="cobra" aria-label="Obra a consultar" style="width:100%"><option value="">Escolher a obra…</option>${bs.map(x=>`<option value="${x.id}" ${x.id===lay.consBook?"selected":""}>${esc(cutT(obraNome(x)+(edTxt(x)?" – "+edTxt(x):""),64))}</option>`).join("")}</select>`:`<p class="hint">Nenhum livro ainda. Abra um PDF em Biblioteca → Ler um PDF.</p>`}
  ${b?`<div class="cons-bar"><button class="secondary" data-a="cpg" data-d="-1" aria-label="Página anterior">‹</button><span id="cpn" class="hint" style="margin:0">${tot?`PDF ${p} de ${tot}${impressa(b,p)?` · p. ${esc(impressa(b,p))}`:""}`:"…"}</span><button class="secondary" data-a="cpg" data-d="1" aria-label="Próxima página">›</button><input type="text" inputmode="numeric" id="cir" placeholder="ir para" aria-label="Ir para a página do PDF"><button class="secondary" data-a="cz" data-d="-1" aria-label="Diminuir">−</button><button class="secondary" data-a="cz" data-d="1" aria-label="Aumentar">+</button><button class="secondary" data-a="cwide" title="Alargar ou estreitar o painel" aria-label="Alargar o painel">⇔</button></div>
- <div id="cselbar" class="cons-sel" hidden><span class="cores" aria-label="Cor do sublinhado">${corBtns("ccor","",cons.cor||"")}</span><button class="primary" data-a="ccopia">Copiar com a referência</button><button class="secondary" data-a="cbanco">Guardar no Banco de Citações</button></div>
+ <div id="cselbar" class="cons-sel" hidden><span class="cores" aria-label="Cor do sublinhado">${corBtns("ccor","",cons.cor||"")}</span><button class="primary" data-a="ccopia">Copiar com a referência</button><button class="secondary" data-a="cbanco">Guardar no Banco de Citações</button>${route.name==="editor"?`<button class="primary" data-a="cinserir">Inserir no texto</button>`:""}</div>
  ${b.off==null?`<p class="hint" style="margin:6px 0">Número impresso das páginas não informado: a citação sairá com a página do PDF. Informe no leitor da obra.</p>`:""}
  <div id="cvwrap" class="cons-wrap"></div>`:`<p class="hint" style="margin-top:10px">Escolha uma obra para lê-la ao lado do que você escreve. A obra e a página ficam lembradas.</p>`}</div>`}
 async function consDraw(){const w=$("#cvwrap");if(!w||lay.consMode!=="obra")return;const b=book(lay.consBook);if(!b)return;
@@ -3545,6 +3568,7 @@ const contem=(q,f)=>{const a=bigr(q);if(!a.size)return 0;const b=bigr(f);let n=0
 function fontesTexto(){const out=[];
  L("rascunhos").forEach(r=>(r.blocos||[]).forEach((b,i)=>b.texto&&out.push({id:r.id+"#"+(b.id||i),tipo:"rasc",rot:`Rascunho ${r.n}`,rota:{name:"escrever",k:r.n},texto:b.texto})));
  L("artsubs").forEach(a=>(a.blocos||[]).forEach((b,i)=>b.texto&&out.push({id:a.id+"#"+(b.id||i),tipo:"art",rot:`${(artigoOf(a.artigoId)||{}).nome||"Artigo"} · ${cutT(a.titulo||a.nome||a.title||"§"+a.n,30)}`,rota:{name:"artsub",k:a.id},texto:b.texto})));
+ L("escritos").forEach(e=>{const cs=[...new DOMParser().parseFromString("<body>"+(e.html||"")+"</body>","text/html").querySelectorAll(".cit[data-mid]")].map(x=>{const m=db.marks.find(y=>y.id===x.dataset.mid);return m&&m.text?`“${m.text}”`:""}).filter(Boolean);out.push({id:e.id+"#0",tipo:"esc",rot:"Texto: "+cutT(e.titulo||"Sem título",36),rota:{name:"editor",k:e.id},texto:edTexto(e.html)+"\n"+cs.join("\n")})});
  L("ideas").forEach(i=>out.push({id:i.id,tipo:"ideia",rot:"Fragmento: "+cutT(i.text,36),rota:(()=>{const c=(i.concepts||[]).find(id=>C(id));return c?{name:"concept",id:c}:{name:"pending"}})(),texto:i.text}));
  return out}
 function marcasFontes(){return L("marks").filter(m=>m.dest!=="dic"&&m.text).map(m=>({m,n:nrm(m.text)}))}
@@ -3575,7 +3599,7 @@ async function verificarTextos(so){const fs=fontesTexto().filter(f=>!so||so(f)),
    if(u){Object.assign(u,nv);touch(u)}else{db.usos.push(touch(nv))}n++;
    if(n%5===0)await new Promise(r=>setTimeout(r,0))}}
  db.usos.forEach(u=>{if(!u.deleted&&!u.humano&&u.tipo!=="colado"&&!vistos.has(u.id)&&(!so||fs.some(f=>f.id===u.src))){u.deleted=true;touch(u)}});
- verBusy=null;changed();render();return n}
+ verBusy=null;changed();if(route.name==="editor"){layRender();edPos()}else render();return n}
 function hashS(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
 const usosAtivos=()=>L("usos");
 const usosDeMark=mid=>usosAtivos().filter(u=>u.markId===mid&&(u.estado==="confirmada"||u.vinculo));
@@ -3599,7 +3623,7 @@ function vVerifCit(){if(!blCarregado){blCarregado=true;Promise.all(L("books").ma
 function abrirFonteUso(u,i){const c=(u.cands||[])[i||0],bid=u.bookId||(c&&c.bookId),pg=u.page||(c&&c.page);const b=book(bid);if(!b)return toast("A obra desta citação não está mais no app.");
  if(desktop()){lay.consMode="obra";lay.consBook=b.id;lay.consPage=pg||1;lay.right=true;cons.node=null;cons.key="";laySave();layApply();return layRender()}
  b.lastPage=pg||b.lastPage||1;changed();go({name:"leitor",k:b.id})}
-function usosPainelHTML(){const n=route.name;let pre=null;
+function usosPainelHTML(){const n=route.name;let pre=null;if(n==="editor")pre=route.k+"#";else 
  if(n==="escrever"){const r=L("rascunhos").find(x=>x.n===route.k);pre=r?r.id+"#":null}else if(n==="artsub")pre=route.k+"#";
  if(!pre)return"";const us=usosAtivos().filter(u=>String(u.src).startsWith(pre));
  return `<h3 class="entr-h" style="margin-top:0">Citações neste texto (${us.length})</h3><button class="secondary" data-a="verestes" style="width:100%;margin-bottom:8px">Verificar as citações deste texto</button>`+(us.length?us.map(u=>{const [l,c]=ESTADOS[u.estado]||ESTADOS.aguardando;return `<button class="ini-link" data-a="usoabrir" data-id="${u.id}"><span class="il-t"><span class="cor-dot" style="background:${c}"></span>${esc(cutT(u.quote,90))}</span><span class="il-s">${l}${origUso(u)?" · "+esc(cutT(origUso(u),60)):""}</span></button>`}).join(""):`<p class="hint">Nenhuma citação entre aspas verificada ainda neste texto.</p>`)+`<hr style="border:0;border-top:1px solid var(--rule);margin:12px 0">`}
@@ -3679,6 +3703,108 @@ document.addEventListener("change",e=>{const t=e.target;if(!t)return;
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.closest&&t.closest(".relform")&&t.name)mapa.form[t.name]=t.value});
 document.addEventListener("keydown",e=>{const t=e.target;if((e.key==="Enter"||e.key===" ")&&t&&t.classList&&t.classList.contains("mnode")){e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 
+/* ============ Etapa 5: ambiente de escrita ============ */
+const escrito=id=>db.escritos.find(x=>x.id===id&&!x.deleted);
+const escritosOrd=()=>L("escritos").sort((a,b)=>(b.updatedAt||"").localeCompare(a.updatedAt||""));
+let ed={range:null,dirty:false,timer:null,foco:false,novo:false,q:"",tipoNovo:"Ensaio"};
+const ED_TIPOS=["Ensaio","Capítulo","Artigo","Aula","Outro"];
+function edLimpa(html){const d=new DOMParser().parseFromString("<body>"+String(html||"")+"</body>","text/html"),ok=new Set(["P","H1","H2","H3","B","STRONG","I","EM","U","UL","OL","LI","BLOCKQUOTE","BR","SPAN","SUP","DIV"]),morre=new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","LINK","META","TEMPLATE"]);
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){if(morre.has(c.tagName)){c.remove();return}walk(c);if(!ok.has(c.tagName)){c.replaceWith(...c.childNodes);return}
+   [...c.attributes].forEach(a=>{const k=a.name,v=a.value;if(k==="class"){const w=v.split(/\s+/).filter(x=>x==="cit"||x==="fn").join(" ");w?c.setAttribute("class",w):c.removeAttribute("class")}else if(k==="data-a"){if(!/^(edcit|edfn)$/.test(v))c.removeAttribute(k)}else if(!(k==="data-mid"||k==="data-t"||(k==="contenteditable"&&v==="false")))c.removeAttribute(k)})}else if(c.nodeType!==3)c.remove()})};
+ walk(d.body);return d.body.innerHTML}
+function edTexto(html){const d=new DOMParser().parseFromString("<body>"+String(html||"")+"</body>","text/html");d.body.querySelectorAll("p,h1,h2,h3,li,blockquote,div,br").forEach(x=>x.append("\n"));return d.body.textContent}
+const edPalavras=html=>{const t=edTexto(html).trim();return t?t.split(/\s+/).length:0};
+function vEscritos(){const l=escritosOrd();
+ return `<button class="back" data-a="nav" data-to="escrita">‹ Escrita</button><h1>Textos autorais</h1><p class="hint" style="margin:-6px 0 14px">Ensaios, capítulos, artigos e aulas escritos aqui. As citações ficam ligadas às obras, e cada texto guarda versões.</p>
+ ${ed.novo?`<div class="panel" style="margin-bottom:14px"><input type="text" id="ednt" placeholder="Título do texto" style="width:100%;margin-bottom:8px"><div class="chips">${ED_TIPOS.map(t=>`<button class="chip" data-a="edtipo" data-v="${t}" aria-pressed="${ed.tipoNovo===t}">${t}</button>`).join("")}</div><div class="row" style="margin-top:10px"><button class="primary" data-a="edcriar">Criar e abrir</button><button class="secondary" data-a="ednovo0">Cancelar</button></div></div>`:`<div class="row" style="margin:0 0 14px"><button class="primary" data-a="ednovo">+ Novo texto</button></div>`}
+ ${l.length?l.map(e=>`<div class="cit-card"><p class="cit-x" style="margin:0 0 4px"><button class="link" data-a="irrota" data-r="${rotaAttr({name:"editor",k:e.id})}" style="font-size:19px">${esc(e.titulo||"Sem título")}</button></p><div class="cit-f"><span class="tag">${esc(e.tipo||"Texto")}</span> ${edPalavras(e.html)} palavras · ${(e.versoes||[]).length} ${(e.versoes||[]).length===1?"versão":"versões"} · alterado em ${fmtShort(e.updatedAt||nowIso())}<button class="secondary" data-a="eddel" data-id="${e.id}">Excluir</button></div></div>`).join(""):`<div class="empty">Nenhum texto ainda. Toque em “+ Novo texto”.</div>`}`}
+function vEditor(){const e=escrito(route.k);if(!e)return vEscritos();
+ const bt=(c,t,tt)=>`<button class="edb" data-a="edcmd" data-c="${c}" title="${tt||t}" aria-label="${tt||t}">${t}</button>`;
+ return `<button class="back" data-a="nav" data-to="escritos">‹ Textos autorais</button>
+ <div class="edhead"><input type="text" id="edtit" value="${esc(e.titulo||"")}" placeholder="Título do texto" aria-label="Título do texto"><span id="edwords" class="hint" style="margin:0;white-space:nowrap"></span></div>
+ <div class="edtb" role="toolbar" aria-label="Formatação">${bt("bold","<b>N</b>","Negrito")}${bt("italic","<i>I</i>","Itálico")}${bt("underline","<u>S</u>","Sublinhado")}<span class="sep"></span>${bt("h1","T1","Título 1 (seção)")}${bt("h2","T2","Título 2")}${bt("h3","T3","Título 3")}${bt("p","¶","Parágrafo")}<span class="sep"></span>${bt("ul","• Lista","Lista com marcadores")}${bt("ol","1. Lista","Lista numerada")}${bt("quote","Citação longa","Citação longa (recuo ABNT)")}${bt("fn","Nota","Inserir nota de rodapé")}<span class="sep"></span>${bt("undo","↶","Desfazer")}${bt("redo","↷","Refazer")}<span class="sep"></span><button class="edb" data-a="edver" title="Guardar uma versão agora">Guardar versão</button><button class="edb" data-a="edword">Word</button><button class="edb" data-a="edpdf">PDF</button><button class="edb" data-a="edfoco">Foco</button></div>
+ <div class="edgrid"><nav id="edout" class="edout" aria-label="Estrutura do texto"></nav><div><div id="edit" class="edit" contenteditable="true" onfocus="try{document.execCommand(\'defaultParagraphSeparator\',false,\'p\')}catch(x){}" spellcheck="true" lang="pt-BR" role="textbox" aria-multiline="true" aria-label="Texto">${edLimpa(e.html)||"<p><br></p>"}</div><div id="edfoot"></div></div></div>
+ <button class="edsair" data-a="edfoco" hidden>Sair do foco (Esc)</button>`}
+const edEl=()=>document.getElementById("edit");
+function edPos(soRef){if(route.name!=="editor")return;const el=edEl();if(!el)return;
+ const w=$("#edwords");if(w){const n=edPalavras(el.innerHTML);w.textContent=`${n} ${n===1?"palavra":"palavras"}`}
+ const o=$("#edout");if(o){const hs=[...el.querySelectorAll("h1,h2,h3")];o.innerHTML=hs.length?`<b class="hint" style="display:block;margin:0 0 6px">Estrutura</b>`+hs.map((h,i)=>`<button class="edo l${h.tagName[1]}" data-a="edir" data-i="${i}">${esc(cutT(h.textContent||"(sem título)",40))}</button>`).join(""):`<span class="hint">A estrutura aparece aqui quando você usar T1, T2 ou T3.</span>`}
+ if(!soRef){const f=$("#edfoot");if(f){const ns=[...el.querySelectorAll("sup.fn")],rf=edRefsHTML(el);
+  f.innerHTML=(ns.length?`<h3 class="entr-h">Notas de rodapé</h3>`+ns.map((n,i)=>`<div class="fnrow"><b>${i+1}</b><textarea class="fnta" data-i="${i}" rows="2" placeholder="Texto da nota ${i+1}" aria-label="Nota ${i+1}">${esc(n.dataset.t||"")}</textarea></div>`).join(""):"")+(rf?`<h3 class="entr-h">Referências</h3><div class="edrefs">${rf}</div>`:"")}}}
+function edRefList(el){const ids=new Set(),out=[];[...el.querySelectorAll(".cit[data-mid]")].forEach(c=>{const m=db.marks.find(x=>x.id===c.dataset.mid),b=m&&book(m.bookId);if(!b)return;const k=b.refId||("b:"+b.id);if(ids.has(k))return;ids.add(k);const r=b.refId&&R(b.refId),h=r&&refABNT(r);out.push(h||esc(obraNome(b)))});return out.sort((a,b)=>semTags(a).localeCompare(semTags(b),"pt"))}
+const edRefsHTML=el=>edRefList(el).map(h=>`<p>${h}</p>`).join("");
+function edMudou(){ed.dirty=true;clearTimeout(ed.timer);ed.timer=setTimeout(()=>edSalva(),700);const w=$("#edwords"),el=edEl();if(w&&el){const n=edPalavras(el.innerHTML);w.textContent=`${n} ${n===1?"palavra":"palavras"}`}}
+function edSalva(){clearTimeout(ed.timer);const e=route.name==="editor"&&escrito(route.k),el=edEl();if(!e||!el){ed.dirty=false;return}
+ const h=edLimpa(el.innerHTML);ed.dirty=false;if(h===(e.html||""))return;
+ const v=e.versoes=e.versoes||[],ult=v[v.length-1];if(edPalavras(e.html)>0&&(!ult||Date.now()-new Date(ult.t).getTime()>30*60*1000)){v.push({id:uid("v"),t:nowIso(),rot:"Automática",html:e.html,w:edPalavras(e.html)});while(v.length>25){const i=v.findIndex(x=>x.rot==="Automática");v.splice(i<0?0:i,1)}}
+ e.html=h;e.palavras=edPalavras(h);touch(e);changed();edPos(true)}
+function edFlush(){if(ed.dirty)edSalva()}
+window.addEventListener("beforeunload",()=>{try{edFlush()}catch(e){}});document.addEventListener("visibilitychange",()=>{if(document.hidden)try{edFlush()}catch(e){}});
+document.addEventListener("input",e=>{const t=e.target;if(!t)return;
+ if(t.id==="edit"||(t.closest&&t.closest("#edit"))){edMudou();clearTimeout(ed.pos);ed.pos=setTimeout(()=>edPos(),500)}
+ else if(t.id==="edtit"){const x=escrito(route.k);if(x){x.titulo=t.value;touch(x);changed()}}
+ else if(t.classList&&t.classList.contains("fnta")){const el=edEl(),n=el&&el.querySelectorAll("sup.fn")[+t.dataset.i];if(n){n.dataset.t=t.value;edMudou()}}
+ else if(t.id==="edq"){ed.q=t.value;const r=$("#edqres");if(r)r.innerHTML=edBusca(ed.q)}});
+function edAbreCit(c){const m=db.marks.find(x=>x.id===c.dataset.mid);if(!m)return toast("A citação original não está mais no app.");abrirFonteUso({bookId:m.bookId,page:m.page,cands:[]},0)}
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#edit .cit");if(!c)return;const rs=[...c.getClientRects()],u=rs[rs.length-1];
+ if(e.ctrlKey||e.metaKey||(u&&e.clientX>=u.right-26&&e.clientY>=u.top-2&&e.clientY<=u.bottom+2)){e.preventDefault();e.stopPropagation();edAbreCit(c)}},true);
+document.addEventListener("focusout",e=>{if(e.target&&e.target.id==="edit"){const s=document.getSelection();if(s&&s.rangeCount&&e.target.contains(s.anchorNode))ed.range=s.getRangeAt(0).cloneRange()}});
+document.addEventListener("selectionchange",()=>{const el=edEl(),s=document.getSelection();if(el&&s&&s.rangeCount&&el.contains(s.anchorNode))ed.range=s.getRangeAt(0).cloneRange()});
+document.addEventListener("mousedown",e=>{if(e.target.closest&&e.target.closest(".edtb button, #dright .edres button"))e.preventDefault()});
+function edInsere(html){const el=edEl();if(!el)return;el.focus();let r=ed.range&&el.contains(ed.range.startContainer)?ed.range:null;if(!r){r=document.createRange();r.selectNodeContents(el);r.collapse(false)}
+ const tpl=document.createElement("template");tpl.innerHTML=html;const frag=tpl.content,ult=frag.lastChild,bloco=/^\s*<(blockquote|p|ul|ol|h[1-3])/i.test(html);
+ if(bloco){let b=r.startContainer;while(b&&b.parentNode!==el)b=b.parentNode;r.deleteContents();if(b)b.after(frag);else el.appendChild(frag)}else{r.deleteContents();r.insertNode(frag)}
+ const s=getSelection(),n=document.createRange();if(ult&&ult.parentNode){if(bloco&&ult.nodeType===1&&ult.tagName==='P'){n.setStart(ult,0)}else n.setStartAfter(ult);n.collapse(true);s.removeAllRanges();s.addRange(n);ed.range=n.cloneRange()}
+ edMudou();setTimeout(()=>edPos(),0)}
+function edCmd(c){const el=edEl();if(!el)return;el.focus();try{document.execCommand("defaultParagraphSeparator",false,"p")}catch(x){}const s=getSelection();if(ed.range&&el.contains(ed.range.startContainer)&&(!s.rangeCount||!el.contains(s.anchorNode))){s.removeAllRanges();s.addRange(ed.range)}
+ if(c==="bold"||c==="italic"||c==="underline")document.execCommand(c);
+ else if(c==="h1"||c==="h2"||c==="h3")document.execCommand("formatBlock",false,c.toUpperCase());
+ else if(c==="p")document.execCommand("formatBlock",false,"P");
+ else if(c==="quote")document.execCommand("formatBlock",false,"BLOCKQUOTE");
+ else if(c==="ul")document.execCommand("insertUnorderedList");else if(c==="ol")document.execCommand("insertOrderedList");
+ else if(c==="undo")document.execCommand("undo");else if(c==="redo")document.execCommand("redo");
+ else if(c==="fn"){edInsere(`<sup class="fn" data-a="edfn" data-t="" contenteditable="false"></sup>&#8203;`);setTimeout(()=>{edPos();const ta=[...document.querySelectorAll(".fnta")].pop();if(ta)ta.focus()},30);return}
+ edMudou();setTimeout(()=>edPos(),0)}
+function edBusca(q){const f=fold((q||"").trim()),it=citacoesLista().filter(i=>i.t==="PDF"&&(!f||fold(i.x+" "+(i.obs||"")+" "+i.fonte).includes(f))).slice(0,10);
+ return it.length?it.map(i=>`<div class="edres"><p class="cit-x" style="font-size:14.5px;margin:0 0 4px">“${esc(cutT(i.x,200))}”</p><p class="hint" style="margin:0 0 6px">${esc(i.fonte)}</p><div class="row" style="gap:6px"><button class="primary" data-a="edcitar" data-id="${i.id}" data-m="c" style="font-size:12.5px;padding:5px 10px">Inserir citação</button><button class="secondary" data-a="edcitar" data-id="${i.id}" data-m="s" style="font-size:12.5px;padding:5px 10px">Só a chamada</button></div></div>`).join(""):`<p class="hint">${f?"Nenhuma citação encontrada.":"Você ainda não tem citações. Sublinhe trechos nos livros."}</p>`}
+function edInserirCit(m,modo){const b=book(m.bookId);if(!b)return toast("A obra desta citação não está mais no app.");const ch=citacaoDeLivro(b,m.page),txt=String(m.text||"").trim().replace(/\s+/g," "),sp=t=>`<span class="cit" data-mid="${m.id}" contenteditable="false">${esc(t)}</span>`;
+ const html=modo==="s"?sp(ch)+"&nbsp;":txt.length>240?`<blockquote>${sp(txt+" "+ch)}</blockquote><p><br></p>`:sp("“"+txt+"” "+ch)+"&nbsp;";
+ edInsere(html);clearTimeout(ed.vt);ed.vt=setTimeout(()=>{const e=escrito(route.k);if(e)edSalva(),verificarTextos(f=>f.id===e.id+"#0")},1200)}
+function editorDir(){const e=escrito(route.k);if(!e)return"";const v=(e.versoes||[]).slice().reverse();
+ return `<div class="dr-top"><span class="dr-sw"><button aria-pressed="true" data-a="cmode" data-v="ctx">Escrita</button><button aria-pressed="false" data-a="cmode" data-v="obra">Consultar obra</button></span><button class="ibtn sm" data-a="layright" title="Recolher painel" aria-label="Recolher painel">›</button></div>
+ <div class="dr-body"><h3 class="entr-h" style="margin-top:0">Inserir citação</h3><input type="search" id="edq" value="${esc(ed.q)}" placeholder="Buscar nas suas citações…" autocomplete="off" style="width:100%;margin-bottom:8px"><div id="edqres">${edBusca(ed.q)}</div>
+ <hr style="border:0;border-top:1px solid var(--rule);margin:12px 0">${usosPainelHTML().replace(/<hr[^>]*>/,"")}
+ <h3 class="entr-h">Versões (${v.length})</h3>${v.length?v.slice(0,12).map(x=>`<div class="ver-row"><span><b>${esc(x.rot||"Versão")}</b> · ${fmtShort(x.t)}<br><span class="hint">${x.w||0} palavras</span></span><button class="secondary" data-a="edverr" data-id="${x.id}" style="padding:4px 10px;font-size:12.5px">Restaurar</button></div>`).join(""):`<p class="hint">Ainda não há versões. O app guarda uma automaticamente a cada 30 minutos de escrita; você também pode usar “Guardar versão”.</p>`}</div>`}
+/* exportar para Word (com notas de rodapé reais e normas ABNT) */
+async function edDocx(e){if(!window.JSZip)throw new Error("Componente de Word ainda carregando. Tente de novo em instantes.");
+ const doc=new DOMParser().parseFromString("<body>"+edLimpa(e.html)+"</body>","text/html"),notas=[],X=t=>String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ const rpr=(f,sz)=>`<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${f.b?"<w:b/>":""}${f.i?"<w:i/>":""}${f.u?'<w:u w:val="single"/>':""}${f.caps?"<w:caps/>":""}<w:sz w:val="${sz}"/></w:rPr>`;
+ const runs=(node,f,sz)=>{let o="";node.childNodes.forEach(c=>{if(c.nodeType===3){if(c.textContent)o+=`<w:r>${rpr(f,sz)}<w:t xml:space="preserve">${X(c.textContent)}</w:t></w:r>`}else if(c.nodeType===1){const t=c.tagName;
+   if(t==="BR")o+=`<w:r><w:br/></w:r>`;else if(t==="SUP"&&c.classList.contains("fn")){notas.push(c.dataset.t||"");o+=`<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:footnoteReference w:id="${notas.length}"/></w:r>`}
+   else o+=runs(c,{...f,b:f.b||t==="B"||t==="STRONG",i:f.i||t==="I"||t==="EM",u:f.u||t==="U"},sz)}});return o};
+ const par=(inner,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.bf||0}" w:after="${o.af||0}" w:line="${o.ln||360}" w:lineRule="auto"/>${o.ind||""}${o.jc?`<w:jc w:val="${o.jc}"/>`:""}</w:pPr>${inner}</w:p>`;
+ let body=par(runs({childNodes:[{nodeType:3,textContent:e.titulo||"Sem título"}]},{b:1},24),{jc:"center",af:480,ln:360});
+ const bloco=c=>{const t=c.tagName,vazio=!c.textContent.trim()&&!c.querySelector("sup.fn");
+  if(t==="H1")body+=par(runs(c,{b:1,caps:1},24),{bf:360,af:240,ln:360});else if(t==="H2")body+=par(runs(c,{b:1},24),{bf:240,af:240,ln:360});else if(t==="H3")body+=par(runs(c,{i:1,b:1},24),{bf:240,af:240,ln:360});
+  else if(t==="BLOCKQUOTE"){if(!vazio)body+=par(runs(c,{},20),{ln:240,af:240,ind:'<w:ind w:left="2268"/>',jc:"both"})}
+  else if(t==="UL"||t==="OL"){[...c.children].forEach((li,i)=>{body+=par(`<w:r>${rpr({},24)}<w:t xml:space="preserve">${t==="UL"?"–":(i+1)+"."} </w:t></w:r>`+runs(li,{},24),{ln:360,ind:'<w:ind w:left="709" w:hanging="360"/>'})})}
+  else if(t==="P"||t==="DIV"){if(!vazio)body+=par(runs(c,{},24),{ln:360,jc:"both",ind:'<w:ind w:firstLine="709"/>'})}
+  else if(!vazio)body+=par(runs(c,{},24),{ln:360})};
+ [...doc.body.childNodes].forEach(c=>{if(c.nodeType===1)bloco(c);else if(c.nodeType===3&&c.textContent.trim())body+=par(runs({childNodes:[c]},{},24),{ln:360,jc:"both",ind:'<w:ind w:firstLine="709"/>'})});
+ const refs=edRefList(doc.body);if(refs.length){body+=par(runs({childNodes:[{nodeType:3,textContent:"REFERÊNCIAS"}]},{b:1},24),{jc:"center",bf:480,af:240,ln:240});refs.forEach(h=>{const d=new DOMParser().parseFromString("<body>"+h+"</body>","text/html");body+=par(runs(d.body,{},24),{ln:240,af:240,jc:"left"})})}
+ const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',WR="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+ const fx=`${H}<w:footnotes ${NS}><w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote><w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>${notas.map((t,i)=>`<w:footnote w:id="${i+1}"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:vertAlign w:val="superscript"/><w:sz w:val="20"/></w:rPr><w:footnoteRef/></w:r><w:r>${rpr({},20)}<w:t xml:space="preserve"> ${X(t)}</w:t></w:r></w:p></w:footnote>`).join("")}</w:footnotes>`;
+ const ct=`${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/></Types>`;
+ const z=new JSZip();z.file("[Content_Types].xml",ct);z.file("_rels/.rels",RELS);
+ z.file("word/_rels/document.xml.rels",`${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${WR}/footnotes" Target="footnotes.xml"/><Relationship Id="rId2" Type="${WR}/settings" Target="settings.xml"/></Relationships>`);
+ z.file("word/settings.xml",`${H}<w:settings ${NS}><w:footnotePr><w:footnote w:id="-1"/><w:footnote w:id="0"/></w:footnotePr></w:settings>`);z.file("word/footnotes.xml",fx);
+ z.file("word/document.xml",`${H}<w:document ${NS}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1134" w:bottom="1134" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+ return z.generateAsync({type:"blob",mimeType:DOCX})}
+const edNomeArq=e=>String(e.titulo||"texto").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"texto";
+function edImprimir(e){const el=edEl();if(!el)return;edFlush();const r=document.createElement("div");r.id="printroot";const ns=[...el.querySelectorAll("sup.fn")];
+ r.innerHTML=`<h1 style="text-align:center">${esc(e.titulo||"")}</h1>`+edLimpa(el.innerHTML).replace(/<sup class="fn"[^>]*><\/sup>/g,(m,i)=>m)+(ns.length?`<hr><ol class="pnotas">${ns.map(n=>`<li>${esc(n.dataset.t||"")}</li>`).join("")}</ol>`:"")+(edRefList(el).length?`<h2>REFERÊNCIAS</h2>${edRefsHTML(el)}`:"");
+ document.body.appendChild(r);document.body.classList.add("printing-ed");const fim=()=>{document.body.classList.remove("printing-ed");r.remove();window.removeEventListener("afterprint",fim)};window.addEventListener("afterprint",fim);setTimeout(()=>{try{window.print()}catch(x){fim()}},50)}
+
 function espacoDe(n){
  if(["inicio","busca","timeline"].includes(n))return"inicio";
  if(["capture","pending"].includes(n))return"capture";
@@ -3687,7 +3813,7 @@ function espacoDe(n){
  if(n==="citacoes"||n==="verifcit")return"citacoes";
  if(n==="ia")return"ia";
  if(n==="config")return"";
- if(n==="escrita")return"escrita";
+ if(["escrita","escritos","editor"].includes(n))return"escrita";
  if(["vida","diss","form","plano","ritmo","medidor","escrever","leituratextos","leituracaps","leituracap","artigos","artigo","artsub","artigointeiro","dtexto","comentarios","comentario","regras","dissbib"].includes(n))return"vida";
  if(n==="agenda")return"agenda";
  if(["arquivos","batch","auto"].includes(n))return"arquivos";
@@ -3702,7 +3828,7 @@ function renderNav(){
  <p class="sub">Projetos ativos</p><div class="cl projs"><button data-a="nav" data-to="diss" aria-current="${route.name==="diss"}"><span class="dot"></span>Dissertação de mestrado</button>${L("artigos").slice(0,4).map(a=>`<button data-a="irrota" data-r="${rotaAttr({name:"artigo",k:a.id})}"><span class="dot"></span>${esc(cutT(a.nome,28))}</button>`).join("")}</div>
  <p class="sub"><button class="sub-tog" data-a="laycon">${lay.conc?"▾":"▸"} Conceitos (${sortedConcepts().length})</button></p>${lay.conc?`<div class="cl">${sortedConcepts().map(c=>`<button data-a="open" data-id="${c.id}" aria-current="${route.name==="concept"&&route.id===c.id}"><span style="width:9px;height:9px;border-radius:50%;background:${c.color};display:inline-block;flex:none"></span>${esc(c.name)}</button>`).join("")}</div>`:""}`;
  setSync()}
-function render(){renderNav();$("#main").innerHTML=({verifcit:vVerifCit,ficha:vFicha,buscalivros:vBuscaLivros,obras:vObras,citacoes:vCitacoes,ia:vIA,config:vConfig,inicio:vInicio,busca:vBusca,biblioteca:vBiblioteca,escrita:vEscrita,vida:vVida,agenda:vAgenda,arquivos:vArquivos,capture:vCapture,concepts:vConcepts,concept:vConcept,timeline:vTimeline,pending:vPending,batch:vBatch,bib:vBib,diss:vDiss,auto:vAuto,acervo:vAcervo,aficha:vAficha,form:vForm,plano:vPlano,ritmo:vRitmo,medidor:vMedidor,escrever:vEscrever,livros:vLivros,leitor:vLeitor,dicionario:vDicionario,leituratextos:vLeituraTextos,leituracaps:vLeituraCaps,leituracap:vLeituraCap,artigos:vArtigos,artigo:vArtigo,artsub:vArtSub,artigointeiro:vArtigoInteiro,dtexto:vDissTexto,comentarios:vComentarios,comentario:vComentario,regras:vRegras,dissbib:vDissBib}[route.name]||vInicio)();bind();$("#dicroot").innerHTML=dicPopDiv();entrPosRender();layRender();elAudioSync()}
+function render(){try{edFlush()}catch(e){}renderNav();$("#main").innerHTML=({escritos:vEscritos,editor:vEditor,verifcit:vVerifCit,ficha:vFicha,buscalivros:vBuscaLivros,obras:vObras,citacoes:vCitacoes,ia:vIA,config:vConfig,inicio:vInicio,busca:vBusca,biblioteca:vBiblioteca,escrita:vEscrita,vida:vVida,agenda:vAgenda,arquivos:vArquivos,capture:vCapture,concepts:vConcepts,concept:vConcept,timeline:vTimeline,pending:vPending,batch:vBatch,bib:vBib,diss:vDiss,auto:vAuto,acervo:vAcervo,aficha:vAficha,form:vForm,plano:vPlano,ritmo:vRitmo,medidor:vMedidor,escrever:vEscrever,livros:vLivros,leitor:vLeitor,dicionario:vDicionario,leituratextos:vLeituraTextos,leituracaps:vLeituraCaps,leituracap:vLeituraCap,artigos:vArtigos,artigo:vArtigo,artsub:vArtSub,artigointeiro:vArtigoInteiro,dtexto:vDissTexto,comentarios:vComentarios,comentario:vComentario,regras:vRegras,dissbib:vDissBib}[route.name]||vInicio)();bind();$("#dicroot").innerHTML=dicPopDiv();entrPosRender();edPos();layRender();elAudioSync()}
 function softRender(){const a=document.activeElement;if(a&&$("#main").contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){renderNav()}else render()}
 function on(sel,ev,fn){const e=$(sel);if(e)e.addEventListener(ev,fn);return e}
 function bind(){
@@ -3757,6 +3883,7 @@ async function act(a,el){
   case "cz":lay.consZoom=Math.min(3,Math.max(.6,Math.round((lay.consZoom+ +el.dataset.d*.2)*10)/10));laySave();return consDraw();
   case "cwide":lay.rw=lay.rw<520?620:340;laySave();layApply();return consDraw();
   case "ccopia":{const t=consCitacao();if(!t)return;try{navigator.clipboard.writeText(t).then(()=>toast("Citação copiada com a referência"),()=>toast("Não consegui copiar. Selecione e copie manualmente."))}catch(e){toast("Não consegui copiar.")}return}
+  case "cinserir":{const b=book(lay.consBook),sl=cons.sel;if(!b||!sl)return;const p=lay.consPage,m=touch({id:uid("m"),bookId:b.id,page:p,rects:sl.rects,text:sl.text,printed:impressa(b,p),dest:"banco",cor:cons.cor||""});db.marks.push(m);changed();const sel=document.getSelection();if(sel)sel.removeAllRanges();cons.sel=null;edInserirCit(m,"c");toast("Citação inserida no texto");return layRender()}
   case "cbanco":{const b=book(lay.consBook),s=cons.sel;if(!b||!s)return;const p=lay.consPage;db.marks.push(touch({id:uid("m"),bookId:b.id,page:p,rects:s.rects,text:s.text,printed:impressa(b,p),dest:"banco",cor:cons.cor||""}));changed();const sl=document.getSelection();if(sl)sl.removeAllRanges();cons.sel=null;toast("Guardada no Banco de Citações");return render()}
   case "blprep":return blPreparar();
   case "blabrir":{const b=book(el.dataset.id);if(!b)return;b.lastPage=+el.dataset.p;changed();return go({name:"leitor",k:b.id})}
@@ -3791,6 +3918,20 @@ async function act(a,el){
   case "relinv":{const l=db.links.find(x=>x.id===el.dataset.id);if(!l)return;const a=l.a;l.a=l.b;l.b=a;touch(l);changed();return render()}
   case "relconf":{const l=db.links.find(x=>x.id===el.dataset.id);if(!l)return;l.confirmado=true;l.por="eu";touch(l);changed();return render()}
   case "relrem":{const l=db.links.find(x=>x.id===el.dataset.id);if(!l)return;if(!confirm("Remover esta relação? Os dois conceitos continuam existindo."))return;l.deleted=true;touch(l);changed();return render()}
+  case "ednovo":ed.novo=true;return render();
+  case "ednovo0":ed.novo=false;return render();
+  case "edtipo":ed.tipoNovo=el.dataset.v;return render();
+  case "edcriar":{const t=(($("#ednt")||{}).value||"").trim()||"Sem título";const e=touch({id:uid("e"),titulo:t,tipo:ed.tipoNovo,html:"<p><br></p>",versoes:[],criado:nowIso(),deleted:false});db.escritos.push(e);ed.novo=false;changed();return go({name:"editor",k:e.id})}
+  case "eddel":{const e=escrito(el.dataset.id);if(!e)return;if(!confirm(`Excluir “${e.titulo||"Sem título"}”? Ele sai da lista, mas as versões e o conteúdo ficam guardados internamente.`))return;e.deleted=true;touch(e);changed();return render()}
+  case "edcmd":return edCmd(el.dataset.c);
+  case "edir":{const h=edEl()&&edEl().querySelectorAll("h1,h2,h3")[+el.dataset.i];if(h)h.scrollIntoView({behavior:"smooth",block:"start"});return}
+  case "edfn":{const el2=edEl(),i=el2?[...el2.querySelectorAll("sup.fn")].indexOf(el):-1;const ta=document.querySelectorAll(".fnta")[i];if(ta){ta.scrollIntoView({block:"center"});ta.focus()}return}
+  case "edcitar":{const m=db.marks.find(x=>x.id===el.dataset.id);if(!m)return;return edInserirCit(m,el.dataset.m)}
+  case "edver":{const e=escrito(route.k);if(!e)return;edFlush();const nome=(prompt("Nome desta versão (opcional):","")||"").trim();e.versoes=e.versoes||[];e.versoes.push({id:uid("v"),t:nowIso(),rot:nome||"Manual",html:e.html||"",w:edPalavras(e.html)});touch(e);changed();toast("Versão guardada");return layRender()}
+  case "edverr":{const e=escrito(route.k);if(!e)return;const v=(e.versoes||[]).find(x=>x.id===el.dataset.id);if(!v)return;if(!confirm("Restaurar esta versão? O texto atual será guardado como uma versão antes de voltar."))return;edFlush();e.versoes.push({id:uid("v"),t:nowIso(),rot:"Antes de restaurar",html:e.html||"",w:edPalavras(e.html)});e.html=v.html;touch(e);changed();toast("Versão restaurada");return render()}
+  case "edword":{const e=escrito(route.k);if(!e)return;edFlush();return edDocx(e).then(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`${edNomeArq(e)}-${todayIso()}.docx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Word gerado")}).catch(x=>toast("Não consegui gerar o Word: "+x.message))}
+  case "edpdf":{const e=escrito(route.k);if(e)edImprimir(e);return}
+  case "edfoco":{ed.foco=!ed.foco;document.body.classList.toggle("foco",ed.foco);const b=$(".edsair");if(b)b.hidden=!ed.foco;return}
   case "irrota":{const r=rotaDe(el);if(r)return go(r);return}
   case "inicap":{const t=($("#ic").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "inipers":inicioPers=!inicioPers;return render();
