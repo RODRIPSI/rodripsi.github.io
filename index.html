@@ -625,6 +625,11 @@ body.foco .app{grid-template-columns:minmax(0,1fr)!important}body.foco main{max-
 #printroot{display:none}
 @media (min-width:1200px){#arte-pe{display:none}}
 @media print{body.printing-ed>*:not(#printroot){display:none!important}body.printing-ed #printroot{display:block!important;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5;color:#000;background:#fff}#printroot p{text-indent:1.25cm;text-align:justify;margin:0}#printroot blockquote{margin:6pt 0 6pt 4cm;font-size:10pt;line-height:1.15}#printroot h1,#printroot h2{font-size:12pt}#printroot .cit{background:none;border:0}#printroot sup.fn{counter-increment:pf}#printroot sup.fn::after{content:counter(pf);color:#000}#printroot{counter-reset:pf}@page{size:A4;margin:3cm 2cm 2cm 3cm}}
+.gen-line{position:relative;padding-left:6px;border-left:2px solid var(--rule);margin-left:8px}
+.gen-mes{margin:18px 0 8px -6px;font-size:14px;color:var(--muted);text-transform:none;letter-spacing:.02em}
+.gen-it{position:relative;display:flex;gap:12px;padding:0 0 16px 14px}.gen-dot{position:absolute;left:-14px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg,#06171D)}
+.gen-d{margin:0 0 4px;font-size:13px;color:var(--muted)}.gen-x{margin:0;font-family:var(--serif);font-size:16px;line-height:1.55}.gen-x mark{background:rgba(232,188,82,.35);color:inherit;border-radius:2px;padding:0 1px}.gen-s{margin:6px 0 0;font-size:13px;color:var(--muted)}.gen-c{min-width:0}
+.gen-bars{width:100%;max-width:640px;height:auto;color:var(--ink,#eee)}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -896,7 +901,7 @@ function vConcept(){
  const ideas=L("ideas").filter(i=>i.concepts.includes(c.id)).sort((a,b)=>b.ts.localeCompare(a.ts));
  const docs=docsOf(c.id),wip=docs.filter(d=>d.state!=="concl"),done=docs.filter(d=>d.state==="concl");
  return `<button class="back" data-a="nav" data-to="concepts">‹ Mapa do Pensamento</button>
- <div class="chead" style="border-color:${c.color}"><h1>${esc(c.name)}</h1><button class="secondary" data-a="mapac" data-id="${c.id}" data-ir="1">Ver no mapa</button><button class="secondary" data-a="export" data-id="${c.id}">Exportar para Word</button></div>
+ <div class="chead" style="border-color:${c.color}"><h1>${esc(c.name)}</h1><button class="secondary" data-a="mapac" data-id="${c.id}" data-ir="1">Ver no mapa</button><button class="secondary" data-a="genabrir" data-id="${c.id}">Genealogia</button><button class="secondary" data-a="export" data-id="${c.id}">Exportar para Word</button></div>
  ${exportLinks[c.id]?`<p class="hint" style="margin:-8px 0 18px"><a href="${esc(exportLinks[c.id])}" target="_blank" rel="noopener">Abrir o Word exportado</a>, salvo em Bloco Mágico / Exportações.</p>`:""}
  ${defBloco(c)}
  ${acvBloco(c)}
@@ -3664,7 +3669,7 @@ function mapaPainel(cid){const c=C(cid),viz=mapaViz(cid),f=mapa.form,n=usage(cid
  const co=new Map();L("ideas").filter(i=>i.concepts.includes(cid)).forEach(i=>i.concepts.forEach(o=>{if(o!==cid&&C(o))co.set(o,(co.get(o)||0)+1)}));
  const jaLig=new Set(viz.map(v=>v.o)),sug=[...co.entries()].filter(([o])=>!jaLig.has(o)).sort((a,b)=>b[1]-a[1]).slice(0,5);
  return `<div class="mpan"><h2 style="margin:0 0 4px;font-size:22px"><span class="cor-dot" style="background:${c.color}"></span>${esc(c.name)}</h2><p class="hint" style="margin:0 0 10px">${n} ${n===1?"fragmento":"fragmentos"} · ${viz.length} ${viz.length===1?"relação":"relações"}</p>
- <div class="row" style="margin:0 0 12px"><button class="secondary" data-a="open" data-id="${cid}">Abrir o conceito</button><button class="primary" data-a="relnova" style="font-size:14px">Relacionar com…</button></div>
+ <div class="row" style="margin:0 0 12px"><button class="secondary" data-a="open" data-id="${cid}">Abrir o conceito</button><button class="primary" data-a="relnova" style="font-size:14px">Relacionar com…</button><button class="secondary" data-a="genabrir" data-id="${cid}">Genealogia</button></div>
  ${f.open?relForm(cid):""}
  <h3 class="entr-h">Relações teóricas</h3>
  ${viz.length?viz.map(({l,o})=>{const oc=C(o),r=relDe(l.rel),tent=l.por==="ia"&&!l.confirmado;return `<div class="rel-row"><p style="margin:0"><span class="rel-k" style="color:${(r||REL_SEM).cor}">${esc(relRotulo(l,cid))}</span> <button class="link" data-a="mapac" data-id="${o}">${esc(oc.name)}</button>${tent?` <span class="tag">sugestão não confirmada</span>`:""}</p>
@@ -3685,13 +3690,14 @@ function mapaRede(){const cs=new Set();linksConc().forEach(l=>{cs.add(l.a.id);cs
  return{centro:mapa.centro,nodes:P}}
 function mapaLegenda(){return relTipos().map(r=>`<span class="leg"><i style="background:${r.cor}"></i>${esc(r.ab)}</span>`).join("")+`<span class="leg"><i style="background:${REL_SEM.cor}"></i>entrelaçado (sem tipo)</span>`}
 function vConcepts(){const cid=mapaCentroOk();let corpo="";
- const modos=[["radial","Mapa radial"],["rede","Rede"],["linha","Linha do tempo"],["lista","Lista"]];
+ const modos=[["radial","Mapa radial"],["rede","Rede"],["gen","Genealogia"],["linha","Linha do tempo"],["lista","Lista"]];
  if(mapa.modo==="lista")corpo=vConceptsLista();
  else if(!cid)corpo=`<div class="empty">Ainda não há conceitos. Crie o primeiro na Lista.</div>`;
  else if(mapa.modo==="radial"){const lay=mapaLayout(cid,mapa.prof);window.__mapaLay=lay;
   corpo=`<div class="chips" style="margin:0 0 10px"><button class="chip" data-a="mapaprof" data-k="1" aria-pressed="${mapa.prof===1}">Vizinhos diretos</button><button class="chip" data-a="mapaprof" data-k="2" aria-pressed="${mapa.prof===2}">Dois níveis</button><select id="mapasel" aria-label="Conceito no centro" style="max-width:260px">${sortedConcepts().slice().sort((a,b)=>a.name.localeCompare(b.name,"pt")).map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
   <div class="mapa-wrap"><div><svg id="mapasvg" viewBox="0 0 1000 640" role="img" aria-label="Mapa radial do conceito ${esc(C(cid).name)}">${mapaSvgInner(lay.nodes,cid)}</svg>${mapaViz(cid).length?"":`<p class="hint" style="text-align:center">Nenhuma relação ainda. Use “Relacionar com…” ao lado.</p>`}<div class="mlegenda">${mapaLegenda()}</div></div>${mapaPainel(cid)}</div>`}
  else if(mapa.modo==="rede"){const g=mapaRede();corpo=g?`<p class="hint">Só aparecem conceitos com ao menos uma relação (${g.nodes.size} de ${L("concepts").length}). Toque num conceito para vê-lo no centro.</p><svg id="mapasvg" viewBox="0 0 1000 640" role="img" aria-label="Rede de conceitos">${mapaSvgInner(g.nodes,"")}</svg><div class="mlegenda">${mapaLegenda()}</div>`:`<div class="empty">Ainda não há relações entre conceitos. Abra o Mapa radial e use “Relacionar com…”.</div>`}
+ else if(mapa.modo==="gen")corpo=genHTML(cid);
  else{const cs=L("concepts").map(c=>{const t=L("ideas").filter(i=>i.concepts.includes(c.id)).map(i=>i.ts).sort()[0]||"";return{c,t}}).sort((a,b)=>(a.t||"9").localeCompare(b.t||"9"));let ult="";
   corpo=`<p class="hint">Conceitos na ordem em que apareceram nos seus fragmentos.</p>`+cs.map(({c,t})=>{const m=t?new Date(t).toLocaleDateString("pt-BR",{month:"long",year:"numeric"}):"Sem fragmentos";const h=m!==ult?`<h3 class="entr-h">${esc(cap(m))}</h3>`:"";ult=m;return h+`<button class="ini-link" data-a="mapac" data-id="${c.id}"><span class="il-t"><span class="cor-dot" style="background:${c.color}"></span>${esc(c.name)}</span><span class="il-s">${usage(c.id)} fragmentos · ${mapaViz(c.id).length} relações</span></button>`}).join("")}
  return `<h1>Mapa do Pensamento</h1><div class="chips" style="margin:-4px 0 14px">${modos.map(([k,l])=>`<button class="chip" data-a="mapamodo" data-k="${k}" aria-pressed="${mapa.modo===k}">${l}</button>`).join("")}</div>${corpo}`}
@@ -3804,6 +3810,31 @@ const edNomeArq=e=>String(e.titulo||"texto").normalize("NFD").replace(/[\u0300-\
 function edImprimir(e){const el=edEl();if(!el)return;edFlush();const r=document.createElement("div");r.id="printroot";const ns=[...el.querySelectorAll("sup.fn")];
  r.innerHTML=`<h1 style="text-align:center">${esc(e.titulo||"")}</h1>`+edLimpa(el.innerHTML).replace(/<sup class="fn"[^>]*><\/sup>/g,(m,i)=>m)+(ns.length?`<hr><ol class="pnotas">${ns.map(n=>`<li>${esc(n.dataset.t||"")}</li>`).join("")}</ol>`:"")+(edRefList(el).length?`<h2>REFERÊNCIAS</h2>${edRefsHTML(el)}`:"");
  document.body.appendChild(r);document.body.classList.add("printing-ed");const fim=()=>{document.body.classList.remove("printing-ed");r.remove();window.removeEventListener("afterprint",fim)};window.addEventListener("afterprint",fim);setTimeout(()=>{try{window.print()}catch(x){fim()}},50)}
+
+/* ============ Etapa 6: Genealogia do Pensamento ============ */
+let gen={filtro:"",desc:false};
+const GEN_T={frag:["Fragmento","#E8BC52"],def:["Definição","#5B9BEA"],rel:["Relação","#3DBB78"],cit:["Citação","#E0569B"],txt:["Texto","#A67FE0"]};
+const isoDe=d=>{const t=String(d||"");return /^\d{4}-\d{2}-\d{2}$/.test(t)?t+"T12:00:00.000Z":t};
+function genEventos(cid){const c=C(cid),ev=[];if(!c)return ev;const ideias=L("ideas").filter(i=>i.concepts.includes(cid));
+ ideias.forEach(i=>{const r=i.refId&&R(i.refId);ev.push({t:"frag",d:isoDe(i.ts),tit:"Fragmento"+(r?" · "+r.label:""),x:i.text})});
+ const defs=[...(c.defHist||[]).map(h=>({d:isoDe(h.dt),def:h.def,src:h.src,estab:h.estab})),...(cheio(c.def)?[{d:isoDe(c.updatedAt||nowIso()),def:c.def,src:c.defSrc,estab:c.defEstab,atual:true}]:[])];
+ defs.forEach((h,k)=>{const ant=k?defs[k-1].def:"";let add="",saiu="";if(ant){add=difPalavras(h.def,ant,"mark");const set=new Set(nrm(h.def).split(" "));saiu=[...new Set(String(ant).split(/\s+/).filter(w=>nrm(w)&&!set.has(nrm(w))))].slice(0,30).join(" ")}
+  ev.push({t:"def",d:h.d,tit:(h.atual?"Definição atual":`Definição ${k+1}`)+(h.estab?" (estabilizada)":""),x:h.def,html:ant?add:null,saiu,src:h.src,primeira:!ant})});
+ L("links").filter(l=>l.a&&l.b&&(mesmoEnt(l.a,{t:"concepts",id:cid})||mesmoEnt(l.b,{t:"concepts",id:cid}))).forEach(l=>{const o=mesmoEnt(l.a,{t:"concepts",id:cid})?l.b:l.a,r=entObj(o);if(!r)return;const ro=l.rel?relRotulo(l,cid):"entrelaçado com";ev.push({t:"rel",d:isoDe(l.criado||l.updatedAt||nowIso()),tit:"Relação",x:`${c.name} ${ro} ${r.d.tit(r.x)}`,motivo:l.motivo||""})});
+ const ids=new Set(ideias.map(i=>i.id));L("usos").filter(u=>ids.has(u.src)&&u.markId).forEach(u=>{const m=db.marks.find(x=>x.id===u.markId),b=m&&book(m.bookId),i=ideias.find(x=>x.id===u.src);if(m&&b&&i)ev.push({t:"cit",d:isoDe(i.ts),tit:"Citação · "+edFonte(b,m.printed?`p. ${m.printed}`:`PDF ${m.page}`),x:m.text})});
+ const nf=fold(c.name);L("escritos").forEach(e=>{if(nf.length>=4&&fold(edTexto(e.html)).includes(nf))ev.push({t:"txt",d:isoDe(e.criado||e.updatedAt||nowIso()),tit:"Mencionado em texto autoral",x:e.titulo||"Sem título",rota:{name:"editor",k:e.id}})});
+ return ev.filter(e=>e.d).sort((a,b)=>a.d.localeCompare(b.d))}
+function genBarras(ev){const fr=ev.filter(e=>e.t==="frag");if(!fr.length)return"";const meses={};fr.forEach(e=>{const k=e.d.slice(0,7);meses[k]=(meses[k]||0)+1});const ks=Object.keys(meses).sort(),a=ks[0].split("-"),z=ks[ks.length-1].split("-"),lista=[];
+ let y=+a[0],m=+a[1];while(y<+z[0]||(y===+z[0]&&m<=+z[1])){lista.push(y+"-"+String(m).padStart(2,"0"));if(++m>12){m=1;y++}if(lista.length>60)break}
+ const max=Math.max(...Object.values(meses)),w=Math.min(34,Math.floor(560/lista.length));
+ return `<svg viewBox="0 0 ${lista.length*w+4} 70" class="gen-bars" role="img" aria-label="Fragmentos por mês">${lista.map((k,i)=>{const n=meses[k]||0,h=Math.round(46*n/max);return `<g><rect x="${i*w+2}" y="${52-h}" width="${w-4}" height="${h||1}" rx="3" fill="${n?"#E8BC52":"rgba(255,255,255,.12)"}"/><text x="${i*w+w/2+2}" y="66" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">${k.slice(5)}/${k.slice(2,4)}</text></g>`}).join("")}</svg>`}
+function genHTML(cid){const c=C(cid),ev=genEventos(cid),cnt=k=>ev.filter(e=>e.t===k).length,vis=ev.filter(e=>!gen.filtro||e.t===gen.filtro),lista=gen.desc?vis.slice().reverse():vis;
+ const dias=ev.length>1?Math.round((new Date(ev[ev.length-1].d)-new Date(ev[0].d))/864e5):0,nd=ev.filter(e=>e.t==="def").length;let ult="";
+ return `<div class="chips" style="margin:0 0 10px"><select id="mapasel" aria-label="Conceito" style="max-width:260px">${sortedConcepts().slice().sort((a,b)=>a.name.localeCompare(b.name,"pt")).map(x=>`<option value="${x.id}" ${x.id===cid?"selected":""}>${esc(x.name)}</option>`).join("")}</select><button class="secondary" data-a="open" data-id="${cid}">Abrir o conceito</button><button class="secondary" data-a="genordem">${gen.desc?"Do mais recente ao mais antigo":"Do mais antigo ao mais recente"}</button></div>
+ <div class="panel" style="margin-bottom:12px"><h2 style="margin:0 0 4px;font-size:22px"><span class="cor-dot" style="background:${c.color}"></span>${esc(c.name)}</h2>${ev.length?`<p class="hint" style="margin:0 0 8px">Primeiro registro em ${esc(fmtShort(ev[0].d))}${dias?`, ${dias} ${dias===1?"dia":"dias"} de trajetória`:""}. ${cnt("frag")} fragmentos, ${nd} ${nd===1?"definição":"definições"}, ${cnt("rel")} relações, ${cnt("cit")} citações, ${cnt("txt")} textos.</p>${genBarras(ev)}`:`<p class="hint" style="margin:0">Este conceito ainda não tem história registrada. Ela se forma conforme você escreve fragmentos, define, relaciona e cita.</p>`}</div>
+ ${ev.length?`<div class="chips" style="margin:0 0 12px"><button class="chip" data-a="genfil" data-k="" aria-pressed="${!gen.filtro}">Tudo ${ev.length}</button>${Object.entries(GEN_T).map(([k,[l,cor]])=>`<button class="chip" data-a="genfil" data-k="${k}" aria-pressed="${gen.filtro===k}"><span class="cor-dot" style="background:${cor}"></span>${l} ${cnt(k)}</button>`).join("")}</div>
+ <div class="gen-line">${lista.map(e=>{const mes=cap(new Date(e.d).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})),h=mes!==ult?`<h3 class="gen-mes">${esc(mes)}</h3>`:"";ult=mes;const [rot,cor]=GEN_T[e.t];
+  return h+`<div class="gen-it"><span class="gen-dot" style="background:${cor}"></span><div class="gen-c"><p class="gen-d"><span class="tag" style="border-color:${cor};color:${cor}">${rot}</span> ${esc(fmtShort(e.d))} · ${esc(e.tit)}</p><p class="gen-x">${e.html?e.html:esc(cutT(e.x,e.t==="def"?900:420))}</p>${e.saiu?`<p class="gen-s"><b>O que saiu em relação à definição anterior:</b> ${esc(e.saiu)}</p>`:""}${e.src?`<p class="gen-s">Apoiada em: ${esc(e.src)}</p>`:""}${e.motivo?`<p class="gen-s">${esc(e.motivo)}</p>`:""}${e.rota?`<button class="link" data-a="irrota" data-r="${rotaAttr(e.rota)}">Abrir</button>`:""}</div></div>`}).join("")}</div>`:""}`}
 
 function espacoDe(n){
  if(["inicio","busca","timeline"].includes(n))return"inicio";
@@ -3932,6 +3963,9 @@ async function act(a,el){
   case "edword":{const e=escrito(route.k);if(!e)return;edFlush();return edDocx(e).then(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`${edNomeArq(e)}-${todayIso()}.docx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Word gerado")}).catch(x=>toast("Não consegui gerar o Word: "+x.message))}
   case "edpdf":{const e=escrito(route.k);if(e)edImprimir(e);return}
   case "edfoco":{ed.foco=!ed.foco;document.body.classList.toggle("foco",ed.foco);const b=$(".edsair");if(b)b.hidden=!ed.foco;return}
+  case "genabrir":{mapa.centro=el.dataset.id;mapa.modo="gen";mapaSave();return go({name:"concepts"})}
+  case "genfil":gen.filtro=el.dataset.k;return render();
+  case "genordem":gen.desc=!gen.desc;return render();
   case "irrota":{const r=rotaDe(el);if(r)return go(r);return}
   case "inicap":{const t=($("#ic").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "inipers":inicioPers=!inicioPers;return render();
