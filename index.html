@@ -676,8 +676,8 @@ const fmtFull=ts=>new Date(ts).toLocaleDateString("pt-BR",{day:"numeric",month:"
 const brDate=iso=>iso?iso.slice(0,10).split("-").reverse().join("/"):"";
 
 /* ---------- dados ---------- */
-function seed(){return{version:1,concepts:SEED.map((n,i)=>({id:"seed-"+slug(n),name:n,color:PALETTE[i%PALETTE.length],updatedAt:"2026-01-01T00:00:00.000Z"})),refs:[],ideas:[],docs:[],subs:[],chapters:[],symbols:[],plans:[],sends:[],ritmo:[],books:[],marks:[],rascunhos:[],glossario:[],textos:[],capitulos:[],artigos:[],artsubs:[],comdocs:[],regras:[],links:[],usos:[],escritos:[],meta:{}}}
-function loadLocal(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos"])d[k]=d[k]||[];d.meta=d.meta||{};return d}if(localStorage.getItem(KEY+"-idb")){dbPronto=false}}catch(e){}return seed()}
+function seed(){return{version:1,concepts:SEED.map((n,i)=>({id:"seed-"+slug(n),name:n,color:PALETTE[i%PALETTE.length],updatedAt:"2026-01-01T00:00:00.000Z"})),refs:[],ideas:[],docs:[],subs:[],chapters:[],symbols:[],plans:[],sends:[],ritmo:[],books:[],marks:[],rascunhos:[],glossario:[],textos:[],capitulos:[],artigos:[],artsubs:[],comdocs:[],regras:[],links:[],usos:[],escritos:[],orient:[],meta:{}}}
+function loadLocal(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos","orient"])d[k]=d[k]||[];d.meta=d.meta||{};return d}if(localStorage.getItem(KEY+"-idb")){dbPronto=false}}catch(e){}return seed()}
 var dbPronto=true;let db=loadLocal();
 function idbDados(){return new Promise((res,rej)=>{const r=indexedDB.open("bm-dados",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbPutDados(txt){const d=await idbDados();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(txt,"db");t.oncomplete=()=>{d.close();res(true)};t.onerror=()=>{d.close();rej(t.error)}})}
@@ -691,7 +691,7 @@ function saveLocal(){
    .catch(()=>{if(!lsOk)toast("Não foi possível salvar no aparelho.")})
    .finally(()=>{salvandoIdb=false;if(salvarDeNovo){salvarDeNovo=false;grava()}})};
  grava()}
-function normalizaDb(d){for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos"])d[k]=d[k]||[];d.meta=d.meta||{};return d}
+function normalizaDb(d){for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos","orient"])d[k]=d[k]||[];d.meta=d.meta||{};return d}
 const L=k=>db[k].filter(x=>!x.deleted);
 const C=id=>db.concepts.find(c=>c.id===id&&!c.deleted);
 const R=id=>db.refs.find(r=>r.id===id&&!r.deleted);
@@ -705,7 +705,7 @@ if(!dbPronto)idbGetDados().then(t=>{if(t){db=normalizaDb(JSON.parse(t))}dbPronto
 function merge(a,b){
  const out={version:1,meta:{...(b.meta||{}),...(a.meta||{})}};
  if(((b.meta||{}).lastBackup||"")>((a.meta||{}).lastBackup||""))out.meta.lastBackup=b.meta.lastBackup;
- for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos"]){const m=new Map();for(const x of(b[k]||[]))m.set(x.id,x);
+ for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos","orient"]){const m=new Map();for(const x of(b[k]||[]))m.set(x.id,x);
   for(const x of(a[k]||[])){const y=m.get(x.id);if(!y||(x.updatedAt||"")>=(y.updatedAt||""))m.set(x.id,x)}out[k]=[...m.values()]}
  return out}
 function makeConcept(name){name=name.trim();if(!name){toast("Digite o nome do conceito.");return null}
@@ -3231,16 +3231,23 @@ function vVida(){
   hubCard("diss","Dissertação","Pergunta de pesquisa, capítulos, planejamento, medidor de produção, comentários e regras."),
   hubCard("leituratextos","Leitura de textos","Leituras da dissertação, capítulo por capítulo."),
   hubCard("artigos","Artigos","Artigos relacionados à pesquisa."),
-  hubCard("comentarios","Comentários da orientadora","Registro de orientações e retornos."),
+  hubCard("orientacoes","Orientações e compromissos","Encontros de orientação, aulas, congressos e leituras planejadas, com combinados e tarefas."),
+  hubCard("comentarios","Comentários da orientadora","Comentários da orientadora no seu texto em Word."),
   hubCard("regras","Regras e normas","Normas de formatação e apresentação."),
   hubCard("form","Formalização","Verificação do texto contra as normas.")],
   "Disciplinas, estágio docente, docência, formação continuada, currículo e doutorado entram na Etapa 4.")}
 function proxCompromissos(n){const hoje=todayIso();
  return L("subs").filter(x=>x.prazo&&x.prazo>=hoje).sort((a,b)=>a.prazo.localeCompare(b.prazo)).slice(0,n||8)}
-function vAgenda(){const pr=proxCompromissos(12);
- return `<h1 style="margin-bottom:4px">Agenda</h1><p class="hint" style="margin:0 0 18px">Prazos e compromissos acadêmicos. Sem alertas insistentes: você só vê o que está por vir.</p>
- ${pr.length?`<div class="hub-grid">${pr.map(x=>{const p=prazoNivel(x,false);return btnRota({name:"plano",k:x.n},`${x.n}${x.title?" · "+x.title:""}`,`${brDate(x.prazo)}${p?" · "+p.t:""}`)}).join("")}</div>`:`<div class="empty">Nenhum prazo marcado para os próximos dias.</div>`}
- <p class="hint" style="margin-top:18px">Orientações, aulas, congressos, leituras planejadas e a integração completa com o Google Agenda chegam na Etapa 6. Os prazos da dissertação já podem ir para o Google Agenda pelo planejamento de cada subtítulo.</p>`}
+function agendaItens(){const hoje=todayIso(),it=[];
+ L("subs").filter(x=>x.prazo&&x.prazo>=hoje).forEach(x=>it.push({d:x.prazo,t:"prazo",tit:`Prazo: ${x.n}${x.title?" · "+x.title:""}`,sub:(prazoNivel(x,false)||{}).t||"",r:{name:"plano",k:x.n}}));
+ L("orient").filter(o=>o.data&&o.data>=hoje).forEach(o=>it.push({d:o.data,t:o.tipo,tit:(ORI_T[o.tipo]||ORI_T.outro)[0]+(o.titulo?": "+o.titulo:""),sub:[o.hora,o.local].filter(Boolean).join(" · "),r:{name:"orientacoes"},hora:o.hora}));
+ L("orient").forEach(o=>(o.tarefas||[]).filter(t=>!t.ok&&t.prazo&&t.prazo>=hoje).forEach(t=>it.push({d:t.prazo,t:"tarefa",tit:"Tarefa: "+t.t,sub:(ORI_T[o.tipo]||ORI_T.outro)[0]+(o.data?" de "+brDate(o.data):""),r:{name:"orientacoes"}})));
+ return it.sort((a,b)=>a.d.localeCompare(b.d)||(a.hora||"").localeCompare(b.hora||""))}
+function vAgenda(){const it=agendaItens(),atr=L("orient").flatMap(o=>(o.tarefas||[]).filter(t=>!t.ok&&t.prazo&&t.prazo<todayIso()).map(t=>({t,o})));
+ return `<h1 style="margin-bottom:4px">Agenda</h1><p class="hint" style="margin:0 0 14px">Prazos, orientações, aulas, congressos, leituras planejadas e tarefas. Sem alertas insistentes: você só vê o que está por vir.</p>
+ <div class="chips" style="margin:0 0 14px"><button class="primary" data-a="orinovo" data-tipo="orientacao">Novo compromisso</button><button class="secondary" data-a="nav" data-to="orientacoes">Registro de orientações</button></div>
+ ${atr.length?`<div class="panel" style="margin-bottom:12px"><p class="hint" style="margin:0 0 4px"><b>Tarefas com prazo vencido</b></p>${atr.map(x=>`<p style="margin:2px 0">${esc(x.t.t)} <span class="hint">· era para ${brDate(x.t.prazo)}</span></p>`).join("")}</div>`:""}
+ ${it.length?`<div class="gen-line">${it.map(x=>{const cor=ORI_COR[x.t]||"#9aa";return `<div class="gen-it"><span class="gen-dot" style="background:${cor}"></span><div class="gen-c"><p class="gen-d"><span class="tag" style="border-color:${cor};color:${cor}">${esc(({prazo:"Prazo",tarefa:"Tarefa"}[x.t])||(ORI_T[x.t]||ORI_T.outro)[0])}</span> ${esc(brDate(x.d))}${x.hora?" · "+esc(x.hora):""}</p><p class="gen-x" style="font-family:inherit;font-size:15px">${esc(x.tit)}</p>${x.sub?`<p class="gen-s">${esc(x.sub)}</p>`:""}<button class="link" data-a="irrota" data-r="${rotaAttr(x.r)}">Abrir</button></div></div>`}).join("")}</div>`:`<div class="empty">Nada marcado para os próximos dias.</div>`}`}
 function vArquivos(){const tk=hasToken();
  return hubPag("Meus arquivos","Drive, importação e cópias de segurança.",[
   hubCard("batch","Organizar pasta do Drive","Classifique arquivos de uma pasta por conceito, sem mover nada."),
@@ -3362,7 +3369,7 @@ function layLoad(){try{const o=JSON.parse(localStorage.getItem(LAY_KEY)||"{}");l
 function laySave(){try{localStorage.setItem(LAY_KEY,JSON.stringify(lay))}catch(e){}}
 function layApply(){const r=document.documentElement.style;r.setProperty("--sw",(lay.sideMin?76:lay.sw)+"px");r.setProperty("--rw",lay.rw+"px");
  document.body.classList.toggle("side-min",!!lay.sideMin);document.body.classList.toggle("r-open",!!lay.right&&desktop())}
-const LABEL_ROTA={escritos:"Textos autorais",verifcit:"Verificação de citações",ficha:"Fichamento",buscalivros:"Busca nos livros",obras:"Obras e edições",timeline:"Linha do tempo",pending:"Caixa de entrada",acervo:"Acervo Freud e Lacan",aficha:"Obra do acervo",livros:"Livros em PDF",bib:"Bibliografia",dicionario:"Dicionário pessoal",diss:"Dissertação",form:"Formalização",plano:"Planejamento",ritmo:"Ritmo de escrita",medidor:"Medidor",leituratextos:"Leitura de textos",artigos:"Artigos",regras:"Regras e normas",comentarios:"Comentários",comentario:"Comentário",dissbib:"Bibliografia da dissertação",busca:"Busca",config:"Configurações",batch:"Organizar pasta",auto:"Textos nomeados",dtexto:"Texto da dissertação"};
+const LABEL_ROTA={escritos:"Textos autorais",verifcit:"Verificação de citações",ficha:"Fichamento",buscalivros:"Busca nos livros",obras:"Obras e edições",timeline:"Linha do tempo",pending:"Caixa de entrada",acervo:"Acervo Freud e Lacan",aficha:"Obra do acervo",livros:"Livros em PDF",bib:"Bibliografia",dicionario:"Dicionário pessoal",diss:"Dissertação",form:"Formalização",plano:"Planejamento",ritmo:"Ritmo de escrita",medidor:"Medidor",leituratextos:"Leitura de textos",artigos:"Artigos",regras:"Regras e normas",comentarios:"Comentários",orientacoes:"Orientações e compromissos",comentario:"Comentário",dissbib:"Bibliografia da dissertação",busca:"Busca",config:"Configurações",batch:"Organizar pasta",auto:"Textos nomeados",dtexto:"Texto da dissertação"};
 function rotuloTab(r){const n=r.name;
  if(n==="concept"){const c=C(r.id);return c?c.name:null}
  if(n==="editor"){const e=escrito(r.k);return e?cutT(e.titulo||"Sem título",24):null}
@@ -3836,6 +3843,46 @@ function genHTML(cid){const c=C(cid),ev=genEventos(cid),cnt=k=>ev.filter(e=>e.t=
  <div class="gen-line">${lista.map(e=>{const mes=cap(new Date(e.d).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})),h=mes!==ult?`<h3 class="gen-mes">${esc(mes)}</h3>`:"";ult=mes;const [rot,cor]=GEN_T[e.t];
   return h+`<div class="gen-it"><span class="gen-dot" style="background:${cor}"></span><div class="gen-c"><p class="gen-d"><span class="tag" style="border-color:${cor};color:${cor}">${rot}</span> ${esc(fmtShort(e.d))} · ${esc(e.tit)}</p><p class="gen-x">${e.html?e.html:esc(cutT(e.x,e.t==="def"?900:420))}</p>${e.saiu?`<p class="gen-s"><b>O que saiu em relação à definição anterior:</b> ${esc(e.saiu)}</p>`:""}${e.src?`<p class="gen-s">Apoiada em: ${esc(e.src)}</p>`:""}${e.motivo?`<p class="gen-s">${esc(e.motivo)}</p>`:""}${e.rota?`<button class="link" data-a="irrota" data-r="${rotaAttr(e.rota)}">Abrir</button>`:""}</div></div>`}).join("")}</div>`:""}`}
 
+/* ============ Etapa 6: Orientações e compromissos ============ */
+const ORI_T={orientacao:["Orientação"],aula:["Aula"],congresso:["Congresso"],leitura:["Leitura planejada"],outro:["Outro"]};
+const ORI_COR={orientacao:"#E8BC52",aula:"#5B9BEA",congresso:"#A67FE0",leitura:"#3DBB78",outro:"#9aa5ab"};
+let orx={edit:null,f:"",tipo:"orientacao",passados:false,gerr:""};
+const orio=id=>db.orient.find(o=>o.id===id&&!o.deleted);
+function oriForm(o){const n=!o,v=o||{tipo:orx.tipo,data:todayIso(),hora:"",fim:"",titulo:"",local:"",pauta:"",combinado:"",proxima:""};
+ return `<div class="panel" style="margin-bottom:14px"><h2 style="margin:0 0 10px;font-size:19px">${n?"Novo registro":"Editar registro"}</h2>
+ <div class="chips" style="margin:0 0 8px"><label>Tipo <select id="of-tipo">${Object.entries(ORI_T).map(([k,[l]])=>`<option value="${k}" ${v.tipo===k?"selected":""}>${l}</option>`).join("")}</select></label><label>Data <input type="date" id="of-data" value="${esc(v.data||"")}"></label><label>Início <input type="time" id="of-hora" value="${esc(v.hora||"")}"></label><label>Fim <input type="time" id="of-fim" value="${esc(v.fim||"")}"></label></div>
+ <label class="hint">Título (ex.: Orientação com a Profa. …, Disciplina …)</label><input type="text" id="of-titulo" value="${esc(v.titulo||"")}" style="width:100%;margin-bottom:8px">
+ <label class="hint">Local ou link</label><input type="text" id="of-local" value="${esc(v.local||"")}" style="width:100%;margin-bottom:8px">
+ <label class="hint">Pauta: o que você quer tratar</label><textarea id="of-pauta" rows="3" style="width:100%;margin-bottom:8px">${esc(v.pauta||"")}</textarea>
+ <label class="hint">Combinados e devolutivas: o que foi decidido ou apontado</label><textarea id="of-comb" rows="4" style="width:100%;margin-bottom:8px">${esc(v.combinado||"")}</textarea>
+ <label class="hint">Próximo encontro (opcional)</label> <input type="date" id="of-prox" value="${esc(v.proxima||"")}">
+ <div class="chips" style="margin-top:12px"><button class="primary" data-a="orisalvar" data-id="${n?"":o.id}">Salvar</button><button class="secondary" data-a="oricancela">Cancelar</button></div></div>`}
+function oriCard(o){const [rot]=ORI_T[o.tipo]||ORI_T.outro,cor=ORI_COR[o.tipo]||"#9aa",tf=o.tarefas||[],pend=tf.filter(t=>!t.ok).length;
+ return `<article class="panel" style="margin-bottom:12px;border-left:4px solid ${cor}"><p class="gen-d" style="margin:0 0 4px"><span class="tag" style="border-color:${cor};color:${cor}">${rot}</span> ${esc(brDate(o.data))}${o.hora?" · "+esc(o.hora)+(o.fim?"–"+esc(o.fim):""):""}${o.local?" · "+esc(o.local):""}</p>
+ <h3 style="margin:0 0 6px;font-size:17px">${esc(o.titulo||rot)}</h3>
+ ${cheio(o.pauta)?`<p class="gen-s" style="margin:0 0 2px"><b>Pauta</b></p><p style="margin:0 0 8px;white-space:pre-wrap">${esc(o.pauta)}</p>`:""}
+ ${cheio(o.combinado)?`<p class="gen-s" style="margin:0 0 2px"><b>Combinados e devolutivas</b></p><p style="margin:0 0 8px;white-space:pre-wrap">${esc(o.combinado)}</p>`:""}
+ ${o.proxima?`<p class="gen-s">Próximo encontro: ${esc(brDate(o.proxima))}</p>`:""}
+ <p class="gen-s" style="margin:8px 0 4px"><b>Tarefas</b>${tf.length?` · ${pend} ${pend===1?"pendente":"pendentes"}`:""}</p>
+ ${tf.map((t,k)=>`<div style="display:flex;gap:8px;align-items:center;margin:2px 0"><input type="checkbox" data-a="oritog" data-id="${o.id}" data-k="${k}" ${t.ok?"checked":""} aria-label="Concluída"><span style="${t.ok?"text-decoration:line-through;opacity:.6":""}">${esc(t.t)}${t.prazo?` <span class="hint">· até ${brDate(t.prazo)}</span>`:""}</span><button class="link" data-a="oritdel" data-id="${o.id}" data-k="${k}" aria-label="Remover tarefa">Remover</button></div>`).join("")}
+ <div class="chips" style="margin:6px 0 0"><input type="text" id="ot-${o.id}" placeholder="Nova tarefa" style="flex:1;min-width:160px"><input type="date" id="od-${o.id}" aria-label="Prazo da tarefa"><button class="secondary" data-a="oritadd" data-id="${o.id}">Adicionar</button></div>
+ <div class="chips" style="margin:12px 0 0"><button class="secondary" data-a="oriedit" data-id="${o.id}">Editar</button><button class="secondary" data-a="origcal" data-id="${o.id}">${o.calId?"Atualizar no Google Agenda":"Colocar no Google Agenda"}</button><button class="link" data-a="oridel" data-id="${o.id}">Excluir</button></div>
+ ${o.calErr?`<p class="hint" style="color:var(--red,#e07a6a)">${esc(o.calErr)}</p>`:""}</article>`}
+function vOrient(){const hoje=todayIso(),todos=L("orient"),fil=todos.filter(o=>!orx.f||o.tipo===orx.f),prox=fil.filter(o=>o.data>=hoje).sort((a,b)=>a.data.localeCompare(b.data)),pas=fil.filter(o=>o.data<hoje).sort((a,b)=>b.data.localeCompare(a.data)),ed=orx.edit==="novo"?null:orio(orx.edit);
+ return `<h1 style="margin-bottom:4px">Orientações e compromissos</h1><p class="hint" style="margin:0 0 12px">Registro dos encontros de orientação, aulas, congressos e leituras planejadas: pauta, combinados, tarefas e próximo encontro. Os comentários da orientadora no seu Word ficam em <button class="link" data-a="nav" data-to="comentarios">Comentários da orientadora</button>.</p>
+ ${orx.edit?oriForm(ed):`<div class="chips" style="margin:0 0 12px"><button class="primary" data-a="orinovo" data-tipo="orientacao">Novo registro</button></div>`}
+ <div class="chips" style="margin:0 0 12px"><button class="chip" data-a="orifil" data-k="" aria-pressed="${!orx.f}">Tudo ${todos.length}</button>${Object.entries(ORI_T).map(([k,[l]])=>`<button class="chip" data-a="orifil" data-k="${k}" aria-pressed="${orx.f===k}"><span class="cor-dot" style="background:${ORI_COR[k]}"></span>${l} ${todos.filter(o=>o.tipo===k).length}</button>`).join("")}</div>
+ ${!todos.length?`<div class="empty">Nenhum registro ainda. Use “Novo registro” depois de cada orientação para guardar o que foi combinado.</div>`:`
+ <h2 style="font-size:16px;margin:8px 0">Próximos ${prox.length}</h2>${prox.map(oriCard).join("")||`<p class="hint">Nada marcado.</p>`}
+ <h2 style="font-size:16px;margin:16px 0 8px">Anteriores ${pas.length}</h2>${pas.map(oriCard).join("")||`<p class="hint">Nada ainda.</p>`}`}`}
+function oriEvento(o){const rt=(ORI_T[o.tipo]||ORI_T.outro)[0],base={summary:o.titulo?(fold(o.titulo).startsWith(fold(rt))?o.titulo:rt+": "+o.titulo):rt,description:[o.pauta?"Pauta: "+o.pauta:"",o.combinado?"Combinados: "+o.combinado:"","Registrado no Bloco Mágico."].filter(Boolean).join("\n\n"),location:o.local||undefined};
+ if(!o.hora)return{...base,start:{date:o.data},end:{date:diaSeguinte(o.data)},transparency:"transparent"};
+ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Sao_Paulo";let fim=o.fim;if(!fim||fim<=o.hora){const[h,m]=o.hora.split(":").map(Number),t=Math.min(h*60+m+60,23*60+59);fim=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+ return{...base,start:{dateTime:`${o.data}T${o.hora}:00`,timeZone:tz},end:{dateTime:`${o.data}T${fim}:00`,timeZone:tz},reminders:{useDefault:false,overrides:[{method:"popup",minutes:60}]}}}
+async function sincronizarOri(o){try{let ev=null;if(o.calId){try{ev=await cal(`calendars/primary/events/${o.calId}`,{method:"PATCH",body:JSON.stringify(oriEvento(o))})}catch(e){if(e.status!==404)throw e}}
+ if(!ev)ev=await cal("calendars/primary/events",{method:"POST",body:JSON.stringify(oriEvento(o))});o.calId=ev.id;o.calErr="";touch(o);changed();return "No Google Agenda em "+brDate(o.data)}
+ catch(e){o.calErr=e.message==="calapi"?"A API do Google Agenda não está ativada neste projeto.":"Não foi possível falar com o Google Agenda ("+(e.message||"erro")+"). Tente de novo.";touch(o);changed();return o.calErr}}
+
 function espacoDe(n){
  if(["inicio","busca","timeline"].includes(n))return"inicio";
  if(["capture","pending"].includes(n))return"capture";
@@ -3845,7 +3892,7 @@ function espacoDe(n){
  if(n==="ia")return"ia";
  if(n==="config")return"";
  if(["escrita","escritos","editor"].includes(n))return"escrita";
- if(["vida","diss","form","plano","ritmo","medidor","escrever","leituratextos","leituracaps","leituracap","artigos","artigo","artsub","artigointeiro","dtexto","comentarios","comentario","regras","dissbib"].includes(n))return"vida";
+ if(["vida","diss","form","plano","ritmo","medidor","escrever","leituratextos","leituracaps","leituracap","artigos","artigo","artsub","artigointeiro","dtexto","comentarios","comentario","orientacoes","regras","dissbib"].includes(n))return"vida";
  if(n==="agenda")return"agenda";
  if(["arquivos","batch","auto"].includes(n))return"arquivos";
  return"inicio"}
@@ -3859,7 +3906,7 @@ function renderNav(){
  <p class="sub">Projetos ativos</p><div class="cl projs"><button data-a="nav" data-to="diss" aria-current="${route.name==="diss"}"><span class="dot"></span>Dissertação de mestrado</button>${L("artigos").slice(0,4).map(a=>`<button data-a="irrota" data-r="${rotaAttr({name:"artigo",k:a.id})}"><span class="dot"></span>${esc(cutT(a.nome,28))}</button>`).join("")}</div>
  <p class="sub"><button class="sub-tog" data-a="laycon">${lay.conc?"▾":"▸"} Conceitos (${sortedConcepts().length})</button></p>${lay.conc?`<div class="cl">${sortedConcepts().map(c=>`<button data-a="open" data-id="${c.id}" aria-current="${route.name==="concept"&&route.id===c.id}"><span style="width:9px;height:9px;border-radius:50%;background:${c.color};display:inline-block;flex:none"></span>${esc(c.name)}</button>`).join("")}</div>`:""}`;
  setSync()}
-function render(){try{edFlush()}catch(e){}renderNav();$("#main").innerHTML=({escritos:vEscritos,editor:vEditor,verifcit:vVerifCit,ficha:vFicha,buscalivros:vBuscaLivros,obras:vObras,citacoes:vCitacoes,ia:vIA,config:vConfig,inicio:vInicio,busca:vBusca,biblioteca:vBiblioteca,escrita:vEscrita,vida:vVida,agenda:vAgenda,arquivos:vArquivos,capture:vCapture,concepts:vConcepts,concept:vConcept,timeline:vTimeline,pending:vPending,batch:vBatch,bib:vBib,diss:vDiss,auto:vAuto,acervo:vAcervo,aficha:vAficha,form:vForm,plano:vPlano,ritmo:vRitmo,medidor:vMedidor,escrever:vEscrever,livros:vLivros,leitor:vLeitor,dicionario:vDicionario,leituratextos:vLeituraTextos,leituracaps:vLeituraCaps,leituracap:vLeituraCap,artigos:vArtigos,artigo:vArtigo,artsub:vArtSub,artigointeiro:vArtigoInteiro,dtexto:vDissTexto,comentarios:vComentarios,comentario:vComentario,regras:vRegras,dissbib:vDissBib}[route.name]||vInicio)();bind();$("#dicroot").innerHTML=dicPopDiv();entrPosRender();edPos();layRender();elAudioSync()}
+function render(){try{edFlush()}catch(e){}renderNav();$("#main").innerHTML=({escritos:vEscritos,editor:vEditor,verifcit:vVerifCit,ficha:vFicha,buscalivros:vBuscaLivros,obras:vObras,citacoes:vCitacoes,ia:vIA,config:vConfig,inicio:vInicio,busca:vBusca,biblioteca:vBiblioteca,escrita:vEscrita,vida:vVida,agenda:vAgenda,arquivos:vArquivos,capture:vCapture,concepts:vConcepts,concept:vConcept,timeline:vTimeline,pending:vPending,batch:vBatch,bib:vBib,diss:vDiss,auto:vAuto,acervo:vAcervo,aficha:vAficha,form:vForm,plano:vPlano,ritmo:vRitmo,medidor:vMedidor,escrever:vEscrever,livros:vLivros,leitor:vLeitor,dicionario:vDicionario,leituratextos:vLeituraTextos,leituracaps:vLeituraCaps,leituracap:vLeituraCap,artigos:vArtigos,artigo:vArtigo,artsub:vArtSub,artigointeiro:vArtigoInteiro,dtexto:vDissTexto,comentarios:vComentarios,comentario:vComentario,orientacoes:vOrient,regras:vRegras,dissbib:vDissBib}[route.name]||vInicio)();bind();$("#dicroot").innerHTML=dicPopDiv();entrPosRender();edPos();layRender();elAudioSync()}
 function softRender(){const a=document.activeElement;if(a&&$("#main").contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){renderNav()}else render()}
 function on(sel,ev,fn){const e=$(sel);if(e)e.addEventListener(ev,fn);return e}
 function bind(){
@@ -3966,6 +4013,19 @@ async function act(a,el){
   case "genabrir":{mapa.centro=el.dataset.id;mapa.modo="gen";mapaSave();return go({name:"concepts"})}
   case "genfil":gen.filtro=el.dataset.k;return render();
   case "genordem":gen.desc=!gen.desc;return render();
+  case "orinovo":orx.edit="novo";orx.tipo=el.dataset.tipo||"orientacao";return go({name:"orientacoes"});
+  case "oricancela":orx.edit=null;return render();
+  case "orifil":orx.f=el.dataset.k;return render();
+  case "oriedit":orx.edit=el.dataset.id;render();return window.scrollTo?.(0,0);
+  case "orisalvar":{const v=id=>($("#"+id).value||"").trim(),data=v("of-data");if(!data)return toast("Informe a data.");
+   const o=el.dataset.id?orio(el.dataset.id):null,campos={tipo:v("of-tipo")||"outro",data,hora:v("of-hora"),fim:v("of-fim"),titulo:v("of-titulo"),local:v("of-local"),pauta:$("#of-pauta").value,combinado:$("#of-comb").value,proxima:v("of-prox")};
+   if(o){Object.assign(o,campos);touch(o)}else{db.orient.push({id:uid("ori"),...campos,tarefas:[],updatedAt:nowIso()})}
+   orx.edit=null;changed();render();return toast("Registro salvo.")}
+  case "oritadd":{const t=($("#ot-"+id).value||"").trim();if(!t)return toast("Escreva a tarefa.");const o=orio(id);(o.tarefas=o.tarefas||[]).push({t,prazo:$("#od-"+id).value||"",ok:false});touch(o);changed();return render()}
+  case "oritog":{const o=orio(id);o.tarefas[+el.dataset.k].ok=el.checked;touch(o);changed();return render()}
+  case "oritdel":{const o=orio(id);o.tarefas.splice(+el.dataset.k,1);touch(o);changed();return render()}
+  case "oridel":{if(!confirm("Excluir este registro? Ele sai do app; se estiver no Google Agenda, o evento continua lá."))return;const o=orio(id);o.deleted=true;touch(o);changed();return render()}
+  case "origcal":{const o=orio(id);toast("Colocando no Google Agenda…");const m=await sincronizarOri(o);render();return toast(m)}
   case "irrota":{const r=rotaDe(el);if(r)return go(r);return}
   case "inicap":{const t=($("#ic").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "inipers":inicioPers=!inicioPers;return render();
