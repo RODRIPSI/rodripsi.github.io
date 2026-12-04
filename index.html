@@ -630,6 +630,7 @@ body.foco .app{grid-template-columns:minmax(0,1fr)!important}body.foco main{max-
 .gen-it{position:relative;display:flex;gap:12px;padding:0 0 16px 14px}.gen-dot{position:absolute;left:-14px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg,#06171D)}
 .gen-d{margin:0 0 4px;font-size:13px;color:var(--muted)}.gen-x{margin:0;font-family:var(--serif);font-size:16px;line-height:1.55}.gen-x mark{background:rgba(232,188,82,.35);color:inherit;border-radius:2px;padding:0 1px}.gen-s{margin:6px 0 0;font-size:13px;color:var(--muted)}.gen-c{min-width:0}
 .gen-bars{width:100%;max-width:640px;height:auto;color:var(--ink,#eee)}
+.ia-bad{color:#e07a6a;font-weight:600}.ia-ref{font-weight:600}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -1602,6 +1603,7 @@ function vForm(){
   <p class="hint">${d.imgs.length} ${d.imgs.length===1?"desenho encontrado":"desenhos encontrados"}${d.pulados?`; ${d.pulados} em formato que não dá para mostrar (desenho feito com formas do Word ou imagem vetorial)`:""}. Cada um vira uma ideia com a legenda como texto e vai para a Caixa de entrada, onde você marca os conceitos.</p>
   <div class="f-grid">${d.imgs.map((x,i)=>`<button class="f-img" data-a="fdtog" data-i="${i}" aria-pressed="${x.sel}"><img src="${x.url}" alt=""><span>${esc(x.cap||"Sem legenda")}</span><i>${x.sel?"✓":""}</i></button>`).join("")}</div>
   ${err?`<p class="err">${esc(err)}</p>`:""}<button class="primary" data-a="fdcreate" ${n&&!d.busy?"":"disabled"}>${d.busy?"Salvando no Drive…":`Criar ${n} ${n===1?"ideia":"ideias"} com imagem`}</button>`}
+function ia7sync(){const q=$("#iaq"),c=$("#iaconc");if(q)ia7.q=q.value;if(c)ia7.conc=c.value}
 function aiCfg(){const p=aiProvider();
  return `<div class="chips" style="margin-bottom:10px"><button class="chip" data-a="aiprov" data-p="anthropic" aria-pressed="${p==="anthropic"}">Anthropic (Claude)</button><button class="chip" data-a="aiprov" data-p="openai" aria-pressed="${p==="openai"}">OpenAI (ChatGPT)</button></div>
  <label class="label" for="aik" style="margin-top:0">Chave da API${p==="openai"?" da OpenAI":" da Anthropic"}</label><input type="password" id="aik" value="${esc(aiKey(p))}" placeholder="${p==="openai"?"sk-...":"sk-ant-..."}" autocomplete="off">
@@ -3443,10 +3445,23 @@ function usosDoItem(mid){const u=usosDeMark(mid);return u.length?`<p class="cit-
 function vCitacoes(){const n=citacoesLista().length;
  return `<h1>Banco de Citações</h1><p class="hint" style="margin:-6px 0 14px">Reúne as ${n} citações e sublinhados que você já fez nos livros em PDF e na Leitura de textos. Autor, edição, tradutor e o rastreio de onde cada passagem foi usada nos seus textos chegam na Etapa 3.</p><div class="row" style="margin:0 0 12px"><button class="secondary" data-a="nav" data-to="verifcit">Verificação de citações dos meus textos</button></div><input type="search" id="bcq" placeholder="Buscar nas citações…" value="${esc(bancoQ)}" autocomplete="off" style="width:100%;margin-bottom:14px"><div id="bcres">${citacoesHTML(bancoQ)}</div>`}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="bcq"){bancoQ=e.target.value;const r=$("#bcres");if(r)r.innerHTML=citacoesHTML(bancoQ)}});
-function vIA(){const prov=aiProvider(),chave=(()=>{try{return!!localStorage.getItem("bm-ai-key-"+prov)}catch(e){return false}})();
- return `<h1>Assistente IA</h1><p class="hint" style="margin:-6px 0 14px">Nenhum texto seu é enviado a um serviço de IA sem você acionar. A chave fica só neste aparelho.</p>
- <div class="panel"><p style="margin:0 0 6px"><b>Provedor:</b> ${esc(prov)} · <b>Chave:</b> ${chave?"configurada":"ainda não configurada"}</p><p class="hint" style="margin:0">Hoje a IA já funciona para explicar trechos na Leitura de textos e para formalizar uma ideia (Acadêmica → Formalização). O assistente que consulta toda a sua base, com referências verificáveis, chega na Etapa 7.</p></div>
- <div class="panel" style="margin-top:14px"><b>Configuração</b>${aiCfg()}</div>`}
+function vIA(){const prov=aiProvider(),chave=!!aiKey(prov),k=ia7;
+ const nSel=k.res?k.res.filter((p,x)=>k.sel.has(x)).length:0,chars=k.res?k.res.filter((p,x)=>k.sel.has(x)).reduce((a,p)=>a+p.texto.length,0):0;
+ return `<h1>Assistente de pesquisa</h1><p class="hint" style="margin:-6px 0 14px">Pergunte à sua própria base: fragmentos, definições, citações, seus textos e o texto dos seus livros. A busca é toda neste aparelho. Nada vai a um serviço de IA sem você marcar os trechos e apertar “Enviar”.</p>
+ <div class="panel"><label class="label" for="iaq" style="margin-top:0">Sua pergunta ou tema</label><textarea id="iaq" rows="2" placeholder="Ex.: o que escrevi sobre transferência e sujeito suposto saber?" style="width:100%">${esc(k.q)}</textarea>
+ <div class="chips" style="margin:8px 0"><label>Conceito <select id="iaconc"><option value="">Qualquer</option>${L("concepts").slice().sort((a,b)=>a.name.localeCompare(b.name,"pt")).map(c=>`<option value="${c.id}" ${k.conc===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label></div>
+ <div class="chips" style="margin:0 0 10px">${IA_FONTES.map(([f,l])=>`<button class="chip" data-a="ia7fonte" data-f="${f}" aria-pressed="${!!k.fontes[f]}">${l}</button>`).join("")}</div>
+ <button class="primary" data-a="ia7buscar" ${k.carregando?"disabled":""}>${k.carregando?"Procurando…":"Buscar na minha base"}</button></div>
+ ${k.res?`<div style="margin-top:14px"><h2 style="font-size:17px;margin:0 0 6px">O que a sua base diz ${k.res.length?`(${k.res.length})`:""}</h2>
+ ${k.res.length?`<p class="hint" style="margin:0 0 8px">${k.semIdx?`${k.semIdx} ${k.semIdx===1?"livro ainda não foi preparado":"livros ainda não foram preparados"} para busca (Biblioteca → Buscar em todos os livros → Preparar). `:""}Ordenado por relevância. Marque os trechos que servem.</p>
+ ${k.res.map((p,x)=>`<article class="panel ia-p" id="iap-${x}" style="margin-bottom:8px"><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-a="ia7sel" data-x="${x}" ${k.sel.has(x)?"checked":""} aria-label="Usar este trecho"><span style="min-width:0"><span class="gen-d" style="display:block;margin:0 0 3px"><span class="tag">${esc(p.rot)}</span> ${esc(p.label)}</span><span class="gen-x" style="display:block;font-size:15px">${esc(p.texto)}</span></span></label><button class="link" data-a="ia7abrir" data-x="${x}">Abrir a fonte</button></article>`).join("")}
+ <div class="panel" style="margin-top:12px"><p style="margin:0 0 6px"><b>Perguntar à IA com os trechos marcados</b></p>
+ <p class="hint" style="margin:0 0 8px">Será enviado a ${prov==="openai"?"OpenAI":"Anthropic"}: a sua pergunta e ${nSel} ${nSel===1?"trecho":"trechos"} (${chars.toLocaleString("pt-BR")} caracteres). Nenhum outro texto, arquivo ou dado seu. A IA é instruída a responder só com esses trechos e a numerar as fontes; o app confere as referências depois.</p>
+ ${chave?`<button class="primary" data-a="ia7enviar" ${nSel&&!k.enviando?"":"disabled"}>${k.enviando?"Aguardando a IA…":"Enviar à IA"}</button>`:`<p class="hint" style="margin:0">Para usar a IA, cadastre a sua chave na configuração abaixo. Sem chave, a busca acima continua funcionando.</p>`}
+ ${k.erro?`<p class="warn" style="margin-top:8px">${esc(k.erro)}</p>`:""}</div>`:`<div class="empty">Nada encontrado com essas palavras nas fontes marcadas. Tente termos mais simples ou ligue mais fontes.</div>`}</div>`:""}
+ ${k.resp?iaRespHTML():""}
+ <details class="ai-cfg" style="margin-top:16px" ${chave?"":"open"}><summary class="hint" style="cursor:pointer">Provedor e chave da IA</summary><div class="panel" style="margin-top:8px">${aiCfg()}<p class="hint" style="margin:8px 0 0">A chave fica só neste aparelho e não vai para o Drive.</p></div></details>
+ ${iaLogLer().length?`<details style="margin-top:12px"><summary class="hint" style="cursor:pointer">Registro de envios a IA neste aparelho (${iaLogLer().length})</summary>${iaLogLer().slice().reverse().slice(0,20).map(l=>`<p class="hint" style="margin:6px 0">${esc(fmtFull(l.t))} · ${esc(l.prov)} · ${l.n} trechos · “${esc(cutT(l.q,80))}”</p>`).join("")}</details>`:""}`}
 function vConfig(){return `<h1>Configurações</h1>
  <div class="panel"><b>Aparência</b><p class="hint" style="margin:6px 0 10px">Alterna entre os temas escuro e claro.</p><button class="secondary" data-a="tema">Alternar tema</button></div>
  <div class="panel" style="margin-top:14px"><b>Disposição dos painéis</b><p class="hint" style="margin:6px 0 10px">A disposição e as abas abertas são lembradas em cada aparelho.</p><button class="secondary" data-a="layreset">Restaurar a disposição original</button></div>
@@ -3883,6 +3898,43 @@ async function sincronizarOri(o){try{let ev=null;if(o.calId){try{ev=await cal(`c
  if(!ev)ev=await cal("calendars/primary/events",{method:"POST",body:JSON.stringify(oriEvento(o))});o.calId=ev.id;o.calErr="";touch(o);changed();return "No Google Agenda em "+brDate(o.data)}
  catch(e){o.calErr=e.message==="calapi"?"A API do Google Agenda não está ativada neste projeto.":"Não foi possível falar com o Google Agenda ("+(e.message||"erro")+"). Tente de novo.";touch(o);changed();return o.calErr}}
 
+/* ============ Etapa 7: Assistente de pesquisa (busca local + IA com referências verificáveis) ============ */
+const IA_FONTES=[["ideias","Fragmentos"],["defs","Definições"],["cit","Citações sublinhadas"],["textos","Meus textos"],["livros","Texto dos livros"]];
+let ia7={q:"",conc:"",fontes:{ideias:true,defs:true,cit:true,textos:true,livros:true},res:null,sel:new Set(),semIdx:0,carregando:false,enviando:false,erro:"",resp:null};
+const IA_STOP=new Set("para como mais pelo pela pelos pelas sobre entre quando qual quais onde porque sendo desde essa esse isso esta este isto aquilo muito ainda tambem seus suas dele dela foram sido tinha tenho temos fazer coisa algo".split(" "));
+const iaLogLer=()=>{try{return JSON.parse(localStorage.getItem("bm-ai-log")||"[]")}catch(e){return[]}};
+const iaLogAdd=e=>{try{const l=iaLogLer();l.push(e);localStorage.setItem("bm-ai-log",JSON.stringify(l.slice(-100)))}catch(e2){}};
+const iaStems=q=>[...new Set(fold(q).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!IA_STOP.has(w)).map(w=>w.slice(0,5)))];
+function iaScore(f,st){let d=0,occ=0,pos=-1;for(const w of st){const k=f.indexOf(w);if(k>=0){d++;if(pos<0||k<pos)pos=k;let n=0,x=k;while(x>=0&&n<5){n++;x=f.indexOf(w,x+1)}occ+=n}}
+ const min=Math.max(1,Math.ceil(st.length/3));return d>=min?{sc:d*3+Math.min(occ,8),pos}:null}
+const iaJanela=(raw,pos,ini)=>{const a=Math.max(0,pos-(ini||150)),z=Math.min(raw.length,pos+550);return(a?"…":"")+raw.slice(a,z).replace(/\s+/g," ").trim()+(z<raw.length?"…":"")};
+async function iaBuscar(){const q=ia7.q.trim(),st=iaStems(q);if(!st.length){ia7.res=[];ia7.semIdx=0;return}
+ const out=[],cn=ia7.conc?C(ia7.conc):null,cf=cn?fold(cn.name):"",F=ia7.fontes;let semIdx=0;
+ const add=(rot,label,texto,sc,extra)=>out.push({rot,label,texto,sc,...extra});
+ if(F.ideias)L("ideas").forEach(i=>{if(cn&&!i.concepts.includes(cn.id))return;const r=iaScore(fold(i.text),st);if(r){const cs=i.concepts.map(C).filter(Boolean).map(c=>c.name).join(", ");add("Fragmento",`${fmtShort(i.ts)}${cs?" · "+cs:""}`,cutT(i.text,700),r.sc+1,{rota:(i.concepts.find(id=>C(id))?{name:"concept",id:i.concepts.find(id=>C(id))}:{name:"pending"})})}});
+ if(F.defs)L("concepts").forEach(c=>{if(cn&&c.id!==cn.id)return;if(!cheio(c.def))return;const r=iaScore(fold(c.name+" "+c.def),st);if(r)add("Definição",`${c.name}${c.defEstab?" (estabilizada)":" (em elaboração)"}${c.defSrc?" · "+c.defSrc:""}`,cutT(c.def,700),r.sc+2,{rota:{name:"concept",id:c.id}})});
+ if(F.cit)L("marks").forEach(m=>{const b=book(m.bookId);if(!b||!cheio(m.text))return;if(cn&&!fold(m.text+" "+(m.coment||"")).includes(cf))return;const r=iaScore(fold(m.text+" "+(m.coment||"")),st);if(r)add("Citação",citacaoDeLivro(b,m.page)+" · "+nomeLimpo(b.name),cutT(m.text,700),r.sc+1,{fonte:{bookId:b.id,page:m.page}})});
+ if(F.textos)L("escritos").forEach(e=>{String(edTexto(e.html)).split(/\n+/).map(x=>x.trim()).filter(x=>x.length>=40).forEach(par=>{if(cn&&!fold(par).includes(cf))return;const r=iaScore(fold(par),st);if(r)add("Meu texto",`“${cutT(e.titulo||"Sem título",50)}”`,cutT(par,700),r.sc,{rota:{name:"editor",k:e.id}})})});
+ if(F.livros)for(const b of L("books")){const ix=await blIndice(b);if(!ix){semIdx++;continue}const hits=[];
+  for(let i=0;i<ix.fold.length;i++){const f=ix.fold[i];if(!f)continue;const r=iaScore(f,st);if(r&&(!cn||f.includes(cf)))hits.push({i,r})}
+  hits.sort((a,b2)=>b2.r.sc-a.r.sc).slice(0,3).forEach(h=>add("Livro",citacaoDeLivro(b,h.i+1)+" · "+nomeLimpo(b.name),iaJanela(ix.raw[h.i],h.r.pos),h.r.sc-1,{fonte:{bookId:b.id,page:h.i+1}}))}
+ out.sort((a,b)=>b.sc-a.sc);ia7.res=out.slice(0,14);ia7.sel=new Set(ia7.res.slice(0,6).map((p,x)=>x));ia7.semIdx=semIdx}
+const iaNrm=t=>fold(t).replace(/[“”"«»‘’']/g,"").replace(/\s+/g," ").trim();
+function iaVerifica(txt,ps){const ref=[],ruins=[];const rx=/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g;let m;while((m=rx.exec(txt))){m[1].split(/[,;]/).map(x=>+x.trim()).forEach(n=>{(n>=1&&n<=ps.length?ref:ruins).push(n)})}
+ const lit=[];const rq=/[“"«]([^”"»]{25,})[”"»]/g;while((m=rq.exec(txt))){const q=iaNrm(m[1]);lit.push({t:m[1],ok:ps.some(p=>iaNrm(p.texto).includes(q))})}
+ const pars=txt.split(/\n+/).filter(x=>x.trim().length>60),semRef=pars.filter(x=>!/\[\d+/.test(x)&&!/a base n[aã]o traz/i.test(x)).length;
+ return{usadas:[...new Set(ref)].sort((a,b)=>a-b),ruins:[...new Set(ruins)],lit,semRef,total:pars.length}}
+function iaRespHTML(){const r=ia7.resp,v=r.ver,ps=r.ps;
+ const corpo=esc(r.txt).split(/\n{2,}/).map(par=>`<p style="margin:0 0 10px">${par.replace(/\n/g,"<br>").replace(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g,(a,g)=>g.split(/[,;]/).map(x=>+x.trim()).map(n=>n>=1&&n<=ps.length?`<button class="link ia-ref" data-a="ia7ref" data-n="${n}">[${n}]</button>`:`<span class="ia-bad" title="Referência que não existe entre os trechos enviados">[${n}?]</span>`).join(""))}</p>`).join("");
+ return `<div class="panel" style="margin-top:14px;border-left:4px solid #E8BC52"><p class="gen-d" style="margin:0 0 6px"><span class="tag">Resposta da IA</span> ${esc(r.prov)} · gerada a partir de ${ps.length} trechos seus. Confira antes de usar.</p>
+ <p class="gen-s" style="margin:0 0 6px"><b>Pergunta:</b> ${esc(r.q)}</p><div style="font-family:var(--serif);font-size:16px;line-height:1.6">${corpo}</div>
+ <div class="panel" style="margin:10px 0"><p style="margin:0 0 4px"><b>Conferência automática</b></p>
+ <p class="hint" style="margin:0">${v.usadas.length?`${v.usadas.length} ${v.usadas.length===1?"fonte citada":"fontes citadas"} (${v.usadas.map(n=>"["+n+"]").join(" ")}).`:"A resposta não citou nenhuma fonte numerada."}${v.ruins.length?` <span class="ia-bad">Referências inexistentes: ${v.ruins.map(n=>"["+n+"]").join(" ")}.</span>`:""}${v.semRef?` ${v.semRef} de ${v.total} parágrafos sem referência: trate como não verificados.`:""}</p>
+ ${v.lit.length?`<p class="hint" style="margin:4px 0 0">Citações entre aspas: ${v.lit.filter(x=>x.ok).length} conferem literalmente com os trechos${v.lit.some(x=>!x.ok)?`; <span class="ia-bad">${v.lit.filter(x=>!x.ok).length} não conferem</span> (${v.lit.filter(x=>!x.ok).map(x=>"“"+esc(cutT(x.t,50))+"”").join(", ")}).`:"."}</p>`:""}</div>
+ <p class="gen-s" style="margin:0 0 4px"><b>Fontes enviadas</b></p>${ps.map((p,x)=>`<p id="iaf-${x+1}" class="hint" style="margin:3px 0"><b>[${x+1}]</b> ${esc(p.rot)} · ${esc(p.label)} <button class="link" data-a="ia7abrirp" data-n="${x+1}">Abrir</button></p>`).join("")}
+ <div class="chips" style="margin-top:10px"><button class="secondary" data-a="ia7guardar">Guardar nos meus textos</button><button class="link" data-a="ia7descartar">Descartar</button></div></div>`}
+function iaAbrir(p){if(!p)return;if(p.fonte)return abrirFonteUso({bookId:p.fonte.bookId,page:p.fonte.page});if(p.rota)return go(p.rota)}
+
 function espacoDe(n){
  if(["inicio","busca","timeline"].includes(n))return"inicio";
  if(["capture","pending"].includes(n))return"capture";
@@ -4026,6 +4078,19 @@ async function act(a,el){
   case "oritdel":{const o=orio(id);o.tarefas.splice(+el.dataset.k,1);touch(o);changed();return render()}
   case "oridel":{if(!confirm("Excluir este registro? Ele sai do app; se estiver no Google Agenda, o evento continua lá."))return;const o=orio(id);o.deleted=true;touch(o);changed();return render()}
   case "origcal":{const o=orio(id);toast("Colocando no Google Agenda…");const m=await sincronizarOri(o);render();return toast(m)}
+  case "ia7fonte":ia7sync();ia7.fontes[el.dataset.f]=!ia7.fontes[el.dataset.f];return render();
+  case "ia7buscar":{ia7sync();if(!ia7.q.trim())return toast("Escreva a pergunta ou o tema.");ia7.carregando=true;ia7.resp=null;ia7.erro="";render();try{await iaBuscar()}catch(e){ia7.res=[];ia7.erro="Falha na busca: "+(e.message||e)}ia7.carregando=false;return render()}
+  case "ia7sel":{const x=+el.dataset.x;ia7sync();el.checked?ia7.sel.add(x):ia7.sel.delete(x);return render()}
+  case "ia7abrir":return iaAbrir(ia7.res[+el.dataset.x]);
+  case "ia7abrirp":return iaAbrir(ia7.resp.ps[+el.dataset.n-1]);
+  case "ia7ref":{const e=document.getElementById("iaf-"+el.dataset.n);if(e){e.scrollIntoView({block:"center"});e.style.background="rgba(232,188,82,.25)";setTimeout(()=>e.style.background="",1600)}return}
+  case "ia7enviar":{ia7sync();const ps=ia7.res.filter((p,x)=>ia7.sel.has(x));if(!ps.length)return toast("Marque pelo menos um trecho.");
+   const sys="Você é um assistente de pesquisa para um mestrando em psicanálise. Responda em português, SOMENTE com base nos trechos numerados que o usuário enviar. Regras: (1) toda afirmação apoiada num trecho termina com a referência entre colchetes, como [1] ou [2][3]; (2) nunca invente autores, obras, datas ou páginas; use só o que está nos trechos; (3) só ponha texto entre aspas se for cópia exata de um trecho; (4) se os trechos não bastarem para responder, diga exatamente: A base não traz isso; (5) separe o que os trechos afirmam do que é sua inferência, marcando a inferência com “Inferência:”.";
+   const user="TRECHOS:\n"+ps.map((p,i)=>`[${i+1}] (${p.rot} · ${p.label})\n${p.texto}`).join("\n\n")+"\n\nPERGUNTA: "+ia7.q.trim();
+   ia7.enviando=true;ia7.erro="";render();try{const txt=(await askAI(sys,user)).trim();iaLogAdd({t:nowIso(),prov:aiProvider(),n:ps.length,q:ia7.q});ia7.resp={txt,ps,q:ia7.q.trim(),prov:(aiProvider()==="openai"?"OpenAI":"Anthropic")+" · "+aiModel(),ver:iaVerifica(txt,ps)}}catch(e){ia7.erro=e.message||"Não foi possível falar com a IA."}ia7.enviando=false;return render()}
+  case "ia7guardar":{const r=ia7.resp,html=`<p><i>Resposta gerada por IA a partir dos seus próprios trechos (${esc(r.prov)}). Confira as fontes antes de usar.</i></p><h2>Pergunta</h2><p>${esc(r.q)}</p><h2>Resposta</h2>`+esc(r.txt).split(/\n{2,}/).map(x=>`<p>${x.replace(/\n/g,"<br>")}</p>`).join("")+`<h2>Fontes</h2>`+r.ps.map((p,i)=>`<p>[${i+1}] ${esc(p.rot)} · ${esc(p.label)}</p>`).join("");
+   const e=touch({id:uid("e"),titulo:"Resposta da IA: "+cutT(r.q,40),tipo:"Outro",html,versoes:[],criado:nowIso(),deleted:false});db.escritos.push(e);changed();toast("Guardado em Meus textos.");return go({name:"editor",k:e.id})}
+  case "ia7descartar":ia7.resp=null;return render();
   case "irrota":{const r=rotaDe(el);if(r)return go(r);return}
   case "inicap":{const t=($("#ic").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "inipers":inicioPers=!inicioPers;return render();
