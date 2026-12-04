@@ -668,7 +668,7 @@ const nowIso=()=>new Date().toISOString();
 const isoDay=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
 const todayIso=()=>isoDay(new Date());
 const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
-const fold=t=>String(t).split("").map(c=>c.normalize("NFD")[0]||"").join("").toLowerCase();
+const fold=t=>String(t).replace(/[^\x00-\x7f]/g,c=>c.normalize("NFD")[0]||"").toLowerCase();
 const fmtTime=d=>new Date(d).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const fmtDay=ts=>cap(new Date(ts).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}));
@@ -701,13 +701,29 @@ const usage=id=>L("ideas").filter(i=>i.concepts.includes(id)).length;
 const sortedConcepts=()=>L("concepts").sort((a,b)=>usage(b.id)-usage(a.id)||a.name.localeCompare(b.name,"pt"));
 const pending=()=>L("ideas").filter(i=>!i.concepts.some(id=>C(id)));
 const docsOf=id=>L("docs").filter(d=>d.concepts.includes(id));
-function changed(){if(!dbPronto)return;saveLocal();setDirty(true);scheduleSync()}
-if(!dbPronto)idbGetDados().then(t=>{if(t){db=normalizaDb(JSON.parse(t))}dbPronto=true;render()}).catch(()=>{dbPronto=true;toast("Não foi possível abrir os dados do aparelho. Conecte ao Drive para recuperá-los.")});
+let metaSnap={};
+function metaSnapTake(){metaSnap={};for(const k of Object.keys(db.meta||{}))if(k!=="_at")metaSnap[k]=JSON.stringify(db.meta[k])}
+function metaTrack(){const m=db.meta;if(!m)return;const agora=nowIso();for(const k of Object.keys(m)){if(k==="_at")continue;const j=JSON.stringify(m[k]);if(metaSnap[k]!==j){(m._at=m._at||{})[k]=agora;metaSnap[k]=j}}}
+function changed(){if(!dbPronto)return;metaTrack();saveLocal();setDirty(true);scheduleSync();snapDiario()}
+metaSnapTake();
+if(!dbPronto)idbGetDados().then(t=>{if(t){db=normalizaDb(JSON.parse(t));metaSnapTake()}dbPronto=true;render()}).catch(()=>{dbPronto=true;toast("Não foi possível abrir os dados do aparelho. Conecte ao Drive para recuperá-los.")});
+function mergeMeta(ma,mb){ma=ma||{};mb=mb||{};const ata=ma._at||{},atb=mb._at||{},meta={},at={};
+ for(const k of new Set([...Object.keys(mb),...Object.keys(ma)])){if(k==="_at")continue;
+  if(!(k in mb))meta[k]=ma[k];else if(!(k in ma))meta[k]=mb[k];else meta[k]=((atb[k]||"")>(ata[k]||""))?mb[k]:ma[k];
+  const t=(ata[k]||"")>(atb[k]||"")?ata[k]:(atb[k]||"");if(t)at[k]=t}
+ if(Object.keys(at).length)meta._at=at;
+ if(((mb.lastBackup)||"")>((ma.lastBackup)||""))meta.lastBackup=mb.lastBackup;return meta}
+function mergeEscrito(x,y){ /* x e y são o mesmo texto vindo de dois aparelhos; nenhuma escrita se perde */
+ const xw=(x.updatedAt||"")>=(y.updatedAt||""),w=xw?x:y,l=xw?y:x;
+ const por=new Map();[...(y.versoes||[]),...(x.versoes||[])].forEach(v=>{if(v&&v.id)por.set(v.id,v)});
+ if((l.html||"")!==(w.html||"")&&cheio(String(l.html||"").replace(/<[^>]*>/g,""))&&![...por.values()].some(v=>v.html===l.html)){const id="vconf-"+hashS(String(l.html)+(l.updatedAt||""));por.set(id,{id,t:l.updatedAt||nowIso(),rot:"Conflito entre aparelhos",html:l.html,w:0})}
+ let vs=[...por.values()].sort((a,b)=>(a.t||"").localeCompare(b.t||"")||String(a.id).localeCompare(String(b.id)));while(vs.length>40){const k=vs.findIndex(v=>v.rot==="Automática");vs.splice(k<0?0:k,1)}
+ const igual=vs.length===(w.versoes||[]).length&&vs.every((v,k)=>(w.versoes||[])[k]===v||JSON.stringify((w.versoes||[])[k])===JSON.stringify(v));
+ return igual?w:{...w,versoes:vs}}
 function merge(a,b){
- const out={version:1,meta:{...(b.meta||{}),...(a.meta||{})}};
- if(((b.meta||{}).lastBackup||"")>((a.meta||{}).lastBackup||""))out.meta.lastBackup=b.meta.lastBackup;
+ const out={version:1,meta:mergeMeta(a.meta,b.meta)};
  for(const k of["concepts","refs","ideas","docs","subs","chapters","symbols","plans","sends","ritmo","books","marks","rascunhos","glossario","textos","capitulos","artigos","artsubs","comdocs","regras","links","usos","escritos","orient"]){const m=new Map();for(const x of(b[k]||[]))m.set(x.id,x);
-  for(const x of(a[k]||[])){const y=m.get(x.id);if(!y||(x.updatedAt||"")>=(y.updatedAt||""))m.set(x.id,x)}out[k]=[...m.values()]}
+  for(const x of(a[k]||[])){const y=m.get(x.id);if(!y)m.set(x.id,x);else if(k==="escritos"&&(x.html!==y.html||(x.versoes||[]).length!==(y.versoes||[]).length))m.set(x.id,mergeEscrito(x,y));else if((x.updatedAt||"")>=(y.updatedAt||""))m.set(x.id,x)}out[k]=[...m.values()]}
  return out}
 function makeConcept(name){name=name.trim();if(!name){toast("Digite o nome do conceito.");return null}
  const ex=L("concepts").find(c=>fold(c.name)===fold(name));if(ex){toast("Esse conceito já existe.");return null}
@@ -785,6 +801,7 @@ const temaAtual=()=>document.documentElement.getAttribute("data-theme")==="light
 function aplicarTema(t){document.documentElement.setAttribute("data-theme",t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#090406":"#EEF0F4";document.querySelectorAll(".themebtn").forEach(b=>{b.textContent=t==="dark"?"☀":"☾";b.title=t==="dark"?"Mudar para o tema claro":"Mudar para o tema escuro"})}
 function alternarTema(){const t=temaAtual()==="dark"?"light":"dark";try{localStorage.setItem("bm-theme",t)}catch(e){}aplicarTema(t)}
 function setSync(){aplicarTema(temaAtual());document.querySelectorAll(".syncbtn").forEach(b=>b.textContent=syncText())}
+let syncRetry=0;
 async function sync(interactive){
  if(syncing||!dbPronto)return;
  if(!navigator.onLine){setSync();if(interactive)toast("Sem internet. Tudo continua salvo no aparelho.");return}
@@ -803,10 +820,11 @@ async function sync(interactive){
    await upload({name:`backup-${today}.json`,parents:[folder]},new Blob([JSON.stringify(remote)],{type:"application/json"}));merged.meta.lastBackup=today}
   if(remote&&!merged.meta.bkp20){await upload({name:`backup-${today}-antes-da-versao-2.0.json`,parents:[folder]},new Blob([JSON.stringify(remote)],{type:"application/json"}));merged.meta.bkp20=today}
   const blob=new Blob([JSON.stringify(merged)],{type:"application/json"});
-  if(fileId)await upload({},blob,fileId);else await upload({name:DATA_NAME,parents:[folder]},blob);
+  const up=fileId?await upload({},blob,fileId):await upload({name:DATA_NAME,parents:[folder]},blob);
+  let conc=null;try{const id2=fileId||(up&&up.id);if(id2){const chk=await(await api(`drive/v3/files/${id2}?alt=media`)).json();if(JSON.stringify(chk)!==JSON.stringify(merged))conc=chk}}catch(e){}
   const editedMeanwhile=JSON.stringify(db)!==before;
-  db=merge(db,merged);saveLocal();lastSync=new Date();
-  if(editedMeanwhile){dirty=true;scheduleSync()}else setDirty(false);
+  db=merge(db,merged);if(conc)db=merge(db,conc);metaSnapTake();saveLocal();lastSync=new Date();
+  if(editedMeanwhile||(conc&&syncRetry++<2)){dirty=true;scheduleSync()}else{if(!conc)syncRetry=0;setDirty(false)}
   if(JSON.stringify(db)!==before)softRender();
  }catch(e){
   if(e.message!=="auth"){syncErr=true;if(interactive)toast("Não foi possível sincronizar. Tudo continua salvo no aparelho.")}
@@ -3256,7 +3274,7 @@ function vArquivos(){const tk=hasToken();
   hubCard("auto","Trazer textos já nomeados","Encontra no Drive textos no padrão Conceito, título e data."),
   hubCard("livros","Enviar um PDF","Leve um PDF do aparelho para a pasta do app no Drive.")],
   tk?"Conectado ao Drive. Nada é movido, renomeado ou excluído no seu Drive sem a sua autorização.":"Toque em “Conectar ao Drive” no topo para sincronizar. Tudo continua salvo no aparelho.")
- +`<div class="panel" style="margin-top:18px"><b>Cópia de segurança</b><p class="hint" style="margin:6px 0 12px">Gera um arquivo com todos os seus dados (ideias, conceitos, livros, textos, marcações, planejamento e o resto).${db.meta.ultCopia?` Última cópia neste aparelho: ${brDate(db.meta.ultCopia)}.`:""}</p><button class="secondary" data-a="copiaagora">Baixar cópia de segurança</button></div><div class="panel" style="margin-top:14px"><b>Restaurar uma cópia</b><p class="hint" style="margin:6px 0 12px">Escolha um arquivo de cópia de segurança (do Drive ou do aparelho). O que está nele volta ao app, e o que você criou depois não é apagado.</p><input type="file" id="restf" accept="application/json,.json"></div>`}
+ +vSaude()+`<div class="panel" style="margin-top:18px"><b>Cópia de segurança</b><p class="hint" style="margin:6px 0 12px">Gera um arquivo com todos os seus dados (ideias, conceitos, livros, textos, marcações, planejamento e o resto).${db.meta.ultCopia?` Última cópia neste aparelho: ${brDate(db.meta.ultCopia)}.`:""}</p><button class="secondary" data-a="copiaagora">Baixar cópia de segurança</button></div><div class="panel" style="margin-top:14px"><b>Restaurar uma cópia</b><p class="hint" style="margin:6px 0 12px">Escolha um arquivo de cópia de segurança (do Drive ou do aparelho). O que está nele volta ao app, e o que você criou depois não é apagado.</p><input type="file" id="restf" accept="application/json,.json"></div>`}
 function buscaTudo(q){
  const f=fold(q.trim());if(f.length<2)return[];const ach=t=>fold(t||"").includes(f),out=[];
  L("concepts").filter(c=>ach(c.name)).forEach(c=>out.push({t:"Conceito",x:c.name,r:{name:"concept",id:c.id}}));
@@ -3935,6 +3953,45 @@ function iaRespHTML(){const r=ia7.resp,v=r.ver,ps=r.ps;
  <div class="chips" style="margin-top:10px"><button class="secondary" data-a="ia7guardar">Guardar nos meus textos</button><button class="link" data-a="ia7descartar">Descartar</button></div></div>`}
 function iaAbrir(p){if(!p)return;if(p.fonte)return abrirFonteUso({bookId:p.fonte.bookId,page:p.fonte.page});if(p.rota)return go(p.rota)}
 
+/* ============ Etapa 8: pontos de restauração, integridade e saúde dos dados ============ */
+function idbKv(modo,fn){return idbDados().then(d=>new Promise((res,rej)=>{const t=d.transaction("kv",modo);let rq;try{rq=fn(t.objectStore("kv"))}catch(e){d.close();return rej(e)}t.oncomplete=()=>{d.close();res(rq&&rq.result)};t.onerror=()=>{d.close();rej(t.error)}}))}
+const snapChaves=async()=>((await idbKv("readonly",st=>st.getAllKeys()))||[]).filter(k=>String(k).startsWith("snap:")).sort();
+async function snapSalvar(rot,chave){const k=chave||("snap:"+nowIso()+"|"+rot);await idbKv("readwrite",st=>st.put(JSON.stringify({t:nowIso(),rot,txt:JSON.stringify(db)}),k));
+ const ks=await snapChaves(),dia=ks.filter(x=>/\|Diário$/.test(x)),ant=ks.filter(x=>/\|Antes de restaurar$/.test(x));
+ for(const x of dia.slice(0,Math.max(0,dia.length-7)).concat(ant.slice(0,Math.max(0,ant.length-3))))await idbKv("readwrite",st=>st.delete(x));return k}
+let snapOcupado=false;
+function snapDiario(){try{if(snapOcupado||!dbPronto)return;const hoje=todayIso();if(localStorage.getItem("bm-snap-dia")===hoje)return;snapOcupado=true;
+ snapSalvar("Diário").then(()=>{try{localStorage.setItem("bm-snap-dia",hoje)}catch(e){}}).catch(()=>{}).finally(()=>{snapOcupado=false})}catch(e){}}
+function baixarTexto(nome,txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+let saude={rel:null,snaps:null};
+function saudeScan(){const r=[],ok=(t)=>r.push({n:"ok",t}),av=(t,acao)=>r.push({n:"av",t,...(acao||{})});
+ const cs=new Set(L("concepts").map(c=>c.id)),bs=new Set(L("books").map(b=>b.id)),ms=new Set(L("marks").map(m=>m.id));
+ const idSemC=L("ideas").filter(i=>i.concepts.length&&!i.concepts.some(id=>cs.has(id))).length;
+ idSemC?av(`${idSemC} ${idSemC===1?"ideia aponta":"ideias apontam"} só para conceitos que foram excluídos. Elas aparecem na Caixa de entrada.`):ok("Todas as ideias estão ligadas a conceitos existentes (ou na Caixa de entrada).");
+ const mSemL=L("marks").filter(m=>!bs.has(m.bookId)).length;
+ mSemL?av(`${mSemL} marcações de livros que não estão mais no app.`):ok("Todas as marcações pertencem a livros existentes.");
+ const uOrf=L("usos").filter(u=>u.markId&&!ms.has(u.markId)).length;
+ uOrf?av(`${uOrf} usos de citação apontam para marcações que não existem mais.`):ok("As citações em uso estão todas ligadas às suas marcações.");
+ const lOrf=L("links").filter(l=>!entObj(l.a)||!entObj(l.b)).length;
+ lOrf?av(`${lOrf} relações apontam para algo que foi excluído.`):ok("Todas as relações do Mapa têm as duas pontas.");
+ const sem=L("books").filter(b=>!b.np).length;sem?av(`${sem} de ${L("books").length} livros ainda não foram preparados para a busca no texto (Biblioteca → Buscar em todos os livros → Preparar).`):ok("Todos os livros estão preparados para a busca.");
+ const semOff=L("books").filter(b=>b.off==null&&!(b.refId&&R(b.refId)&&/dicion|vocabul/i.test(R(b.refId).label||""))).length;semOff?av(`${semOff} livros sem o ajuste de página impressa: as citações saem com “página impressa a conferir”.`):ok("Todos os livros têm a página impressa ajustada.");
+ const semAbnt=L("refs").filter(x=>!(x.abnt&&cheio(x.abnt.autores))).length;semAbnt?av(`${semAbnt} ${semAbnt===1?"obra sem":"obras sem"} autor e ano preenchidos: a citação (SOBRENOME, ano) não pode ser montada.`):ok("Todas as obras têm autor e ano.");
+ const g={};L("books").forEach(b=>{const k=fold(nomeLimpo(b.name));(g[k]=g[k]||[]).push(b)});
+ Object.values(g).filter(x=>x.length>1).forEach(x=>{x.forEach(b=>{const n=L("marks").filter(m=>m.bookId===b.id).length;av(`Livro repetido: “${nomeLimpo(b.name)}” (cópia ${x.indexOf(b)+1} de ${x.length}), com ${n} ${n===1?"marcação":"marcações"}.`,n===0?{id:b.id,btn:"Retirar esta cópia"}:null)})});
+ const kb=Math.round(JSON.stringify(db).length/1024);kb>3500?av(`Os dados ocupam ${kb} KB. O aparelho guarda uma cópia extra em outro espaço, mas vale baixar uma cópia de segurança.`):ok(`Tamanho dos dados: ${kb} KB, bem dentro do limite.`);
+ const ult=[db.meta.ultCopia,db.meta.lastBackup].filter(Boolean).sort().pop(),dias=ult?dayDiff(ult.slice(0,10),todayIso()):null;
+ dias==null?av("Nenhuma cópia de segurança registrada ainda. Use “Baixar cópia de segurança” abaixo."):dias>14?av(`A última cópia de segurança tem ${dias} dias.`):ok(`Última cópia de segurança há ${dias} ${dias===1?"dia":"dias"}.`);
+ return r}
+function vSaude(){const rel=saude.rel,sn=saude.snaps;
+ return `<div class="panel" style="margin-top:18px"><b>Saúde dos dados</b><p class="hint" style="margin:6px 0 10px">Confere se está tudo coerente: ligações quebradas, livros repetidos, livros sem preparo e a idade da última cópia. Só mostra; nada é alterado sem você pedir.</p>
+ <button class="secondary" data-a="saudever">Verificar agora</button>
+ ${rel?`<div style="margin-top:10px">${rel.map(x=>`<p style="margin:5px 0;display:flex;gap:8px;align-items:flex-start"><span aria-hidden="true" style="color:${x.n==="ok"?"#3DBB78":"#E8BC52"}">${x.n==="ok"?"✓":"!"}</span><span style="min-width:0">${esc(x.t)}${x.btn?` <button class="link" data-a="saudedup" data-id="${x.id}">${x.btn}</button>`:""}</span></p>`).join("")}</div>`:""}</div>
+ <div class="panel" style="margin-top:14px"><b>Pontos de restauração automáticos</b><p class="hint" style="margin:6px 0 10px">O app guarda neste aparelho uma foto dos seus dados por dia (os 7 últimos dias) e uma antes de cada restauração. Restaurar traz de volta o que mudou ou foi excluído e não apaga o que você criou depois.</p>
+ <button class="secondary" data-a="saudesnaps">${sn?"Atualizar a lista":"Ver os pontos disponíveis"}</button>
+ ${sn?(sn.length?sn.slice().reverse().map(x=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><span>${esc(fmtFull(x.t))} · ${esc(x.rot)} · ${x.itens} itens</span><button class="secondary" data-a="saudesnaprest" data-k="${esc(x.k)}">Restaurar</button><button class="link" data-a="saudesnapbx" data-k="${esc(x.k)}">Baixar</button></div>`).join(""):`<p class="hint" style="margin:8px 0 0">Ainda não há pontos. O primeiro é criado na próxima vez que você alterar algo.</p>`):""}</div>`}
+async function snapLista(){const ks=await snapChaves(),out=[];for(const k of ks){try{const v=JSON.parse(await idbKv("readonly",st=>st.get(k))),d=JSON.parse(v.txt);out.push({k,t:v.t,rot:v.rot,itens:["concepts","ideas","marks","escritos","books"].reduce((a,x)=>a+(d[x]||[]).filter(y=>!y.deleted).length,0)})}catch(e){}}return out}
+
 function espacoDe(n){
  if(["inicio","busca","timeline"].includes(n))return"inicio";
  if(["capture","pending"].includes(n))return"capture";
@@ -4091,6 +4148,12 @@ async function act(a,el){
   case "ia7guardar":{const r=ia7.resp,html=`<p><i>Resposta gerada por IA a partir dos seus próprios trechos (${esc(r.prov)}). Confira as fontes antes de usar.</i></p><h2>Pergunta</h2><p>${esc(r.q)}</p><h2>Resposta</h2>`+esc(r.txt).split(/\n{2,}/).map(x=>`<p>${x.replace(/\n/g,"<br>")}</p>`).join("")+`<h2>Fontes</h2>`+r.ps.map((p,i)=>`<p>[${i+1}] ${esc(p.rot)} · ${esc(p.label)}</p>`).join("");
    const e=touch({id:uid("e"),titulo:"Resposta da IA: "+cutT(r.q,40),tipo:"Outro",html,versoes:[],criado:nowIso(),deleted:false});db.escritos.push(e);changed();toast("Guardado em Meus textos.");return go({name:"editor",k:e.id})}
   case "ia7descartar":ia7.resp=null;return render();
+  case "saudever":saude.rel=saudeScan();return render();
+  case "saudesnaps":saude.snaps=await snapLista();return render();
+  case "saudesnaprest":{const k=el.dataset.k;if(!confirm("Restaurar este ponto? O que mudou ou foi excluído desde então volta como estava; o que você criou depois não é apagado. Antes disso o app guarda o estado atual como um novo ponto."))return;
+   try{const v=JSON.parse(await idbKv("readonly",st=>st.get(k)));await snapSalvar("Antes de restaurar");const n=restaurarCopia(JSON.parse(v.txt));saude.snaps=await snapLista();render();return toast(n?`Restaurado: ${n} ${n===1?"item voltou":"itens voltaram"}.`:"Nada precisou voltar: seus dados já estavam iguais.")}catch(e){return toast("Não foi possível restaurar este ponto.")}}
+  case "saudesnapbx":{try{const v=JSON.parse(await idbKv("readonly",st=>st.get(el.dataset.k)));return baixarTexto(`entrelacos-ponto-${v.t.slice(0,10)}.json`,v.txt)}catch(e){return toast("Não foi possível baixar.")}}
+  case "saudedup":{const b=db.books.find(x=>x.id===id);if(!b)return;if(L("marks").some(m=>m.bookId===id))return toast("Esta cópia tem marcações; não retirei.");if(!confirm("Retirar esta cópia do livro? Ela não tem marcações. O PDF no Drive não é tocado."))return;b.deleted=true;touch(b);changed();saude.rel=saudeScan();return render()}
   case "irrota":{const r=rotaDe(el);if(r)return go(r);return}
   case "inicap":{const t=($("#ic").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "inipers":inicioPers=!inicioPers;return render();
