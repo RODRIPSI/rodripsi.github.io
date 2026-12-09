@@ -631,6 +631,7 @@ body.foco .app{grid-template-columns:minmax(0,1fr)!important}body.foco main{max-
 .gen-d{margin:0 0 4px;font-size:13px;color:var(--muted)}.gen-x{margin:0;font-family:var(--serif);font-size:16px;line-height:1.55}.gen-x mark{background:rgba(232,188,82,.35);color:inherit;border-radius:2px;padding:0 1px}.gen-s{margin:6px 0 0;font-size:13px;color:var(--muted)}.gen-c{min-width:0}
 .gen-bars{width:100%;max-width:640px;height:auto;color:var(--ink,#eee)}
 .ia-bad{color:#e07a6a;font-weight:600}.ia-ref{font-weight:600}
+.lv-prog{height:8px;border-radius:99px;background:var(--rule,rgba(255,255,255,.14));overflow:hidden}.lv-prog i{display:block;height:100%;background:#E8BC52;border-radius:99px}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
@@ -2107,12 +2108,13 @@ function vLivros(){const l=L("books").sort((a,b)=>(b.updatedAt||"").localeCompar
  <label class="label" for="lvq" style="margin-top:0">Procurar um PDF no Drive</label><input type="text" id="lvq" value="${esc(lvQ)}" placeholder="Parte do nome, ex.: Obras Completas volume 12"><div id="lvres">${lvResHTML()}</div>
  <div class="row" style="margin:10px 0 0">${lvUp&&lvUp.loading?`<p class="hint" style="margin:0">Enviando ${esc(lvUp.nome)}…</p>`:`<button class="secondary" data-a="lvupbtn">+ Enviar um PDF deste aparelho</button>`}</div>
  <input type="file" id="lvupinput" accept="application/pdf" style="display:none">
- ${l.length?`<p class="label">Livros já abertos</p>${l.map(b=>{const n=L("marks").filter(m=>m.bookId===b.id).length;return `<div class="lv-row"><button class="res" data-a="lvgo" data-id="${b.id}"><p class="fname" style="margin:0">${esc(b.name)}${b.ehDicionario?` <span class="chip sm lv-dicon" style="pointer-events:none">dicionário</span>`:""}${indexando[b.id]?` <span class="chip sm" style="pointer-events:none">lendo…</span>`:""}</p><p class="hint" style="margin:2px 0 0">${b.lastPage?`parou na página ${b.lastPage} do PDF`:""}${n?` · ${n} ${n===1?"sublinhado":"sublinhados"}`:""}${b.refId&&R(b.refId)?` · ${esc(R(b.refId).label)}`:""}</p></button><button class="lv-dictoggle ${b.ehDicionario?"on":""}" data-a="livrodic" data-id="${b.id}" aria-pressed="${!!b.ehDicionario}" title="Usar como dicionário">${b.ehDicionario?"✓":"+"}</button><button class="lv-dictoggle" data-a="livrodel" data-id="${b.id}" title="Tirar da lista">×</button></div>`}).join("")}`:""}`}
+ ${vContinuar()}${l.length?`<p class="label">Livros já abertos</p>${l.map(b=>{const n=L("marks").filter(m=>m.bookId===b.id).length;return `<div class="lv-row"><button class="res" data-a="lvgo" data-id="${b.id}"><p class="fname" style="margin:0">${esc(b.name)}${b.ehDicionario?` <span class="chip sm lv-dicon" style="pointer-events:none">dicionário</span>`:""}${indexando[b.id]?` <span class="chip sm" style="pointer-events:none">lendo…</span>`:""}</p>${progLinha(b)}<p class="hint" style="margin:2px 0 0">${b.lastPage&&!progInfo(b)?`parou na página ${b.lastPage} do PDF`:""}${n?` · ${n} ${n===1?"sublinhado":"sublinhados"}`:""}${b.refId&&R(b.refId)?` · ${esc(R(b.refId).label)}`:""}</p></button><button class="lv-dictoggle ${b.ehDicionario?"on":""}" data-a="livrodic" data-id="${b.id}" aria-pressed="${!!b.ehDicionario}" title="Usar como dicionário">${b.ehDicionario?"✓":"+"}</button><button class="lv-dictoggle" data-a="livrodel" data-id="${b.id}" title="Tirar da lista">×</button></div>`}).join("")}`:""}`}
 function lvResHTML(){if(!lvRes)return `<p class="hint">Digite ao menos três letras.</p>`;return lvRes.length?lvRes.map(f=>`<button class="res" data-a="lvopen" data-id="${f.id}" data-n="${esc(f.name)}"><p class="fname" style="margin:0">${esc(f.name)}</p></button>`).join(""):`<p class="hint">Nenhum PDF com esse nome.</p>`}
 function vLeitor(){const b=book(route.k);if(!b)return vLivros();
  const tot=rd.doc&&rd.bookId===b.id?rd.doc.numPages:0,p=b.lastPage||1,imp=impressa(b,p),ms=L("marks").filter(m=>m.bookId===b.id&&m.dest!=="dic").sort((a,c)=>a.page-c.page);
  const dms=L("marks").filter(m=>m.bookId===b.id&&m.dest==="dic"),dgs=[...new Map(dms.map(m=>[m.glossId,m])).values()].map(m=>({...glossOf(m.glossId),markId:m.id})).filter(g=>g.id);
  return `<button class="back" data-a="nav" data-to="livros">‹ Livros</button><h1 style="font-size:24px;margin-bottom:6px">${esc(b.name.replace(/\.pdf$/i,""))}</h1>
+ ${progLeituraHTML(b,tot,p)}
  <div class="row" style="margin:0 0 10px;align-items:center"><span class="hint" style="margin:0">Obra:</span>${refSelect("lvref",b.refId||"").replace("Ideia minha, sem leitura por trás","Escolher na Bibliografia").replace("</select>",`<option value="__nova">+ Nova obra na Bibliografia…</option></select>`)}</div>
  <div class="row" style="margin:0 0 10px"><button class="secondary ${b.ehDicionario?"lv-dicon":""}" data-a="livrodic" data-id="${b.id}">${b.ehDicionario?"✓ Usado como dicionário":"Usar este livro como dicionário"}</button></div>
  ${indexando[b.id]?`<p class="hint" style="margin:-4px 0 10px">Lendo o livro inteiro pela primeira vez, para as próximas buscas ficarem rápidas…</p>`:b.ehDicionario?`<p class="hint" style="margin:-4px 0 10px">Quando você tocar numa palavra em qualquer lugar do app, o app procura aqui primeiro.</p>`:""}
@@ -2147,7 +2149,7 @@ async function abrirLivro(b){
  if(rd.bookId===b.id&&rd.doc)return;
  rd={...rd,bookId:b.id,doc:null,loading:true,err:"",node:null,key:""};render();
  try{const lib=await carregarPdfjs(),data=await(await api(`drive/v3/files/${b.fileId}?alt=media`)).arrayBuffer();
-  rd.doc=await lib.getDocument({data}).promise;rd.loading=false;if(!b.lastPage||b.lastPage>rd.doc.numPages)b.lastPage=1}
+  rd.doc=await lib.getDocument({data}).promise;rd.loading=false;if(!b.lastPage||b.lastPage>rd.doc.numPages)b.lastPage=1;if(b.tot!==rd.doc.numPages){b.tot=rd.doc.numPages;touch(b);changed()}}
  catch(e){rd.loading=false;rd.err=e.message==="auth"?"Conecte ao Drive para abrir o livro.":/import|fetch|module/i.test(e.message)?"Não consegui carregar o leitor de PDF. Confira a internet e tente de novo.":"Não consegui abrir este PDF: "+e.message}
  render()}
 async function desenharPagina(){
@@ -2208,18 +2210,18 @@ function bindLeitor(){
  on("#lvref","change",e=>{let v=e.target.value;if(v==="__nova"){const nome=(prompt("Referência da obra (como vai aparecer na citação):",b.name.replace(/\.pdf$/i,""))||"").trim();if(!nome){e.target.value=b.refId||"";return}
   const tipo=confirm("É fonte primária (Freud, Lacan)? Toque em Cancelar para mais opções.")?"prim":confirm("É um dicionário? Toque em Cancelar se for comentador.")?"dic":"com";const r=touch({id:uid("r"),type:tipo,label:nome});db.refs.push(r);v=r.id;toast("Obra acrescentada à Bibliografia")}
  b.refId=v;touch(b);changed();render()});
- on("#lvir","keydown",e=>{if(e.key==="Enter"){const n=parseInt(e.target.value,10);if(n>0)irPara(n)}});
+ on("#lvir","keydown",e=>{if(e.key==="Enter"){const n=parseInt(e.target.value,10);if(n>0)irPara(n,true)}});
  on("#lvtxt","input",e=>{lsave.text=e.target.value});on("#lvpimp","input",e=>{lsave.printed=e.target.value.trim()});
  on("#lvbq","input",e=>{bq=e.target.value;clearTimeout(lvTimer);lvTimer=setTimeout(()=>{mostrarBusca();marcarAchados()},250)});
  on(".lv-busca","toggle",e=>{if(e.target.open)indexarLivro()});
  if(!rd.doc||rd.bookId!==b.id){if(!rd.loading&&!(rd.err&&rd.bookId===b.id))abrirLivro(b)}else{desenharPagina();if(bq)indexarLivro()}}
-function irPara(n){const b=book(route.k);if(!rd.doc)return;b.lastPage=Math.min(Math.max(1,n),rd.doc.numPages);touch(b);clearTimeout(saveT);saveT=setTimeout(changed,1500);rd.sel=null;render();window.scrollTo(0,0)}
+function irPara(n,lendo){const b=book(route.k);if(!rd.doc)return;b.lastPage=Math.min(Math.max(1,n),rd.doc.numPages);if(lendo){b.pos=b.lastPage;b.max=Math.max(b.max||0,b.pos)}touch(b);clearTimeout(saveT);saveT=setTimeout(changed,1500);rd.sel=null;render();window.scrollTo(0,0)}
 async function actLeitor(a,el){const d=el?el.dataset:{};
  switch(a){
  case "lvupbtn":{const i=$("#lvupinput");if(i)i.click();return}
  case "lvopen":{let b=L("books").find(x=>x.fileId===d.id);if(!b){b=touch({id:uid("b"),fileId:d.id,name:d.n,off:null,refId:"",lastPage:1});db.books.push(b);changed()}lsave=null;return go({name:"leitor",k:b.id})}
  case "lvgo":lsave=null;if(!bIdx||bIdx.bookId!==d.id)bq="";return go({name:"leitor",k:d.id});
- case "lvpg":{const b=book(route.k);return irPara((b.lastPage||1)+ +d.d)}
+ case "lvpg":{const b=book(route.k);return irPara((b.lastPage||1)+ +d.d,true)}
  case "lvjump":return irPara(+d.p);
  case "lvz":rd.zoom=Math.min(3,Math.max(1,rd.zoom+(+d.d)*.25));rd.key="";return render();
  case "lvoff":{const b=book(route.k),v=parseInt(($("#lvimp").value||"").trim(),10);if(!(v>0))return toast("Escreva o número impresso na página.");b.off=v-(b.lastPage||1);touch(b);changed();render();return toast("Páginas ajustadas")}
@@ -3996,6 +3998,19 @@ function vSaude(){const rel=saude.rel,sn=saude.snaps;
  ${sn?(sn.length?sn.slice().reverse().map(x=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><span>${esc(fmtFull(x.t))} · ${esc(x.rot)} · ${x.itens} itens</span><button class="secondary" data-a="saudesnaprest" data-k="${esc(x.k)}">Restaurar</button><button class="link" data-a="saudesnapbx" data-k="${esc(x.k)}">Baixar</button></div>`).join(""):`<p class="hint" style="margin:8px 0 0">Ainda não há pontos. O primeiro é criado na próxima vez que você alterar algo.</p>`):""}</div>`}
 async function snapLista(){const ks=await snapChaves(),out=[];for(const k of ks){try{const v=JSON.parse(await idbKv("readonly",st=>st.get(k))),d=JSON.parse(v.txt);out.push({k,t:v.t,rot:v.rot,itens:["concepts","ideas","marks","escritos","books"].reduce((a,x)=>a+(d[x]||[]).filter(y=>!y.deleted).length,0)})}catch(e){}}return out}
 
+/* ============ Progresso de leitura dos PDFs ============ */
+function progInfo(b){const tot=b.tot||b.np||0;if(!tot||b.ehDicionario)return null;const pos=Math.min(b.fim?tot:(b.pos||b.lastPage||0),tot);if(!b.fim&&!b.pos&&pos<=1)return null;
+ const pct=Math.min(100,Math.round(pos/tot*100)),conc=!!b.fim||pos>=tot,imp=impressa(b,pos);return{tot,pos,pct,conc,falta:Math.max(0,tot-pos),imp}}
+function progTexto(i){return i.conc?"Leitura concluída":`${i.pct}% lido · faltam ${i.falta} ${i.falta===1?"página":"páginas"}`}
+function progBarra(i){return `<div class="lv-prog" role="progressbar" aria-valuenow="${i.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${i.pct}%"></i></div>`}
+function progLinha(b){const i=progInfo(b);if(!i)return"";return `<p class="hint" style="margin:4px 0 2px">${i.conc?"Concluído":`Parou na p. ${i.imp?esc(i.imp)+" (PDF "+i.pos+")":i.pos+" do PDF"}`} · ${progTexto(i)}</p>${progBarra(i)}`}
+function progLeituraHTML(b,tot,p){if(b.ehDicionario)return"";const i=progInfo({...b,tot:tot||b.tot||b.np}); if(!i)return `<div class="panel lv-pp" style="margin:0 0 10px"><p class="hint" style="margin:0">${tot?`Este livro tem ${tot} páginas. Avance com › e o app mostra quanto falta.`:"Carregando o livro…"}</p></div>`;
+ const aqui=(b.lastPage||1)!==i.pos;
+ return `<div class="panel lv-pp" style="margin:0 0 10px"><p style="margin:0 0 4px"><b>${i.conc?"Leitura concluída":`Você parou na página ${i.imp?esc(i.imp)+` (PDF ${i.pos})`:i.pos}`}</b> <span class="hint">de ${i.tot} páginas do PDF${i.conc?"":" · "+progTexto(i)}</span></p>${progBarra(i)}
+ <div class="chips" style="margin:8px 0 0">${aqui&&i.pos>0&&!b.fim?`<button class="secondary" data-a="lvcont">Continuar de onde parei (p. ${i.pos})</button>`:""}${aqui&&!b.fim?`<button class="secondary" data-a="lvponto">Parei aqui (p. ${b.lastPage||1})</button>`:""}<button class="link" data-a="lvfim">${b.fim?"Reabrir a leitura":"Marcar como concluído"}</button></div></div>`}
+function vContinuar(){const l=L("books").map(b=>({b,i:progInfo(b)})).filter(x=>x.i&&!x.i.conc).sort((a,c)=>(c.b.updatedAt||"").localeCompare(a.b.updatedAt||"")).slice(0,4);if(!l.length)return"";
+ return `<p class="label">Continuar lendo</p>${l.map(({b,i})=>`<div class="lv-row"><button class="res" data-a="lvgo" data-id="${b.id}"><p class="fname" style="margin:0">${esc(nomeLimpo(b.name))}</p><p class="hint" style="margin:2px 0 0">Parou na p. ${i.imp?esc(i.imp)+" (PDF "+i.pos+")":i.pos} · ${progTexto(i)}</p>${progBarra(i)}</button></div>`).join("")}`}
+
 function espacoDe(n){
  if(["inicio","busca","timeline"].includes(n))return"inicio";
  if(["capture","pending"].includes(n))return"capture";
@@ -4070,7 +4085,7 @@ async function act(a,el){
   case "citabrir":{if(el.dataset.t==="PDF"){const m=db.marks.find(x=>x.id===id),b=m&&db.books.find(x=>x.id===m.bookId);if(!b)return toast("O livro desta citação não está mais no app.");b.lastPage=m.page;changed();return go({name:"leitor",k:b.id})}return go({name:"leituracap",k:id})}
   case "bed":{const b=db.books.find(x=>x.id===el.dataset.id);if(!b)return;const g=k=>(($("#bed-"+k)||{}).value||"").trim();b.ed={tradutor:g("tradutor"),editora:g("editora"),cidade:g("cidade"),ano:g("ano"),volume:g("volume"),idioma:g("idioma")};touch(b);changed();toast("Dados da edição guardados");return render()}
   case "cmode":lay.consMode=el.dataset.v;laySave();if(!lay.right){lay.right=true;layApply()}return layRender();
-  case "cpg":{const doc=cons.docs.get(lay.consBook);if(!doc)return;lay.consPage=Math.min(doc.numPages,Math.max(1,(lay.consPage||1)+ +el.dataset.d));const b=book(lay.consBook);if(b){b.lastPage=lay.consPage}laySave();return consDraw()}
+  case "cpg":{const doc=cons.docs.get(lay.consBook);if(!doc)return;lay.consPage=Math.min(doc.numPages,Math.max(1,(lay.consPage||1)+ +el.dataset.d));const b=book(lay.consBook);if(b){b.lastPage=lay.consPage;b.pos=lay.consPage;b.max=Math.max(b.max||0,b.pos);b.tot=doc.numPages;touch(b);changed()}laySave();return consDraw()}
   case "cz":lay.consZoom=Math.min(3,Math.max(.6,Math.round((lay.consZoom+ +el.dataset.d*.2)*10)/10));laySave();return consDraw();
   case "cwide":lay.rw=lay.rw<520?620:340;laySave();layApply();return consDraw();
   case "ccopia":{const t=consCitacao();if(!t)return;try{navigator.clipboard.writeText(t).then(()=>toast("Citação copiada com a referência"),()=>toast("Não consegui copiar. Selecione e copie manualmente."))}catch(e){toast("Não consegui copiar.")}return}
@@ -4158,6 +4173,9 @@ async function act(a,el){
    try{const v=JSON.parse(await idbKv("readonly",st=>st.get(k)));await snapSalvar("Antes de restaurar");const n=restaurarCopia(JSON.parse(v.txt));saude.snaps=await snapLista();render();return toast(n?`Restaurado: ${n} ${n===1?"item voltou":"itens voltaram"}.`:"Nada precisou voltar: seus dados já estavam iguais.")}catch(e){return toast("Não foi possível restaurar este ponto.")}}
   case "saudesnapbx":{try{const v=JSON.parse(await idbKv("readonly",st=>st.get(el.dataset.k)));return baixarTexto(`entrelacos-ponto-${v.t.slice(0,10)}.json`,v.txt)}catch(e){return toast("Não foi possível baixar.")}}
   case "saudedup":{const b=db.books.find(x=>x.id===id);if(!b)return;if(L("marks").some(m=>m.bookId===id))return toast("Esta cópia tem marcações; não retirei.");if(!confirm("Retirar esta cópia do livro? Ela não tem marcações. O PDF no Drive não é tocado."))return;b.deleted=true;touch(b);changed();saude.rel=saudeScan();return render()}
+  case "lvcont":{const b=book(route.k),i=b&&progInfo(b);if(!i)return;return irPara(i.pos)}
+  case "lvponto":{const b=book(route.k);if(!b)return;b.pos=b.lastPage||1;b.max=Math.max(b.max||0,b.pos);b.fim=false;touch(b);changed();render();return toast(`Marcado: você parou na página ${impressa(b,b.pos)||b.pos}.`)}
+  case "lvfim":{const b=book(route.k);if(!b)return;b.fim=!b.fim;if(b.fim&&b.tot){b.pos=b.tot;b.max=b.tot}touch(b);changed();render();return toast(b.fim?"Leitura concluída.":"Leitura reaberta.")}
   case "irrota":{const r=rotaDe(el);if(r)return go(r);return}
   case "inicap":{const t=($("#ic").value||"").trim();if(!t){toast("Escreva a ideia antes de guardar.");return}db.ideas.push(touch({id:uid("i"),text:t,moment:"",refId:"",concepts:[],ts:nowIso()}));changed();render();return toast("Ideia guardada na Caixa de entrada")}
   case "inipers":inicioPers=!inicioPers;return render();
