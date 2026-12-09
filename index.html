@@ -3450,7 +3450,11 @@ document.addEventListener("keydown",e=>{const t=e.target,digita=t&&/INPUT|TEXTAR
  if(e.key==="Enter"&&t&&t.id==="gq"){buscaQ=t.value;gresFechar();t.value="";go({name:"busca"})}
  if(e.key==="Escape"){if(ed.foco){ed.foco=false;document.body.classList.remove("foco");const b=$(".edsair");if(b)b.hidden=true}gresFechar();if(notifAberta){notifAberta=false;const p=$("#notifpop");if(p)p.hidden=true}}});
 document.addEventListener("click",e=>{if(!e.target.closest(".ds-search"))gresFechar();if(notifAberta&&!e.target.closest("#notifpop")&&!e.target.closest('[data-a="notif"]')){notifAberta=false;const p=$("#notifpop");if(p)p.hidden=true}},true);
-window.addEventListener("resize",()=>{layApply();render()});
+let resLarg=innerWidth;
+window.addEventListener("resize",()=>{ /* o teclado do celular só muda a altura: não redesenhar, senão o campo perde o foco e o teclado fecha */
+ const w=innerWidth;if(w===resLarg)return;resLarg=w;
+ const a=document.activeElement,digitando=a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable);
+ layApply();if(!digitando)render()});
 /* ---- telas novas ---- */
 let bancoQ="";
 function citacoesLista(){const itens=[];
